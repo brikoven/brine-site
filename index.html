@@ -17,7 +17,8 @@
 @font-face{font-family:'Auger Mono';src:url('AugerMono-Medium.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'ES Dokument';src:url('ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-style:normal;font-display:swap}
 :root{--font-mono:'Auger Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;--font-serif:'ES Dokument',ui-serif,Georgia,'Times New Roman',serif}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+.scr{scroll-snap-align:start;scroll-snap-stop:always}
 body{margin:0;background:#050404}
 :focus-visible{outline:1px solid #F6EFED;outline-offset:3px}
 .scr{--i:clamp(24px,3.2vw,48px);position:relative;overflow:hidden;height:min(100vh,860px);min-height:620px}
@@ -349,6 +350,34 @@ body{margin:0;background:#050404}
     go();
   }
 })();
+  (function () {
+    var lock = false, acc = 0, reset, last = 0, lockUntil = 0;
+    function secs() { return Array.prototype.slice.call(document.querySelectorAll('section.scr')); }
+    function current(list) {
+      var y = window.scrollY, best = 0, d = Infinity;
+      list.forEach(function (s, i) { var dd = Math.abs(s.offsetTop - y); if (dd < d) { d = dd; best = i; } });
+      return best;
+    }
+    function go(dir) {
+      var list = secs(); if (!list.length) return;
+      var i = Math.max(0, Math.min(list.length - 1, current(list) + dir));
+      lock = true; acc = 0; lockUntil = Date.now() + 750;
+      window.scrollTo({ top: list[i].offsetTop, behavior: 'smooth' });
+    }
+    window.__brinePager = function (e) {
+      if (e.ctrlKey) return;
+      if (document.documentElement.scrollHeight <= window.innerHeight + 10) return;
+      if (e.target && e.target.closest && e.target.closest('.table') && window.matchMedia('(max-width:760px)').matches) return;
+      e.preventDefault();
+      var now = Date.now(), quiet = now - last; last = now;
+      if (lock) { if (now > lockUntil && quiet > 180) lock = false; else return; }
+      acc += e.deltaY;
+      clearTimeout(reset); reset = setTimeout(function () { acc = 0; }, 220);
+      if (Math.abs(acc) < 25) return;
+      go(acc > 0 ? 1 : -1);
+    };
+    window.addEventListener('wheel', window.__brinePager, { passive: false });
+  })();
 </script>
 </body>
 </html>
