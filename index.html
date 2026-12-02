@@ -7,15 +7,15 @@
 <meta name="description" content="[Site description for search results, up to 155 characters]">
 <meta property="og:title" content="Brine">
 <meta property="og:description" content="[Short description for link previews]">
-<meta property="og:image" content="assets/film-tomato-poster.jpg">
+<meta property="og:image" content="film-tomato-poster.jpg">
 <meta name="theme-color" content="#0c0a09">
-<link rel="icon" href="assets/wordmark-bone.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/ESDokument-Regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="preload" href="assets/fonts/AugerMono-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="icon" href="wordmark-bone.svg" type="image/svg+xml">
+<link rel="preload" href="ESDokument-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="AugerMono-Medium.otf" as="font" type="font/otf" crossorigin>
 <!-- GOOGLE ANALYTICS: paste the GA4 snippet from analytics.google.com here, replacing this line -->
 <style>
-@font-face{font-family:'Auger Mono';src:url('assets/fonts/AugerMono-Medium.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:'ES Dokument';src:url('assets/fonts/ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Auger Mono';src:url('AugerMono-Medium.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'ES Dokument';src:url('ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-style:normal;font-display:swap}
 :root{--font-mono:'Auger Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;--font-serif:'ES Dokument',ui-serif,Georgia,'Times New Roman',serif}
 html{scroll-behavior:smooth}
 body{margin:0;background:#050404}
@@ -24,7 +24,7 @@ body{margin:0;background:#050404}
 .print{position:absolute;top:0;height:100%;width:auto;transform:translateX(-50%);display:block;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 72%,transparent 100%)}
 .pull{animation:pull 2.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pull{from{filter:blur(14px);opacity:.4}to{filter:blur(0);opacity:1}}
-.grain{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background-image:url(assets/grain.png);opacity:.08;mix-blend-mode:overlay}
+.grain{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background-image:url(grain.png);opacity:.08;mix-blend-mode:overlay}
 .corner{position:absolute;left:var(--i);right:var(--i);display:flex;justify-content:space-between;gap:24px}
 .top{top:var(--i);align-items:center;height:36px}
 .bot{bottom:var(--i);align-items:flex-end}
@@ -36,7 +36,7 @@ body{margin:0;background:#050404}
 .stmt{position:absolute;left:calc(var(--i) + 7vw);top:40%;margin:0;max-width:400px;font-size:clamp(22px,2vw,28px);line-height:1.3;color:rgba(246,239,237,.94);text-shadow:0 1px 18px rgba(0,0,0,.45)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .in1{animation:rise 1s ease 1s both}.in2{animation:rise 1s ease 1.3s both}
-.label{position:absolute;z-index:2;left:calc(var(--i) + 3vw);top:27%;width:min(520px,calc(100% - 2 * var(--i)));box-sizing:border-box;background-color:#E0DACF;background-image:url(assets/paper.png);background-blend-mode:multiply;background-size:420px;color:#231F20;padding:22px 26px 20px;font-family:var(--font-mono);transform:rotate(-1.5deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.8),0 3px 8px rgba(0,0,0,.35);animation:place .9s cubic-bezier(.2,.7,.2,1) .4s both}
+.label{position:absolute;z-index:2;left:calc(var(--i) + 3vw);top:27%;width:min(520px,calc(100% - 2 * var(--i)));box-sizing:border-box;background-color:#E0DACF;background-image:url(paper.png);background-blend-mode:multiply;background-size:420px;color:#231F20;padding:22px 26px 20px;font-family:var(--font-mono);transform:rotate(-1.5deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.8),0 3px 8px rgba(0,0,0,.35);animation:place .9s cubic-bezier(.2,.7,.2,1) .4s both}
 @keyframes place{from{opacity:0;transform:translateY(16px) rotate(-1.5deg)}to{opacity:1;transform:rotate(-1.5deg)}}
 .ll{color:#231F20;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s ease;padding:4px 0}
 .ll:hover,.ll:focus-visible{background-size:100% 1px}
@@ -44,7 +44,7 @@ body{margin:0;background:#050404}
 .film{position:absolute;top:clamp(12px,1.4vw,20px);left:clamp(12px,1.4vw,20px);right:clamp(12px,1.4vw,20px);bottom:clamp(12px,1.4vw,20px);overflow:hidden;background:#0c0a09}
 .lift{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:#211d19;mix-blend-mode:lighten}
 .vig{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
-.fgrain{position:absolute;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;background-image:url(assets/grain.png);background-size:200px;opacity:.3;mix-blend-mode:overlay;animation:flick .9s steps(3) infinite}
+.fgrain{position:absolute;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;background-image:url(grain.png);background-size:200px;opacity:.3;mix-blend-mode:overlay;animation:flick .9s steps(3) infinite}
 @keyframes flick{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
 .scrim{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;background:linear-gradient(to top,rgba(8,6,5,.82),rgba(8,6,5,0))}
 .blurred{filter:grayscale(1) contrast(1.15) blur(16px) brightness(.38);transform:scale(1.05)}
@@ -56,7 +56,7 @@ body{margin:0;background:#050404}
 .layer{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
 .closehit{position:absolute;top:0;left:0;width:100%;height:100%;background:transparent;border:none;padding:0;cursor:pointer}
 .table{position:relative;width:760px;height:560px;margin-top:20px}
-.card{position:absolute;width:480px;height:390px;display:flex;overflow:hidden;box-shadow:0 26px 40px -18px rgba(0,0,0,.8),0 2px 5px rgba(0,0,0,.45);background-image:url(assets/paper.png);background-blend-mode:multiply;background-size:420px;transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) both}
+.card{position:absolute;width:480px;height:390px;display:flex;overflow:hidden;box-shadow:0 26px 40px -18px rgba(0,0,0,.8),0 2px 5px rgba(0,0,0,.45);background-image:url(paper.png);background-blend-mode:multiply;background-size:420px;transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes deal{from{opacity:0;margin-top:60px}to{opacity:1;margin-top:0}}
 .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
 .close-btn{position:absolute;z-index:4;right:var(--i);bottom:var(--i);background:transparent;border:none;padding:6px 0;color:#F6EFED;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:.8}
@@ -73,7 +73,7 @@ body{margin:0;background:#050404}
 <body>
 <main style="background: #050404;">
 <section id="top" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
-<div class="reel fadein" style="background: #1A1A18 url(assets/film-tomato-poster.jpg) center / cover no-repeat;"><video src="assets/film-tomato.mp4" poster="assets/film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
+<div class="reel fadein" style="background: #1A1A18 url(film-tomato-poster.jpg) center / cover no-repeat;"><video src="film-tomato.mp4" poster="film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
 <div class="hscrim"></div>
 <div class="grain"></div>
 <p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">[Opening statement that starts the discovery: who Brine is now, in 4 to 8 words]</p>
@@ -85,7 +85,7 @@ body{margin:0;background:#050404}
 <a href="#hospitality" class="nl">The hospitality</a>
 </nav>
 <a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img class="in2" src="assets/wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+<img class="in2" src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
@@ -103,7 +103,7 @@ body{margin:0;background:#050404}
 
 <div style="background: #050404;">
 <section id="food" class="scr" aria-label="The food" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
-<img class="print pull" src="assets/ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
+<img class="print pull" src="ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
 <div class="grain"></div>
 
 <div class="corner top lab">
@@ -113,7 +113,7 @@ body{margin:0;background:#050404}
 <a href="#hospitality" class="nl">The hospitality</a>
 </nav>
 <a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="assets/wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
@@ -157,7 +157,7 @@ body{margin:0;background:#050404}
 
 <section id="menu" class="scr" aria-label="The menu" style="background: #080605; color: #F6EFED; font-family: var(--font-serif); border-top: 0.5px solid rgba(246,239,237,0.15);">
 <div class="film">
-<img id="menuPhoto" class="bleed" src="assets/ref-makers.jpg" alt="Reference: two young men in work aprons standing before shelves of small clay figures, in black and white" loading="lazy" style="object-position: 50% 40%;">
+<img id="menuPhoto" class="bleed" src="ref-makers.jpg" alt="Reference: two young men in work aprons standing before shelves of small clay figures, in black and white" loading="lazy" style="object-position: 50% 40%;">
 <div class="lift"></div>
 <div class="vig"></div>
 <div class="scrim"></div>
@@ -198,7 +198,7 @@ body{margin:0;background:#050404}
 <a href="#hospitality" class="nl">The hospitality</a>
 </nav>
 <a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="assets/wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
@@ -219,7 +219,7 @@ body{margin:0;background:#050404}
 <a href="#hospitality" class="nl on" aria-current="page">The hospitality</a>
 </nav>
 <a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="assets/wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
@@ -240,7 +240,7 @@ body{margin:0;background:#050404}
 <a href="#hospitality" class="nl">The hospitality</a>
 </nav>
 <a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="assets/wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res" aria-current="page" style="background: #8E241F;">Reserve a table</a>
 </div>
