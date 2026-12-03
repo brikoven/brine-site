@@ -18,7 +18,7 @@
 @font-face{font-family:'ES Dokument';src:url('ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-style:normal;font-display:swap}
 :root{--font-mono:'Auger Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;--font-serif:'ES Dokument',ui-serif,Georgia,'Times New Roman',serif}
 html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
-.scr{scroll-snap-align:start;scroll-snap-stop:always}
+.scr{scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
 body{margin:0;background:#050404}
 :focus-visible{outline:1px solid #F6EFED;outline-offset:3px}
 .scr{--i:clamp(24px,3.2vw,48px);position:relative;overflow:hidden;height:min(100vh,860px);min-height:620px}
@@ -54,6 +54,7 @@ body{margin:0;background:#050404}
 .open-btn{align-self:flex-start;background:transparent;border:none;padding:6px 0;color:#F6EFED;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-position:0 100%;background-size:100% 1px;background-repeat:no-repeat}
 .open-btn:hover,.open-btn:focus-visible{background-size:0 1px}
 .layer[hidden]{display:none}
+.mnav[hidden]{display:none}
 .layer{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
 .closehit{position:absolute;top:0;left:0;width:100%;height:100%;background:transparent;border:none;padding:0;cursor:pointer}
 .table{position:relative;width:760px;height:560px;margin-top:20px}
@@ -66,13 +67,37 @@ body{margin:0;background:#050404}
 .hscrim{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 74%,rgba(0,0,0,.5) 100%),linear-gradient(90deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.42) 30%,rgba(0,0,0,0) 55%)}
 .fadein{animation:fadein 1.6s ease both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+.mbar{display:none;position:fixed;top:0;left:0;right:0;z-index:40;height:56px;padding:env(safe-area-inset-top) 12px 0 8px;align-items:center;justify-content:space-between;pointer-events:none;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0))}
+.mbar>*{pointer-events:auto}
+.mb-l{position:relative;width:44px;height:44px;background:transparent;border:none;padding:0;cursor:pointer}
+.mb-l i{position:absolute;left:12px;width:20px;height:1px;background:#F6EFED;transition:transform .35s ease,top .35s ease}
+.mb-l i:first-child{top:18px}.mb-l i:last-child{top:25px}
+.mb-l.on i:first-child{top:22px;transform:rotate(45deg)}.mb-l.on i:last-child{top:22px;transform:rotate(-45deg)}
+.mb-logo{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top) / 2);transform:translate(-50%,-50%);display:flex;align-items:center;min-height:44px}
+.mb-logo img{height:15px;width:auto;display:block}
+.mb-r{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#F6EFED;text-decoration:none;padding:12px 4px;background:linear-gradient(currentColor,currentColor) 4px calc(100% - 9px)/calc(100% - 8px) 1px no-repeat}
+.mnav{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:#0c0a09;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 32px;animation:fadein .35s ease both}
+.mnav a{font-family:var(--font-serif);font-size:30px;line-height:1.25;color:#F6EFED;text-decoration:none;padding:6px 0}
+.mnav .meta{position:absolute;left:32px;right:32px;bottom:calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;color:rgba(246,239,237,.6)}
 @media (min-width:761px) and (max-width:860px){.table{transform:scale(.85)}}
-@media (max-width:760px){.scr{--i:20px;height:100vh;height:100svh;min-height:560px}.lab{font-size:10px}.top{height:auto;flex-wrap:wrap;align-items:center;row-gap:12px}.top .home{position:static !important;transform:none !important;order:1;min-height:36px !important}.top .home img{height:18px !important}.top .res{order:2;margin-left:auto;height:34px;padding:0 12px}.top .links{order:3;flex:1 0 100%;flex-direction:row !important;justify-content:space-between;align-items:center !important;gap:12px !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 84px) !important;max-width:none;font-size:22px}.print{left:50% !important;width:100%;object-fit:cover}.label{left:var(--i);right:var(--i);width:auto;top:112px;transform:none;animation:none;padding:18px 18px 14px}.label h1{font-size:26px !important;margin-bottom:12px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:3px !important;padding:9px 0 !important}.film{top:10px;left:10px;right:10px;bottom:10px}.brief{left:var(--i);right:var(--i);max-width:none;bottom:calc(var(--i) + 52px)}.layer{align-items:flex-start;padding:calc(var(--i) + 6px) var(--i) calc(var(--i) + 40px);box-sizing:border-box}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:14px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.7) 100%)}}
+@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main style="background: #050404;">
+<header class="mbar">
+<button type="button" class="mb-l" id="navBtn" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
+<a href="#top" class="mb-logo" aria-label="Brine, back to the top" data-nav><img src="wordmark-bone.svg" alt="Brine"></a>
+<a href="#reserve" class="mb-r" data-nav>Reserve</a>
+</header>
+<nav class="mnav" id="mnav" aria-label="Main" hidden>
+<a href="#food" data-nav>The food</a>
+<a href="#drinks" data-nav>The drinks</a>
+<a href="#hospitality" data-nav>The hospitality</a>
+<a href="#reserve" data-nav>Reservations</a>
+<div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
+</nav>
 <section id="top" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
 <div class="reel fadein" style="background: #1A1A18 url(film-tomato-poster.jpg) center / cover no-repeat;"><video src="film-tomato.mp4" poster="film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
 <div class="hscrim"></div>
@@ -95,7 +120,7 @@ body{margin:0;background:#050404}
 
 <div class="corner bot">
 <div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="font-weight: 400; opacity: 0.75;">Ref. film, to be shot</span>
+<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. film, to be shot</span>
 <span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
 </div>
 <span class="lab" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
@@ -149,7 +174,7 @@ body{margin:0;background:#050404}
 
 <div class="corner bot lab">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
+<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
 <span style="line-height: 0.8;">The food</span>
 </div>
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);">01 / 02</span>
@@ -168,7 +193,7 @@ body{margin:0;background:#050404}
 <div id="menuBrief" class="brief">
 <span class="lab" style="color: rgba(246,239,237,0.85);">The menu</span>
 <p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">[How the menu is built and how to eat it here, in up to 20 words]</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">[One line on what changes and when: seasons, specials, the larder]</p>
+<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">[One line on what changes and when: seasons, specials, the larder]</p>
 <button type="button" class="open-btn" id="openMenu">Open the menu</button>
 </div>
 
@@ -181,7 +206,7 @@ body{margin:0;background:#050404}
 
 <div class="corner bot lab" style="z-index: 2;">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
+<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
 <span style="line-height: 0.8;" id="menuFolio">The menu</span>
 </div>
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);" id="menuCount">02 / 02</span>
@@ -342,6 +367,15 @@ body{margin:0;background:#050404}
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) setOpen(false); });
 
+
+  var nb = document.getElementById('navBtn'), nv = document.getElementById('mnav');
+  function setNav(o) {
+    nv.hidden = !o; nb.className = o ? 'mb-l on' : 'mb-l';
+    nb.setAttribute('aria-expanded', o ? 'true' : 'false');
+    nb.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation');
+  }
+  nb.addEventListener('click', function () { setNav(nv.hidden); });
+  document.querySelectorAll('[data-nav]').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
   var v = document.querySelector('.reel video');
   if (v) {
     v.muted = true;
