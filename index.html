@@ -79,108 +79,34 @@ body{margin:0;background:#050404}
 .mnav{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:#0c0a09;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 32px;animation:fadein .35s ease both}
 .mnav a{font-family:var(--font-serif);font-size:30px;line-height:1.25;color:#F6EFED;text-decoration:none;padding:6px 0}
 .mnav .meta{position:absolute;left:32px;right:32px;bottom:calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;color:rgba(246,239,237,.6)}
+.cues{position:absolute;z-index:3;left:50%;bottom:var(--i);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue{color:rgba(246,239,237,.85);text-decoration:none;padding:6px 0;line-height:.8;white-space:nowrap}
+.cue:hover,.cue:focus-visible{color:#F6EFED}
+.cue .ar{display:inline-block}
+.cue-up .ar{animation:bobu 2.4s ease-in-out infinite}
+.cue-dn .ar{animation:bobd 2.4s ease-in-out infinite}
+@keyframes bobu{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@keyframes bobd{0%,100%{transform:none}50%{transform:translateY(3px)}}
+.cue-line{width:1px;height:22px;background:rgba(246,239,237,.45)}
 @media (min-width:761px) and (max-width:860px){.table{transform:scale(.85)}}
-@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}}
+@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main style="background: #050404;">
 <header class="mbar">
 <button type="button" class="mb-l" id="navBtn" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
-<a href="#top" class="mb-logo" aria-label="Brine, back to the top" data-nav><img src="wordmark-bone.svg" alt="Brine"></a>
+<a href="#brine" class="mb-logo" aria-label="Brine" data-nav><img src="wordmark-bone.svg" alt="Brine"></a>
 <a href="#reserve" class="mb-r" data-nav>Reserve</a>
 </header>
 <nav class="mnav" id="mnav" aria-label="Main" hidden>
-<a href="#food" data-nav>The food</a>
-<a href="#drinks" data-nav>The drinks</a>
-<a href="#hospitality" data-nav>The hospitality</a>
+<a href="#brine" data-nav>Brine</a>
+<a href="#kitchen" data-nav>Kitchen</a>
+<a href="#bar" data-nav>Bar</a>
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
 </nav>
-<section id="top" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
-<div class="reel fadein" style="background: #1A1A18 url(film-tomato-poster.jpg) center / cover no-repeat;"><video src="film-tomato.mp4" poster="film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
-<div class="hscrim"></div>
-<div class="grain"></div>
-<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">[Opening statement that starts the discovery: who Brine is now, in 4 to 8 words]</p>
-
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#food" class="nl">The food</a>
-<a href="#drinks" class="nl">The drinks</a>
-<a href="#hospitality" class="nl">The hospitality</a>
-</nav>
-<a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img class="in2" src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res">Reserve a table</a>
-</div>
-
-
-
-<div class="corner bot">
-<div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. film, to be shot</span>
-<span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
-</div>
-<span class="lab" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
-</div>
-</section>
-
-<div style="background: #050404;">
-<section id="food" class="scr" aria-label="The food" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
-<img class="print pull" src="ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
-<div class="grain"></div>
-
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#food" class="nl on" aria-current="page">The food</a>
-<a href="#drinks" class="nl">The drinks</a>
-<a href="#hospitality" class="nl">The hospitality</a>
-</nav>
-<a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res">Reserve a table</a>
-</div>
-
-
-<div class="label">
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
-<span>Ferment No. 01</span>
-<span>Batch [ ]</span>
-</div>
-<div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
-<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">The food</h1>
-<div style="display: flex; flex-direction: column;">
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[What the kitchen believes, in one sentence of up to 15 words]</span>
-</div>
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[Who leads it and how they cook, up to 20 words]</span>
-</div>
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[Three to five ingredients the kitchen is proud of]</span>
-</div>
-</div>
-<div style="border-top: 0.5px dashed #231F20; margin-top: 4px; padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
-<span>Started [date]</span>
-<a href="#menu" class="ll" style="font-weight: 700;">Open the menu</a>
-</div>
-</div>
-
-<div class="corner bot lab">
-<div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
-<span style="line-height: 0.8;">The food</span>
-</div>
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">01 / 02</span>
-</div>
-</section>
-
+<main class="flow" style="background: #050404;">
 <section id="menu" class="scr" aria-label="The menu" style="background: #080605; color: #F6EFED; font-family: var(--font-serif); border-top: 0.5px solid rgba(246,239,237,0.15);">
 <div class="film">
 <img id="menuPhoto" class="bleed" src="ref-makers.jpg" alt="Reference: two young men in work aprons standing before shelves of small clay figures, in black and white" loading="lazy" style="object-position: 50% 40%;">
@@ -212,46 +138,109 @@ body{margin:0;background:#050404}
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);" id="menuCount">02 / 02</span>
 </div>
 </section>
-</div>
 
-<section id="drinks" class="scr" aria-label="The drinks" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
+<section id="kitchen" class="scr" aria-label="Kitchen" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
+<img class="print pull" src="ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
 <div class="grain"></div>
 
 <div class="corner top lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#food" class="nl">The food</a>
-<a href="#drinks" class="nl on" aria-current="page">The drinks</a>
-<a href="#hospitality" class="nl">The hospitality</a>
+<a href="#kitchen" class="nl on" aria-current="page">Kitchen</a>
+<a href="#bar" class="nl">Bar</a>
 </nav>
-<a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
+<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
 <img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
 
-<div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
-<span style="line-height: 0.8;">The drinks, to be built</span>
-<span style="line-height: 0.8;">By Brik Oven</span>
+
+<div class="label">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
+<span>Ferment No. 01</span>
+<span>Batch [ ]</span>
+</div>
+<div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
+<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
+<div style="display: flex; flex-direction: column;">
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[What the kitchen believes, in one sentence of up to 15 words]</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[Who leads it and how they cook, up to 20 words]</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #5E5347;">[Three to five ingredients the kitchen is proud of]</span>
+</div>
+</div>
+<div style="border-top: 0.5px dashed #231F20; margin-top: 4px; padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
+<span>Started [date]</span>
+<a href="#menu" class="ll" style="font-weight: 700;">Open the menu</a>
+</div>
+</div>
+
+<div class="corner bot lab">
+<div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
+<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
+<span style="line-height: 0.8;">Kitchen</span>
+</div>
+<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">01 / 02</span>
 </div>
 </section>
 
-<section id="hospitality" class="scr" aria-label="The hospitality" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
+<section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
+<div class="reel fadein" style="background: #1A1A18 url(film-tomato-poster.jpg) center / cover no-repeat;"><video src="film-tomato.mp4" poster="film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
+<div class="hscrim"></div>
+<div class="grain"></div>
+<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">[Opening statement that starts the discovery: who Brine is now, in 4 to 8 words]</p>
+
+<div class="corner top lab">
+<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
+<a href="#kitchen" class="nl">Kitchen</a>
+<a href="#bar" class="nl">Bar</a>
+</nav>
+<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
+<img class="in2" src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+</a>
+<a href="#reserve" class="res">Reserve a table</a>
+</div>
+
+
+
+<div class="cues lab">
+<a href="#kitchen" class="cue cue-up">Kitchen <span class="ar" aria-hidden="true">↑</span></a>
+<span class="cue-line" aria-hidden="true"></span>
+<a href="#bar" class="cue cue-dn"><span class="ar" aria-hidden="true">↓</span> Bar</a>
+</div>
+
+<div class="corner bot">
+<div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
+<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. film, to be shot</span>
+<span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
+</div>
+<span class="lab byline" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
+</div>
+</section>
+
+<section id="bar" class="scr" aria-label="Bar" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
 <div class="grain"></div>
 
 <div class="corner top lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#food" class="nl">The food</a>
-<a href="#drinks" class="nl">The drinks</a>
-<a href="#hospitality" class="nl on" aria-current="page">The hospitality</a>
+<a href="#kitchen" class="nl">Kitchen</a>
+<a href="#bar" class="nl on" aria-current="page">Bar</a>
 </nav>
-<a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
+<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
 <img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res">Reserve a table</a>
 </div>
 
 <div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
-<span style="line-height: 0.8;">The hospitality, to be built</span>
+<span style="line-height: 0.8;">The bar, to be built</span>
 <span style="line-height: 0.8;">By Brik Oven</span>
 </div>
 </section>
@@ -261,11 +250,10 @@ body{margin:0;background:#050404}
 
 <div class="corner top lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#food" class="nl">The food</a>
-<a href="#drinks" class="nl">The drinks</a>
-<a href="#hospitality" class="nl">The hospitality</a>
+<a href="#kitchen" class="nl">Kitchen</a>
+<a href="#bar" class="nl">Bar</a>
 </nav>
-<a href="#top" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
+<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
 <img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
 </a>
 <a href="#reserve" class="res" aria-current="page" style="background: #8E241F;">Reserve a table</a>
@@ -411,6 +399,28 @@ body{margin:0;background:#050404}
       go(acc > 0 ? 1 : -1);
     };
     window.addEventListener('wheel', window.__brinePager, { passive: false });
+  })();
+  (function () {
+    function land() {
+      if (location.hash) return;
+      var b = document.getElementById('brine');
+      if (b) window.scrollTo({ top: b.offsetTop, behavior: 'instant' });
+    }
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    land();
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      setTimeout(function () {
+        var b = document.getElementById('brine'), h = document.documentElement;
+        if (!b || location.hash || Math.abs(window.scrollY - b.offsetTop) > 4) return;
+        h.style.scrollSnapType = 'none';
+        window.scrollTo({ top: b.offsetTop - Math.round(window.innerHeight * 0.16), behavior: 'smooth' });
+        setTimeout(function () {
+          window.scrollTo({ top: b.offsetTop, behavior: 'smooth' });
+          setTimeout(function () { h.style.scrollSnapType = ''; }, 900);
+        }, 1100);
+      }, 2600);
+    }
+    window.addEventListener('load', function () { if (window.scrollY < 10) land(); });
   })();
 </script>
 </body>
