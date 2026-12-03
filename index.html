@@ -17,15 +17,15 @@
 @font-face{font-family:'Auger Mono';src:url('AugerMono-Medium.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'ES Dokument';src:url('ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-style:normal;font-display:swap}
 :root{--font-mono:'Auger Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;--font-serif:'ES Dokument',ui-serif,Georgia,'Times New Roman',serif}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
-.scr{scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+.scr{scroll-snap-align:start;box-sizing:border-box}
 body{margin:0;background:#050404}
 :focus-visible{outline:1px solid #F6EFED;outline-offset:3px}
 .scr{--i:clamp(24px,3.2vw,48px);position:relative;overflow:hidden;height:min(100vh,860px);min-height:620px}
 .print{position:absolute;top:0;height:100%;width:auto;transform:translateX(-50%);display:block;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 72%,transparent 100%)}
 .pull{animation:pull 2.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pull{from{filter:blur(14px);opacity:.4}to{filter:blur(0);opacity:1}}
-.grain{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background-image:url(grain.png);opacity:.08;mix-blend-mode:overlay}
+.grain{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background-image:url(grain.png);opacity:.05}
 .corner{position:absolute;left:var(--i);right:var(--i);display:flex;justify-content:space-between;gap:24px}
 .top{top:var(--i);align-items:center;height:36px}
 .bot{bottom:var(--i);align-items:flex-end}
@@ -45,7 +45,7 @@ body{margin:0;background:#050404}
 .film{position:absolute;top:clamp(12px,1.4vw,20px);left:clamp(12px,1.4vw,20px);right:clamp(12px,1.4vw,20px);bottom:clamp(12px,1.4vw,20px);overflow:hidden;background:#0c0a09}
 .lift{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:#211d19;mix-blend-mode:lighten}
 .vig{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
-.fgrain{position:absolute;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;background-image:url(grain.png);background-size:200px;opacity:.3;mix-blend-mode:overlay;animation:flick .9s steps(3) infinite}
+.fgrain{position:absolute;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;background-image:url(grain.png);background-size:200px;opacity:.16}
 @keyframes flick{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
 .scrim{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;background:linear-gradient(to top,rgba(8,6,5,.82),rgba(8,6,5,0))}
 .blurred{filter:grayscale(1) contrast(1.15) blur(16px) brightness(.38);transform:scale(1.05)}
@@ -57,35 +57,37 @@ body{margin:0;background:#050404}
 .mnav[hidden]{display:none}
 .layer{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
 .closehit{position:absolute;top:0;left:0;width:100%;height:100%;background:transparent;border:none;padding:0;cursor:pointer}
-.table{position:relative;width:960px;height:640px;margin-top:24px}
-.card{position:absolute;width:620px;height:auto;display:flex;overflow:hidden;box-shadow:0 26px 40px -18px rgba(0,0,0,.8),0 2px 5px rgba(0,0,0,.45);background-image:url(paper.png);background-blend-mode:multiply;background-size:420px;transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes deal{from{opacity:0;margin-top:60px}to{opacity:1;margin-top:0}}
-.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}
-.rail-v{flex:0 0 54px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0 18px}
-.rv-t{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.rv-n{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em}
-.card-body{flex:1 1 auto;min-width:0;padding:22px 24px 16px 4px;display:flex;flex-direction:column;gap:14px}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;align-content:start}
-.it-h{grid-column:1/-1;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;border-bottom:.5px solid currentColor;padding:2px 0 5px;opacity:.75}
-.it{display:flex;flex-direction:column;gap:3px;min-width:0}
-.it-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.it-n{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1.3}
-.it-p{font-family:var(--font-mono);font-size:10px;white-space:nowrap}
-.it-d{font-family:var(--font-serif);font-size:11px;line-height:1.38;opacity:.88}
-.it-d:empty{display:none}
-.it-tax{align-self:flex-end;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
-.bar-in{position:absolute;z-index:2;top:calc(var(--i) + 84px);bottom:calc(var(--i) + 48px);left:calc(var(--i) + 4vw);right:calc(var(--i) + 4vw);display:flex;flex-direction:column;gap:clamp(22px,3.4vh,40px)}
-.bar-head{display:flex;flex-direction:column;gap:12px;max-width:560px}
-.bar-line{margin:0;font-size:clamp(21px,1.9vw,27px);line-height:1.3}
-.bar-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 clamp(32px,4vw,64px);align-items:start}
-.bar-t{display:flex;justify-content:space-between;gap:12px;border-bottom:.5px solid rgba(246,239,237,.35);padding-bottom:8px;margin-bottom:14px;color:rgba(246,239,237,.85)}
-.bar-t i{font-style:normal;font-weight:400;opacity:.7}
-.ck{columns:2;column-gap:clamp(28px,3vw,48px)}
-.dr{break-inside:avoid;display:flex;flex-direction:column;gap:3px;padding:0 0 clamp(10px,1.6vh,15px)}
-.dr-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.dr-n{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.01em}
-.dr-p{font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:rgba(246,239,237,.85)}
-.dr-d{font-size:13.5px;line-height:1.38;color:rgba(246,239,237,.72)}
+.table{position:relative;margin-top:72px}
+.food-table{width:850px;height:742px}
+.bar-table{width:640px;height:746px}
+.sheet{position:absolute;box-sizing:border-box;overflow:hidden;color:#16130F;background:#F5F2EB url(paper-hm.jpg) 0 0/640px repeat;box-shadow:0 1px 1px rgba(0,0,0,.22),0 4px 10px -3px rgba(0,0,0,.35),0 28px 52px -20px rgba(0,0,0,.7),inset 0 0 40px rgba(110,90,60,.07);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) both}
+.sheet:nth-child(2){animation-delay:.08s}
+@keyframes deal{from{opacity:0;margin-top:50px}to{opacity:1;margin-top:0}}
+.sheet.page{width:559px;height:725px}
+.sheet.tall{width:285px;height:727px}
+.sheet-in{position:relative;box-sizing:border-box;transform:scale(.49);transform-origin:0 0}
+.page .sheet-in{width:1140px;height:1480px;padding:64px 84px 0 70px}
+.tall .sheet-in{width:582px;height:1484px;padding:70px 68px 0 66px}
+.sec{display:grid;grid-template-columns:346px minmax(0,1fr);margin-bottom:12px}
+.sec.nohead{display:block}
+.sec-h{font-family:var(--font-mono);font-size:29px;letter-spacing:.06em;display:flex;gap:30px;line-height:1}
+.grp{font-family:var(--font-serif);font-size:16px;margin:0 0 13px}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:30px;margin:0 0 16px}
+.mi-n{font-family:var(--font-mono);font-size:21px;font-weight:700;letter-spacing:.015em;line-height:1.2}
+.mi-p{font-family:var(--font-mono);font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap;min-width:66px}
+.mi-d{grid-column:1/2;font-family:var(--font-serif);font-size:20.5px;line-height:1.2;margin-top:3px}
+.mi-d:empty{display:none}
+.tall-h{display:flex;flex-direction:column;font-family:var(--font-mono);font-size:20px;letter-spacing:.13em;line-height:1.3;margin-bottom:56px}
+.tall-sub{font-size:14px;letter-spacing:.06em;margin-top:6px}
+.tall .mi{column-gap:20px;margin-bottom:22px}
+.tall .mi-n,.tall .mi-p{font-size:19.5px}
+.tall .mi-d{font-size:18.5px}
+.foot{position:absolute;right:64px;bottom:44px;font-family:var(--font-mono);font-size:16px;font-weight:700;letter-spacing:.06em}
+.pickhit{position:absolute;top:0;left:0;width:100%;height:100%;background:transparent;border:none;padding:0;cursor:pointer}
+.conn{width:22px;height:1px;background:rgba(246,239,237,.45)}
+.cue-here{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#F6EFED;line-height:.8;padding:2px 0}
+html[data-sec="brine"] .nl-l{background-size:100% 1px}
 .close-btn{position:absolute;z-index:4;right:var(--i);bottom:var(--i);background:transparent;border:none;padding:6px 0;color:#F6EFED;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:.8}
 .reel{position:absolute;top:0;left:0;width:100%;height:100%;display:block;filter:brightness(.82) contrast(1.05)}
 .reel video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -128,9 +130,10 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 .rsv-widget{flex:0 0 min(460px,46%);height:100%;max-height:660px;display:flex;flex-direction:column;gap:12px}
 .rg{flex:1 1 auto;width:100%;min-height:0;border:0;background:#FFFFFF;display:block}
 .rg-alt{align-self:flex-start;color:rgba(246,239,237,.75);text-decoration:none;padding:4px 0;font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
-@media (min-width:761px) and (max-width:1180px){.table{transform:scale(.8)}}
-@media (min-width:761px) and (max-height:820px){.table{transform:scale(.82)}.dr-d{font-size:12.5px}}
-@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:12px}.it-p{font-size:11px}.it-d{font-size:13px}.bar{height:auto !important;min-height:100vh;min-height:100dvh}.bar-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;padding:84px var(--i) 72px;gap:26px}.bar-line{font-size:20px}.bar-cols{grid-template-columns:minmax(0,1fr);gap:30px}.ck{columns:1}.dr-n{font-size:12px}.dr-d{font-size:14px}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}.dbar{display:none}.rsv{height:auto !important;min-height:100vh;min-height:100dvh}.rsv-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;align-items:stretch;gap:28px;padding:84px var(--i) 72px}.rsv-info{flex:none;gap:14px}.rsv-line{font-size:20px}.facts{font-size:14px;gap:8px 18px}.rsv-widget{flex:none;width:100%;height:auto;max-height:none}.rg{height:620px;flex:none}}
+@media (min-width:761px) and (max-width:1100px){.table{transform:scale(.84)}}
+@media (min-width:761px) and (max-height:840px){.table{transform:scale(.88);margin-top:44px}}
+@media (min-width:761px) and (max-height:740px){.table{transform:scale(.76);margin-top:30px}}
+@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.close-btn{right:24px;bottom:22px}.pickhit{display:none !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}.dbar{display:none}.rsv{height:auto !important;min-height:100vh;min-height:100dvh}.rsv-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;align-items:stretch;gap:28px;padding:84px var(--i) 72px}.rsv-info{flex:none;gap:14px}.rsv-line{font-size:20px}.facts{font-size:14px;gap:8px 18px}.rsv-widget{flex:none;width:100%;height:auto;max-height:none}.rg{height:620px;flex:none}#bar .corner.bot{display:none !important}.layer{align-items:flex-start;padding:68px 16px 56px;box-sizing:border-box}.table{width:100% !important;height:100% !important;margin:0;transform:none !important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding-bottom:10px;box-sizing:border-box}.sheet{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100% !important;height:auto !important;flex:none;overflow:visible}.sheet-in{transform:none !important;width:auto !important;height:auto !important;padding:22px 20px 44px !important}.sec{grid-template-columns:minmax(0,1fr) !important;row-gap:14px;margin-bottom:16px}.sec-h{font-size:15px;gap:14px}.grp{font-size:11.5px;margin-bottom:10px}.mi{column-gap:14px;margin-bottom:13px}.mi-n,.mi-p,.tall .mi-n,.tall .mi-p{font-size:12.5px}.mi-d,.tall .mi-d{font-size:13.5px;line-height:1.35}.tall-h{font-size:12.5px;margin-bottom:20px}.tall-sub{font-size:10px}.foot{right:20px;bottom:16px;font-size:9.5px}.cue-here{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -141,15 +144,18 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 <a href="#reserve" class="mb-r" data-nav>Reserve</a>
 </header>
 <nav class="mnav" id="mnav" aria-label="Main" hidden>
-<a href="#brine" data-nav>Brine</a>
 <a href="#kitchen" data-nav>Kitchen</a>
+<a href="#brine" data-nav>Larder</a>
 <a href="#bar" data-nav>Bar</a>
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
 </nav>
 <header class="dbar lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
+<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 14px;">
 <a href="#kitchen" class="nl nl-k">Kitchen</a>
+<span class="conn" aria-hidden="true"></span>
+<a href="#brine" class="nl nl-l">Larder</a>
+<span class="conn" aria-hidden="true"></span>
 <a href="#bar" class="nl nl-b">Bar</a>
 </nav>
 <a href="#brine" class="home" aria-label="Brine" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
@@ -177,7 +183,7 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div class="layer" id="menuLayer" role="dialog" aria-label="The menu" hidden>
 <button type="button" class="closehit" data-close aria-label="Close the menu"></button>
-<div class="table" id="menuTable">
+<div class="table food-table" id="menuTable">
 </div>
 <button type="button" class="close-btn" data-close>Close the menu</button>
 </div>
@@ -245,6 +251,8 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 <div class="cues lab">
 <a href="#kitchen" class="cue cue-up">Kitchen <span class="ar" aria-hidden="true">↑</span></a>
 <span class="cue-line" aria-hidden="true"></span>
+<span class="cue-here">Larder</span>
+<span class="cue-line" aria-hidden="true"></span>
 <a href="#bar" class="cue cue-dn"><span class="ar" aria-hidden="true">↓</span> Bar</a>
 </div>
 
@@ -257,43 +265,31 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </div>
 </section>
 
-<section id="bar" class="scr bar" aria-label="Bar" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
-<div class="grain"></div>
-<div class="bar-in">
-<div class="bar-head">
+<section id="bar" class="scr" aria-label="Bar" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
+<div class="film">
+<img id="barPhoto" class="bleed" src="bar-bartender.jpg" alt="The bar at Brine: a bartender at work beneath the lit shelves" loading="lazy" style="object-position: 50% 55%;">
+<div class="lift"></div>
+<div class="vig"></div>
+<div class="scrim"></div>
+<div class="fgrain"></div>
+</div>
+
+<div id="barBrief" class="brief">
 <span class="lab" style="color: rgba(246,239,237,0.85);">Bar</span>
-<p class="bar-line">[How the bar pours, in up to 14 words]</p>
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">[How the bar pours, in up to 14 words]</p>
+<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">[One line on the cocktails and the house ferments]</p>
+<button type="button" class="open-btn" id="openBar">Open the cocktail menu</button>
 </div>
-<div class="bar-cols">
-<div>
-<span class="bar-t lab">Signature cocktails</span>
-<div class="ck">
-<div class="dr"><div class="dr-top"><span class="dr-n">Elephant toes</span><span class="dr-p">₹895</span></div><span class="dr-d">Beetroot | Shiitake | Vermouth | Vodka | Orange | Brandy</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Salt &amp; pepper</span><span class="dr-p">₹895</span></div><span class="dr-d">Three pepper gin | Bitter bianco | Dry vermouth | Brine</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Cheese</span><span class="dr-p">₹895</span></div><span class="dr-d">Ketel One | Gruyère | Lapsang souchong | Apple cider</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Peanut 2.0</span><span class="dr-p">₹995</span></div><span class="dr-d">Templeton rye | Peanut butter | Berry cheong</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Coconut</span><span class="dr-p">₹895</span></div><span class="dr-d">Camikara rum | Toasted coconut | Kaffir lime ferment | Guava acid</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Coffee</span><span class="dr-p">₹1195</span></div><span class="dr-d">Don Julio blanco | Cocoa butter | Vermouth | Attikan Estate coffee | Campari</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Monchito</span><span class="dr-p">₹895</span></div><span class="dr-d">Camikara rum | Toasted coconut | Butterscotch | Pineapple sorbet | Coconut cream</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Espresso martini</span><span class="dr-p">₹895</span></div><span class="dr-d">Ketel One | Espresso | Flor de Caña Spresso | Banana cold foam</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Vesper</span><span class="dr-p">₹995</span></div><span class="dr-d">Tanqueray gin | Skyy vodka | Dry vermouth</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Picante de la casa</span><span class="dr-p">₹1195</span></div><span class="dr-d">Don Julio blanco | Coriander | Serrano chili | Agave | Tajin</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">High tea</span><span class="dr-p">₹895</span></div><span class="dr-d">Camikara rum | Coconut water | Sencha | Tropical fruit soda</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Manhattan</span><span class="dr-p">₹1195</span></div><span class="dr-d">Templeton rye | Cocchi vermouth | Bitters</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Weeds</span><span class="dr-p">₹995</span></div><span class="dr-d">Tanqueray gin | Seaweed | Dry vermouth | Brine</span></div>
+
+<div class="layer" id="barLayer" role="dialog" aria-label="The cocktail menu" hidden>
+<button type="button" class="closehit" data-close-bar aria-label="Close the cocktail menu"></button>
+<div class="table bar-table" id="barTable">
 </div>
+<button type="button" class="close-btn" data-close-bar>Close the menu</button>
 </div>
-<div>
-<span class="bar-t lab">Ferments &amp; house brews <i>0% ABV</i></span>
-<div class="dr"><div class="dr-top"><span class="dr-n">Kombucha</span><span class="dr-p">₹425</span></div><span class="dr-d">Hōjicha | Fresh ginger</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Sencha</span><span class="dr-p">₹395</span></div><span class="dr-d">Coconut water | Tropical fruit soda</span></div>
-<div class="dr"><div class="dr-top"><span class="dr-n">Mango</span><span class="dr-p">₹395</span></div><span class="dr-d">Passion fruit | Kaffir lime ferment</span></div>
-</div>
-</div>
-</div>
-<div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
-<span style="line-height: 0.8;">Bar</span>
-<span style="line-height: 0.8;">*Taxes apply</span>
+
+<div class="corner bot lab" style="z-index: 2;">
+<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Brine, the bar</span>
 </div>
 </section>
 
@@ -324,67 +320,84 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </main>
 <script>
 (function () {
-  var cards = [{"id": "dessert", "title": "Dessert", "n": "03 / 03", "bg": "#F1ECE3", "ink": "#9E2A26", "items": [{"head": false, "dish": true, "label": "", "name": "Crémeux", "desc": "Dark chocolate | Feuilletine | EVOO | Maldon", "price": "₹400"}, {"head": false, "dish": true, "label": "", "name": "Berries", "desc": "Almond crumble | Cream cheese foam | Meringue shards", "price": "₹550"}, {"head": false, "dish": true, "label": "", "name": "French toast", "desc": "Orange pound cake | Cream cheese", "price": "₹400"}, {"head": false, "dish": true, "label": "", "name": "Banana ice cream", "desc": "Candied walnut", "price": "₹225"}, {"head": false, "dish": true, "label": "", "name": "Ice cream or sorbet of the day", "desc": "", "price": "₹225"}]}, {"id": "big", "title": "Big", "n": "02 / 03", "bg": "#EEE6D6", "ink": "#4F463B", "items": [{"head": true, "dish": false, "label": "Vegetarian", "name": "", "desc": "", "price": ""}, {"head": false, "dish": true, "label": "", "name": "Halloumi burger", "desc": "Potato bun | Romesco | Basil | Oyster mushroom", "price": "₹550"}, {"head": false, "dish": true, "label": "", "name": "Miso fettuccine", "desc": "Black garlic | Chili | Shimeji", "price": "₹500"}, {"head": false, "dish": true, "label": "", "name": "Lasagne", "desc": "Burnt tomato | Celeriac bolognese | Spinach | Koji cream espuma | Basil dust", "price": "₹600"}, {"head": false, "dish": true, "label": "", "name": "Charred cabbage", "desc": "Miso butter | Black garlic emulsion | Chickpea", "price": "₹550"}, {"head": false, "dish": true, "label": "", "name": "Pea agnolotti", "desc": "Green pea | Spinach | Cauliflower purée | Miso caramel | Toasted pistachio crumble | Nori oil", "price": "₹650"}, {"head": true, "dish": false, "label": "Non vegetarian", "name": "", "desc": "", "price": ""}, {"head": false, "dish": true, "label": "", "name": "Crackling pork", "desc": "Chimichurri | Avo crema | Green apple", "price": "₹900"}, {"head": false, "dish": true, "label": "", "name": "Lamb belly", "desc": "Black pepper | Red wine & pomegranate reduction | Sweet potato | Koji cream | Fennel | Onion", "price": "₹800"}, {"head": false, "dish": true, "label": "", "name": "Duck tea", "desc": "Lacto ginger | Tare | Noodles | Duck breast", "price": "₹900"}, {"head": false, "dish": true, "label": "", "name": "Chicken breast", "desc": "Mustard jus | Carrot", "price": "₹650"}, {"head": false, "dish": true, "label": "", "name": "Catch of the day", "desc": "Asparagus | Dashi beurre blanc | Leek oil", "price": "₹850"}, {"head": false, "dish": true, "label": "", "name": "Confit duck", "desc": "Warm potato salad | Carrot purée | Preserved plum", "price": "₹900"}, {"head": false, "dish": true, "label": "", "name": "Striploin", "desc": "Shio koji | Broccoli | Bok choy | Chocolate jus", "price": "₹900"}, {"head": false, "dish": true, "label": "", "name": "Cheeseburger", "desc": "Prime rib | Chuck | Striploin | Mustard | Potato bun | Onions | Koji", "price": "₹750"}]}, {"id": "small", "title": "Small", "n": "01 / 03", "bg": "#F5F2EC", "ink": "#2C5785", "items": [{"head": true, "dish": false, "label": "Vegetarian", "name": "", "desc": "", "price": ""}, {"head": false, "dish": true, "label": "", "name": "Focaccia", "desc": "Lacto chili peppers | Kimchi butter | Labneh", "price": "₹325"}, {"head": false, "dish": true, "label": "", "name": "Honey toast", "desc": "Blue cheese | Sichuan peppercorns", "price": "₹350"}, {"head": false, "dish": true, "label": "", "name": "Stem salad", "desc": "Bok choy | Cabbage | Spinach | Shimeji | Miso guajillo vinaigrette", "price": "₹470"}, {"head": false, "dish": true, "label": "", "name": "Tomato mousse", "desc": "Tomatoes | Caramelised Kalamata olives | Cucumber | Dill oil", "price": "₹500"}, {"head": false, "dish": true, "label": "", "name": "Gnudi", "desc": "Cottage cheese | Beurre noisette | Thyme", "price": "₹425"}, {"head": true, "dish": false, "label": "Non vegetarian", "name": "", "desc": "", "price": ""}, {"head": false, "dish": true, "label": "", "name": "Buttermilk karaage", "desc": "Hot sauce | Chicken | Garlic dust", "price": "₹450"}, {"head": false, "dish": true, "label": "", "name": "Black caesar", "desc": "Charred kale | Romaine | Chicken skin | Parmesan | Anchovy", "price": "₹460"}, {"head": false, "dish": true, "label": "", "name": "Chicken skewers", "desc": "Tare | Bok choy leaf | Almond arbol sauce", "price": "₹450"}, {"head": false, "dish": true, "label": "", "name": "Beef tartare", "desc": "Potato pavé | Egg yolk | Parmesan | Mustard", "price": "₹450"}, {"head": false, "dish": true, "label": "", "name": "Fried sea bass", "desc": "Basil dust | Malt vinegar mist | Tartare", "price": "₹650"}, {"head": false, "dish": true, "label": "", "name": "Tiger prawns", "desc": "Prawn bisque | Prawn oil | Chermoula | Pearl couscous", "price": "₹850"}, {"head": false, "dish": true, "label": "", "name": "Octopus toast", "desc": "Brioche | Mackerel tare | Pickled onions | Chives | Chili", "price": "₹700"}, {"head": false, "dish": true, "label": "", "name": "Mackerel", "desc": "Burnt cherry tomato vierge | Dashi emulsion", "price": "₹750"}]}];
-  var slots = [{ x: "0px", y: "46px", r: "-4.5deg" }, { x: "330px", y: "0px", r: "3.5deg" }, { x: "150px", y: "24px", r: "-0.8deg" }];
-  var front = 'small';
-  var table = document.getElementById('menuTable');
-  var layer = document.getElementById('menuLayer');
-  var photo = document.getElementById('menuPhoto');
-  var brief = document.getElementById('menuBrief');
-  var folio = document.getElementById('menuFolio');
-  var count = document.getElementById('menuCount');
-  var els = {};
-  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
 
-  cards.forEach(function (c) {
-    var a = document.createElement('article');
-    a.className = 'card';
-    a.setAttribute('aria-label', c.title);
-    a.style.backgroundColor = c.bg;
-    a.style.color = c.ink;
-    a.innerHTML =
-      '<div class="rail-v"><span class="rv-t">' + esc(c.title) + '</span><span class="rv-n">' + c.n + '</span></div>' +
-      '<div class="card-body"><div class="items">' +
-      c.items.map(function (it) {
-        if (it.head) return '<span class="it-h">' + esc(it.label) + '</span>';
-        return '<div class="it"><div class="it-top"><span class="it-n">' + esc(it.name) + '</span><span class="it-p">' + esc(it.price) + '</span></div><span class="it-d">' + esc(it.desc) + '</span></div>';
-      }).join('') +
-      '</div><span class="it-tax">*Taxes apply</span></div>' +
-      '<button type="button" class="pickhit" aria-label="Pick up the ' + esc(c.title) + ' card" style="position:absolute;top:0;left:0;width:100%;height:100%;background:transparent;border:none;padding:0;cursor:pointer;"></button>';
-    a.querySelector('.pickhit').addEventListener('click', function () { front = c.id; layout(); });
-    els[c.id] = a;
-    table.appendChild(a);
-  });
-
-  function layout() {
-    var order = cards.filter(function (c) { return c.id !== front; })
-      .concat(cards.filter(function (c) { return c.id === front; }));
-    order.forEach(function (c, k) {
-      var a = els[c.id], s = slots[k];
-      a.style.left = s.x; a.style.top = s.y;
-      a.style.transform = 'rotate(' + s.r + ')';
-      a.style.zIndex = k + 1;
-      a.style.order = order.length - k;
-      a.querySelector('.pickhit').style.display = (c.id === front) ? 'none' : '';
+  // One printed sheet: a food page or a tall bar card.
+  function sheetHTML(c) {
+    var h = '<div class="sheet-in">';
+    if (c.isTall) {
+      h += '<div class="tall-h"><span>' + esc(c.h1) + '</span><span>' + esc(c.h2) + '</span>' +
+        (c.hasSub ? '<span class="tall-sub">' + esc(c.sub) + '</span>' : '') + '</div>';
+    }
+    c.secs.forEach(function (sc) {
+      h += '<div class="' + sc.cls + '">';
+      if (sc.hasHead) h += '<div class="sec-h"><span>' + esc(sc.num) + '</span><span>' + esc(sc.title) + '</span></div>';
+      h += '<div class="sec-b">';
+      sc.rows.forEach(function (it) {
+        if (it.grp) h += '<div class="grp">' + esc(it.label) + '</div>';
+        else h += '<div class="mi"><span class="mi-n">' + esc(it.name) + '</span><span class="mi-p">' + esc(it.price) + '</span><span class="mi-d">' + esc(it.desc) + '</span></div>';
+      });
+      h += '</div></div>';
     });
+    if (c.hasFoot) h += '<span class="foot">*TAXES APPLY</span>';
+    return h + '</div>';
   }
 
-  function setOpen(o) {
-    layer.hidden = !o;
-    photo.className = o ? 'bleed blurred' : 'bleed';
-    brief.className = o ? 'brief gone' : 'brief';
-    var phone = window.matchMedia('(max-width:760px)').matches;
-    folio.textContent = o ? (phone ? 'Scroll the cards' : 'Pick up a card to read it') : 'The menu';
-    count.style.display = o ? 'none' : '';
+  // A pop-up menu: photo blurs, brief fades, sheets are dealt onto the table.
+  function menu(o) {
+    var table = document.getElementById(o.table), layer = document.getElementById(o.layer);
+    var photo = document.getElementById(o.photo), brief = document.getElementById(o.brief);
+    var front = o.front, els = {};
+    o.sheets.forEach(function (c) {
+      var a = document.createElement('article');
+      a.className = c.cls;
+      a.setAttribute('aria-label', c.title);
+      a.innerHTML = sheetHTML(c);
+      if (o.pickable) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pickhit'; b.setAttribute('aria-label', 'Bring ' + c.title + ' to the front');
+        b.addEventListener('click', function () { front = c.id; layout(); });
+        a.appendChild(b);
+      }
+      els[c.id] = a; table.appendChild(a);
+    });
+    function layout() {
+      var order = o.pickable
+        ? o.sheets.filter(function (c) { return c.id !== front; }).concat(o.sheets.filter(function (c) { return c.id === front; }))
+        : o.sheets.slice();
+      order.forEach(function (c, k) {
+        var a = els[c.id], s = o.slots[k];
+        a.style.left = s.x; a.style.top = s.y; a.style.transform = 'rotate(' + s.r + ')';
+        a.style.zIndex = k + 1; a.style.order = o.pickable ? order.length - k : k + 1;
+        var p = a.querySelector('.pickhit'); if (p) p.style.display = (c.id === front) ? 'none' : '';
+      });
+    }
+    function setOpen(v) {
+      layer.hidden = !v;
+      photo.className = v ? 'bleed blurred' : 'bleed';
+      brief.className = v ? 'brief gone' : 'brief';
+      if (o.onToggle) o.onToggle(v);
+    }
+    layout();
+    document.getElementById(o.open).addEventListener('click', function () { setOpen(true); });
+    layer.querySelectorAll('[' + o.closeAttr + ']').forEach(function (b) { b.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) setOpen(false); });
   }
 
-  layout();
-  document.getElementById('openMenu').addEventListener('click', function () { setOpen(true); });
-  layer.querySelectorAll('[data-close]').forEach(function (b) {
-    b.addEventListener('click', function () { setOpen(false); });
+  var folio = document.getElementById('menuFolio'), count = document.getElementById('menuCount');
+  menu({
+    sheets: [{"id": "p2", "title": "Menu, page 2", "cls": "sheet page", "isTall": false, "h1": "", "h2": "", "sub": "", "hasSub": false, "hasFoot": true, "secs": [{"num": "02", "title": "BIG", "hasHead": true, "cls": "sec", "rows": [{"grp": true, "dish": false, "label": "Vegetarian", "name": "", "desc": "", "price": ""}, {"grp": false, "dish": true, "label": "", "name": "Lasagne |", "desc": "Burnt tomato | Celeriac bolognese | Spinach | Koji cream espuma | Basil dust", "price": "₹ 600"}, {"grp": false, "dish": true, "label": "", "name": "Charred cabbage |", "desc": "Miso butter | Black garlic emulsion | Chickpea", "price": "₹ 550"}, {"grp": false, "dish": true, "label": "", "name": "Pea agnolotti", "desc": "Green pea | Spinach | Cauliflower purée | Miso caramel | Toasted pistachio crumble | Nori oil", "price": "₹ 650"}, {"grp": true, "dish": false, "label": "Non Vegetarian", "name": "", "desc": "", "price": ""}, {"grp": false, "dish": true, "label": "", "name": "Crackling pork |", "desc": "Chimichurri | Avo crema | Green apple", "price": "₹ 900"}, {"grp": false, "dish": true, "label": "", "name": "Lamb belly |", "desc": "Black pepper | Red wine & pomegranate reduction | Sweet potato | Koji cream | Fennel | Onion", "price": "₹ 800"}, {"grp": false, "dish": true, "label": "", "name": "Duck tea |", "desc": "Lacto ginger | Tare | Noodles | Duck breast", "price": "₹ 900"}, {"grp": false, "dish": true, "label": "", "name": "Chicken breast |", "desc": "Mustard jus | Carrot", "price": "₹ 650"}, {"grp": false, "dish": true, "label": "", "name": "Catch of the day |", "desc": "Asparagus | Dashi beurre blanc | Leek oil", "price": "₹ 850"}, {"grp": false, "dish": true, "label": "", "name": "Confit duck |", "desc": "Warm potato salad | Carrot purée | Preserved plum", "price": "₹ 900"}, {"grp": false, "dish": true, "label": "", "name": "Striploin |", "desc": "Shio koji | Broccoli | Bok choy | Chocolate jus", "price": "₹ 900"}, {"grp": false, "dish": true, "label": "", "name": "Cheeseburger", "desc": "Prime rib | Chuck | Striploin | Mustard | Potato bun | Onions | Koji", "price": "₹ 750"}]}, {"num": "03", "title": "DESSERT", "hasHead": true, "cls": "sec", "rows": [{"grp": false, "dish": true, "label": "", "name": "Crémeux |", "desc": "Dark chocolate | Feuilletine | EVOO | Maldon", "price": "₹ 400"}, {"grp": false, "dish": true, "label": "", "name": "Berries |", "desc": "Almond crumble | Cream cheese foam | Meringue shards", "price": "₹ 550"}, {"grp": false, "dish": true, "label": "", "name": "French toast", "desc": "Orange pound cake | Cream cheese", "price": "₹ 400"}, {"grp": false, "dish": true, "label": "", "name": "Banana ice cream |", "desc": "Candied walnut", "price": "₹ 225"}, {"grp": false, "dish": true, "label": "", "name": "Ice cream or sorbet of the day", "desc": "", "price": "₹ 225"}]}]}, {"id": "p1", "title": "Menu, page 1", "cls": "sheet page", "isTall": false, "h1": "", "h2": "", "sub": "", "hasSub": false, "hasFoot": true, "secs": [{"num": "01", "title": "SMALL", "hasHead": true, "cls": "sec", "rows": [{"grp": true, "dish": false, "label": "Vegetarian", "name": "", "desc": "", "price": ""}, {"grp": false, "dish": true, "label": "", "name": "Focaccia |", "desc": "Lacto chili peppers | Kimchi butter | Labneh", "price": "₹ 325"}, {"grp": false, "dish": true, "label": "", "name": "Honey toast |", "desc": "Blue cheese | Sichuan peppercorns", "price": "₹ 350"}, {"grp": false, "dish": true, "label": "", "name": "Stem salad", "desc": "Bok choy | Cabbage | Spinach | Shimeji | Miso guajillo vinaigrette", "price": "₹ 470"}, {"grp": false, "dish": true, "label": "", "name": "Tomato mousse", "desc": "Tomatoes | Caramelised Kalamata olives | Cucumber | Dill oil", "price": "₹ 500"}, {"grp": false, "dish": true, "label": "", "name": "Gnudi |", "desc": "Cottage cheese | Beurre noisette | Thyme", "price": "₹ 425"}, {"grp": true, "dish": false, "label": "Non Vegetarian", "name": "", "desc": "", "price": ""}, {"grp": false, "dish": true, "label": "", "name": "Buttermilk karaage", "desc": "Hot sauce | Chicken | Garlic dust", "price": "₹ 450"}, {"grp": false, "dish": true, "label": "", "name": "Black caesar", "desc": "Charred kale | Romaine | Chicken skin | Parmesan | Anchovy", "price": "₹ 460"}, {"grp": false, "dish": true, "label": "", "name": "Chicken skewers |", "desc": "Tare | Bok choy leaf | Almond arbol sauce", "price": "₹ 450"}, {"grp": false, "dish": true, "label": "", "name": "Beef tartare |", "desc": "Potato pavé | Egg yolk | Parmesan | Mustard", "price": "₹ 450"}, {"grp": false, "dish": true, "label": "", "name": "Fried sea bass |", "desc": "Basil dust | Malt vinegar mist | Tartare", "price": "₹ 650"}, {"grp": false, "dish": true, "label": "", "name": "Tiger prawns |", "desc": "Prawn bisque | Prawn oil | Chermoula | Pearl couscous", "price": "₹ 850"}, {"grp": false, "dish": true, "label": "", "name": "Octopus toast |", "desc": "Brioche | Mackerel tare | Pickled onions | Chives | Chili", "price": "₹ 700"}, {"grp": false, "dish": true, "label": "", "name": "Mackerel |", "desc": "Burnt cherry tomato vierge | Dashi emulsion", "price": "₹ 750"}]}, {"num": "02", "title": "BIG", "hasHead": true, "cls": "sec", "rows": [{"grp": true, "dish": false, "label": "Vegetarian", "name": "", "desc": "", "price": ""}, {"grp": false, "dish": true, "label": "", "name": "Halloumi burger |", "desc": "Potato bun | Romesco | Basil | Oyster mushroom", "price": "₹ 550"}, {"grp": false, "dish": true, "label": "", "name": "Miso fettuccine |", "desc": "Black garlic | Chili | Shimeji", "price": "₹ 500"}]}]}], slots: [{"x": "300px", "y": "0px", "r": "2.2deg"}, {"x": "0px", "y": "22px", "r": "-1.6deg"}], front: 'p1', pickable: true,
+    table: 'menuTable', layer: 'menuLayer', photo: 'menuPhoto', brief: 'menuBrief', open: 'openMenu', closeAttr: 'data-close',
+    onToggle: function (v) {
+      var phone = window.matchMedia('(max-width:760px)').matches;
+      if (folio) folio.textContent = v ? (phone ? 'Scroll the menu' : 'Pick up a page to read it') : 'The menu';
+      if (count) count.style.display = v ? 'none' : '';
+    }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) setOpen(false); });
-
+  menu({
+    sheets: [{"id": "ck", "title": "Signature cocktails", "cls": "sheet tall", "isTall": true, "h1": "SIGNATURE", "h2": "COCKTAILS", "sub": "", "hasSub": false, "hasFoot": false, "secs": [{"num": "", "title": "", "hasHead": false, "cls": "sec nohead", "rows": [{"grp": false, "dish": true, "label": "", "name": "Elephant toes", "desc": "Beetroot | Shiitake | Vermouth | Vodka | Orange | Brandy", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Salt & pepper", "desc": "Three pepper gin | Bitter bianco | Dry vermouth | Brine", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Cheese", "desc": "Ketel One | Gruyère | Lapsang souchong | Apple cider", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Peanut 2.0", "desc": "Templeton rye | Peanut butter | Berry cheong", "price": "₹ 995"}, {"grp": false, "dish": true, "label": "", "name": "Coconut", "desc": "Camikara rum | Toasted coconut | Kaffir lime ferment | Guava acid", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Coffee", "desc": "Don Julio blanco | Cocoa butter | Vermouth | Attikan Estate coffee | Campari", "price": "₹ 1195"}, {"grp": false, "dish": true, "label": "", "name": "Monchito", "desc": "Camikara rum | Toasted coconut | Butterscotch | Pineapple sorbet | Coconut cream", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Espresso martini", "desc": "Ketel One | Espresso | Flor de Caña Spresso | Banana cold foam", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Vesper", "desc": "Tanqueray gin | Skyy vodka | Dry vermouth", "price": "₹ 995"}, {"grp": false, "dish": true, "label": "", "name": "Picante de la casa", "desc": "Don Julio blanco | Coriander | Serrano chili | Agave | Tajin", "price": "₹ 1195"}, {"grp": false, "dish": true, "label": "", "name": "High tea", "desc": "Camikara rum | Coconut water | Sencha | Tropical fruit soda", "price": "₹ 895"}, {"grp": false, "dish": true, "label": "", "name": "Manhattan", "desc": "Templeton rye | Cocchi vermouth | Bitters", "price": "₹ 1195"}, {"grp": false, "dish": true, "label": "", "name": "Weeds", "desc": "Tanqueray gin | Seaweed | Dry vermouth | Brine", "price": "₹ 995"}]}]}, {"id": "fb", "title": "Ferments and house brews", "cls": "sheet tall", "isTall": true, "h1": "FERMENTS &", "h2": "HOUSE BREWS", "sub": "(0% ABV)", "hasSub": true, "hasFoot": true, "secs": [{"num": "", "title": "", "hasHead": false, "cls": "sec nohead", "rows": [{"grp": false, "dish": true, "label": "", "name": "Kombucha", "desc": "Hōjicha | Fresh ginger", "price": "₹ 425"}, {"grp": false, "dish": true, "label": "", "name": "Sencha |", "desc": "Coconut water | Tropical fruit soda", "price": "₹ 395"}, {"grp": false, "dish": true, "label": "", "name": "Mango |", "desc": "Passion fruit | Kaffir lime ferment", "price": "₹ 395"}]}]}], slots: [{"x": "0px", "y": "10px", "r": "-1.4deg"}, {"x": "352px", "y": "0px", "r": "1.2deg"}], front: null, pickable: false,
+    table: 'barTable', layer: 'barLayer', photo: 'barPhoto', brief: 'barBrief', open: 'openBar', closeAttr: 'data-close-bar'
+  });
 
   var nb = document.getElementById('navBtn'), nv = document.getElementById('mnav');
   function setNav(o) {
@@ -394,6 +407,7 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
   }
   nb.addEventListener('click', function () { setNav(nv.hidden); });
   document.querySelectorAll('[data-nav]').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+
   var v = document.querySelector('.reel video');
   if (v) {
     v.muted = true;
@@ -402,34 +416,6 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
     go();
   }
 })();
-  (function () {
-    var lock = false, acc = 0, reset, last = 0, lockUntil = 0;
-    function secs() { return Array.prototype.slice.call(document.querySelectorAll('section.scr')); }
-    function current(list) {
-      var y = window.scrollY, best = 0, d = Infinity;
-      list.forEach(function (s, i) { var dd = Math.abs(s.offsetTop - y); if (dd < d) { d = dd; best = i; } });
-      return best;
-    }
-    function go(dir) {
-      var list = secs(); if (!list.length) return;
-      var i = Math.max(0, Math.min(list.length - 1, current(list) + dir));
-      lock = true; acc = 0; lockUntil = Date.now() + 750;
-      window.scrollTo({ top: list[i].offsetTop, behavior: 'smooth' });
-    }
-    window.__brinePager = function (e) {
-      if (e.ctrlKey) return;
-      if (document.documentElement.scrollHeight <= window.innerHeight + 10) return;
-      if (e.target && e.target.closest && e.target.closest('.table') && window.matchMedia('(max-width:760px)').matches) return;
-      e.preventDefault();
-      var now = Date.now(), quiet = now - last; last = now;
-      if (lock) { if (now > lockUntil && quiet > 180) lock = false; else return; }
-      acc += e.deltaY;
-      clearTimeout(reset); reset = setTimeout(function () { acc = 0; }, 220);
-      if (Math.abs(acc) < 25) return;
-      go(acc > 0 ? 1 : -1);
-    };
-    window.addEventListener('wheel', window.__brinePager, { passive: false });
-  })();
   (function () {
     function land() {
       if (location.hash) return;
