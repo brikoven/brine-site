@@ -88,8 +88,23 @@ body{margin:0;background:#050404}
 @keyframes bobu{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 @keyframes bobd{0%,100%{transform:none}50%{transform:translateY(3px)}}
 .cue-line{width:1px;height:22px;background:rgba(246,239,237,.45)}
+:root{--i:clamp(24px,3.2vw,48px)}
+.dbar{position:fixed;z-index:40;top:var(--i);left:var(--i);right:var(--i);height:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;pointer-events:none}
+.dbar>*{pointer-events:auto}
+.dbar::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:130px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))}
+html[data-sec="kitchen"] .nl-k,html[data-sec="menu"] .nl-k,html[data-sec="bar"] .nl-b{background-size:100% 1px}
+html[data-sec="reserve"] .dbar .res{background:#8E241F}
+.rsv-in{position:absolute;z-index:2;top:calc(var(--i) + 76px);bottom:calc(var(--i) + 44px);left:calc(var(--i) + 4vw);right:calc(var(--i) + 4vw);display:flex;justify-content:space-between;align-items:center;gap:6vw}
+.rsv-info{flex:0 1 420px;display:flex;flex-direction:column;gap:20px}
+.rsv-line{margin:0;font-size:clamp(21px,1.9vw,27px);line-height:1.3}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;font-size:15px;line-height:1.45}
+.facts dt{padding-top:3px;color:rgba(246,239,237,.7)}
+.facts dd{margin:0;color:rgba(246,239,237,.92)}
+.rsv-widget{flex:0 0 min(460px,46%);height:100%;max-height:660px;display:flex;flex-direction:column;gap:12px}
+.rg{flex:1 1 auto;width:100%;min-height:0;border:0;background:#FFFFFF;display:block}
+.rg-alt{align-self:flex-start;color:rgba(246,239,237,.75);text-decoration:none;padding:4px 0;font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
 @media (min-width:761px) and (max-width:860px){.table{transform:scale(.85)}}
-@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}}
+@media (max-width:760px){.scr{--i:20px;height:100vh;height:100dvh;min-height:520px}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.layer{align-items:flex-start;padding:68px 18px 56px;box-sizing:border-box}.close-btn{right:24px;bottom:22px}.table{width:100%;height:100%;margin:0;transform:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:8px;box-sizing:border-box}.card{position:relative !important;left:auto !important;top:auto !important;transform:none !important;width:100%;height:auto;flex:none}.pickhit{display:none !important}.items{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}.it-n{font-size:13px !important}.it-p{font-size:10px !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}.dbar{display:none}.rsv{height:auto !important;min-height:100vh;min-height:100dvh}.rsv-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;align-items:stretch;gap:28px;padding:84px var(--i) 72px}.rsv-info{flex:none;gap:14px}.rsv-line{font-size:20px}.facts{font-size:14px;gap:8px 18px}.rsv-widget{flex:none;width:100%;height:auto;max-height:none}.rg{height:620px;flex:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -106,6 +121,17 @@ body{margin:0;background:#050404}
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
 </nav>
+<header class="dbar lab">
+<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
+<a href="#kitchen" class="nl nl-k">Kitchen</a>
+<a href="#bar" class="nl nl-b">Bar</a>
+</nav>
+<a href="#brine" class="home" aria-label="Brine" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
+<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
+</a>
+<a href="#reserve" class="res">Reserve a table</a>
+</header>
+
 <main class="flow" style="background: #050404;">
 <section id="menu" class="scr" aria-label="The menu" style="background: #080605; color: #F6EFED; font-family: var(--font-serif); border-top: 0.5px solid rgba(246,239,237,0.15);">
 <div class="film">
@@ -143,16 +169,6 @@ body{margin:0;background:#050404}
 <img class="print pull" src="ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
 <div class="grain"></div>
 
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#kitchen" class="nl on" aria-current="page">Kitchen</a>
-<a href="#bar" class="nl">Bar</a>
-</nav>
-<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res">Reserve a table</a>
-</div>
 
 
 <div class="label">
@@ -197,16 +213,6 @@ body{margin:0;background:#050404}
 <div class="grain"></div>
 <p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">[Opening statement that starts the discovery: who Brine is now, in 4 to 8 words]</p>
 
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#kitchen" class="nl">Kitchen</a>
-<a href="#bar" class="nl">Bar</a>
-</nav>
-<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img class="in2" src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res">Reserve a table</a>
-</div>
 
 
 
@@ -228,16 +234,6 @@ body{margin:0;background:#050404}
 <section id="bar" class="scr" aria-label="Bar" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
 <div class="grain"></div>
 
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#kitchen" class="nl">Kitchen</a>
-<a href="#bar" class="nl on" aria-current="page">Bar</a>
-</nav>
-<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res">Reserve a table</a>
-</div>
 
 <div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
 <span style="line-height: 0.8;">The bar, to be built</span>
@@ -245,22 +241,27 @@ body{margin:0;background:#050404}
 </div>
 </section>
 
-<section id="reserve" class="scr" aria-label="Reservations" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
+<section id="reserve" class="scr rsv" aria-label="Reservations" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
 <div class="grain"></div>
-
-<div class="corner top lab">
-<nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 32px;">
-<a href="#kitchen" class="nl">Kitchen</a>
-<a href="#bar" class="nl">Bar</a>
-</nav>
-<a href="#brine" class="home" aria-label="Brine, home" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
-<img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
-</a>
-<a href="#reserve" class="res" aria-current="page" style="background: #8E241F;">Reserve a table</a>
+<div class="rsv-in">
+<div class="rsv-info">
+<span class="lab" style="color: rgba(246,239,237,0.85);">Reservations</span>
+<p class="rsv-line">[Booking line, up to 8 words]</p>
+<dl class="facts">
+<dt class="lab">Hours</dt><dd>Tuesday to Sunday, 5pm to 1am</dd>
+<dt class="lab">Tables</dt><dd>Held for two and a half hours. Walk-ins whenever there is room.</dd>
+<dt class="lab">Entry</dt><dd>Guests 21 and over</dd>
+<dt class="lab">Address</dt><dd>872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru 560038</dd>
+<dt class="lab">Events</dt><dd>Private dining for up to 120 guests: [contact]</dd>
+</dl>
 </div>
-
+<div class="rsv-widget">
+<iframe class="rg" src="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" title="Book a table at Brine with ReserveGo" loading="lazy"></iframe>
+<a class="rg-alt lab" href="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" target="_blank" rel="noopener">Open the booking page in a new tab</a>
+</div>
+</div>
 <div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
-<span style="line-height: 0.8;">Reservations, to be built</span>
+<span style="line-height: 0.8;">Brine</span>
 <span style="line-height: 0.8;">By Brik Oven</span>
 </div>
 </section>
@@ -421,6 +422,15 @@ body{margin:0;background:#050404}
       }, 2600);
     }
     window.addEventListener('load', function () { if (window.scrollY < 10) land(); });
+  })();
+  (function () {
+    function track() {
+      var y = window.scrollY + window.innerHeight * 0.45, cur = 'brine';
+      document.querySelectorAll('section.scr').forEach(function (sec) { if (sec.offsetTop <= y) cur = sec.id; });
+      document.documentElement.setAttribute('data-sec', cur);
+    }
+    window.addEventListener('scroll', track, { passive: true });
+    setTimeout(track, 60);
   })();
 </script>
 </body>
