@@ -194,6 +194,8 @@ html[data-sec="kitchen"] .ml-k,html[data-sec="brine"] .ml-l,html[data-sec="bar"]
 .enq-done h2{margin-top:22px}
 html.enq-open,html.enq-open body{overflow:hidden}
 @media (max-width:560px){.enq{padding-top:64px}.enq-card{transform:none;padding:20px 18px}.enq-grid{grid-template-columns:minmax(0,1fr)}}
+
+.enq-sum{margin-top:10px;padding-top:12px;border-top:.5px dotted #5E5347;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#16130F}
 </style>
 </head>
 <body>
@@ -597,19 +599,40 @@ html.enq-open,html.enq-open body{overflow:hidden}
     });
     var em = document.getElementById('enqEmail');
     if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { em.closest('.f').classList.add('bad'); ok = false; } else em.closest('.f').classList.remove('bad');
-    if (!ok) { msg.className = 'enq-msg err'; msg.textContent = 'Please fill in the marked fields. Guests can be 2 to 250.'; return; }
+    if (!ok) { msg.className = 'enq-msg err'; msg.textContent = 'Please fill in the marked fields. Guests can be 2 to 250.'; var bad = form.querySelector('.f.bad input, .f.bad select'); if (bad) { bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); bad.focus({ preventScroll: true }); } return; }
     var data = new URLSearchParams(new FormData(form));
     if (data.get('company')) return;
     var url = form.getAttribute('data-endpoint');
     if (!url) { msg.className = 'enq-msg err'; msg.textContent = 'This form isn\u2019t connected yet. Please call us to plan your celebration.'; return; }
-    send.disabled = true; msg.className = 'enq-msg'; msg.textContent = 'Sending\u2026';
-    fetch(url, { method: 'POST', mode: 'no-cors', body: data }).then(function () {
-      form.classList.add('enq-done');
-      form.innerHTML = '<div class="enq-top lab"><span>Celebrations</span><span>Received</span></div><h2>Thank you</h2><p class="enq-lede">We have your details and we\u2019ll get back to you soon.</p><div class="enq-foot"><span></span><button type="button" class="enq-send" data-enq-close>Close</button></div>';
-      form.querySelector('[data-enq-close]').addEventListener('click', close);
-    }).catch(function () {
-      send.disabled = false; msg.className = 'enq-msg err'; msg.textContent = 'That didn\u2019t go through. Check your connection and try again.';
-    });
+    send.disabled = true; send.textContent = 'Sending\u2026'; msg.className = 'enq-msg'; msg.textContent = '';
+    var who = { name: data.get('name'), occasion: data.get('occasion'), date: data.get('date'), guests: data.get('guests'), phone: data.get('phone') };
+    var done = false, timer = setTimeout(function () { fail(); }, 20000);
+    function fail() {
+      if (done) return; done = true; clearTimeout(timer);
+      send.disabled = false; send.textContent = 'Send';
+      msg.className = 'enq-msg err';
+      msg.textContent = 'Sorry, that didn\u2019t go through. Please try again in a minute.';
+      msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    fetch(url, { method: 'POST', body: data, redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) return fail();
+        if (done) return; done = true; clearTimeout(timer);
+        var d = who.date ? new Date(who.date + 'T00:00:00') : null;
+        var when = d && !isNaN(d) ? d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        var first = String(who.name || '').trim().split(/\s+/)[0];
+        form.classList.add('enq-done');
+        form.innerHTML = '<div class="enq-top lab"><span>Celebrations</span><span>Received</span></div>' +
+          '<h2></h2><p class="enq-lede"></p><p class="enq-lede enq-sum"></p>' +
+          '<div class="enq-foot"><span></span><button type="button" class="enq-send" data-enq-close>Close</button></div>';
+        form.querySelector('h2').textContent = 'Thank you' + (first ? ', ' + first : '') + '.';
+        form.querySelector('.enq-lede').textContent = 'We have your details and we\u2019ll call you on ' + who.phone + ' to plan it with you.';
+        form.querySelector('.enq-sum').textContent = [who.occasion, who.guests ? who.guests + ' guests' : '', when].filter(Boolean).join(' \u00b7 ');
+        form.querySelector('[data-enq-close]').addEventListener('click', close);
+        box.scrollTop = 0;
+      })
+      .catch(fail);
   });
 })();
 </script>
