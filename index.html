@@ -156,6 +156,10 @@ html[data-sec="gather"] .nl-b,html[data-sec="nights"] .nl-b{background-size:0 1p
 .x-btn:hover,.x-btn:focus-visible{background:#F6EFED;color:#16130F}
 .x-btn span{font-size:13px;line-height:1}
 .mlinks{display:none}
+.clink{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.clink:hover,.clink:focus-visible{color:#F6EFED}
+.mcontact{font-weight:700}
+.mnav .meta a.clink{font-family:var(--font-mono);font-size:inherit;line-height:1.6;padding:2px 0;color:#F6EFED;white-space:normal}
 @media (max-width:760px){
 .mlinks{position:fixed;z-index:40;top:calc(52px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:4px 0 10px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0))}
 .mlinks>*{pointer-events:auto}
@@ -241,7 +245,7 @@ fbq('track', 'PageView');
 <a href="#brine" data-nav>Larder</a>
 <a href="#bar" data-nav>Bar</a>
 <a href="#reserve" data-nav>Reservations</a>
-<div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
+<div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span><span class="mcontact">Call <a class="clink" href="tel:+917338537171">+91 733 853 7171</a></span><span class="mcontact"><a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr on Instagram</a></span></div>
 </nav>
 <nav class="mlinks lab" aria-label="Sections"><a href="#kitchen" class="ml ml-k">Kitchen</a><span class="conn" aria-hidden="true"></span><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#bar" class="ml ml-b">Bar</a></nav>
 <header class="dbar lab">
@@ -270,16 +274,12 @@ fbq('track', 'PageView');
 <h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
 <div style="display: flex; flex-direction: column;">
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Made here</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We make a fair bit from scratch. Breads, noodles, ferments, sauces. Our food is best enjoyed with a few plates passed around the table, in no particular order.</span>
-</div>
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Chef Joseph Mathew runs the kitchen.</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We make a fair bit from scratch. Breads, noodles, ferments, sauces. Most of it you&rsquo;ll recognise, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</span>
 </div>
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The menu</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Most of it you&rsquo;ll recognise. There&rsquo;s usually a twist from our larder.</span>
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The cook</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Chef Arjun Joseph Mathew.</span>
 </div>
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
@@ -394,6 +394,7 @@ fbq('track', 'PageView');
 <dt class="lab">Entry</dt><dd>Guests 21 and over</dd>
 <dt class="lab">Address</dt><dd>872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru 560038</dd>
 <dt class="lab">Grand gatherings</dt><dd>If it&rsquo;s a big celebration, this is the place for it. Room for up to 250 people. <button type="button" class="lnk" data-enquire>Send us the details</button></dd>
+<dt class="lab">Contact</dt><dd>Call us on <a class="clink" href="tel:+917338537171">+91 733 853 7171</a><br><a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr on Instagram</a></dd>
 </dl>
 </div>
 <div class="rsv-widget">
@@ -573,6 +574,7 @@ fbq('track', 'PageView');
     var href = el.getAttribute('href') || '';
     if (href === '#reserve' || el.classList.contains('res') || el.classList.contains('mb-r')) fire('trackCustom', 'ReserveClick', { section: where });
     if (href.indexOf('reservego') > -1) fire('track', 'FindLocation', { content_name: 'ReserveGo booking page' });
+    if (href.indexOf('tel:') === 0) fire('track', 'Contact', { content_name: 'Phone call', section: where });
     if (href.indexOf('instagram') > -1) fire('trackCustom', 'InstagramClick', { section: where });
   }, true);
   // a printed page or card opened full screen on phones
@@ -632,7 +634,7 @@ fbq('track', 'PageView');
       if (done) return; done = true; clearTimeout(timer);
       send.disabled = false; send.textContent = 'Send';
       msg.className = 'enq-msg err';
-      msg.textContent = 'Sorry, that didn\u2019t go through. Please try again in a minute.';
+      msg.textContent = 'Sorry, that didn\u2019t go through. Please try again, or call us on +91 733 853 7171.';
       msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     fetch(url, { method: 'POST', body: data, redirect: 'follow' })
