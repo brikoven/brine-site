@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brine</title>
-<meta name="description" content="Brine is a kitchen and bar in Indiranagar, Bengaluru, built for gathering. Plates to share, drinks from the same larder. Tuesday to Sunday, 5pm to 1am.">
+<meta name="description" content="Brine is a big old house in Indiranagar for dinner and drinks. Food to share, cocktails, and room for big groups. Tuesday to Sunday, 5pm to 1am.">
 <meta property="og:title" content="Brine">
-<meta property="og:description" content="A house to gather in. One kitchen, one bar, one larder, in Indiranagar.">
-<meta property="og:image" content="film-tomato-poster.jpg">
+<meta property="og:description" content="Brine. Dinner and drinks in a big old house in Indiranagar.">
+<meta property="og:image" content="facade-night.jpg">
 <meta name="theme-color" content="#0c0a09">
 <link rel="icon" href="wordmark-bone.svg" type="image/svg+xml">
 <link rel="preload" href="ESDokument-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -132,11 +132,48 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 .rsv-widget{flex:0 0 min(460px,46%);height:100%;max-height:660px;display:flex;flex-direction:column;gap:12px}
 .rg{flex:1 1 auto;width:100%;min-height:0;border:0;background:#FFFFFF;display:block}
 .rg-alt{align-self:flex-start;color:rgba(246,239,237,.75);text-decoration:none;padding:4px 0;font-weight:400;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.reel.house{overflow:hidden}
+.drift{position:absolute;top:-4%;left:-4%;width:108%;height:108%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.06) translate(-1.5%,-1%)}}
+html[data-sec="gather"] .nl-b,html[data-sec="nights"] .nl-b{background-size:0 1px}
+#menu .bleed:not(.blurred){filter:grayscale(1) contrast(1.08) brightness(1.45)}
+#menu .vig{opacity:.6}
+/* menu paper on labels */
+.label{background:#F5F2EB url(paper-hm.jpg) 0 0/640px repeat !important;background-blend-mode:normal !important;color:#16130F;box-shadow:0 1px 1px rgba(0,0,0,.22),0 4px 10px -3px rgba(0,0,0,.35),0 28px 52px -20px rgba(0,0,0,.7),inset 0 0 40px rgba(110,90,60,.07)}
+@media (max-width:760px){#kitchen .corner.bot,#nights .corner.bot,#gather .corner.bot{display:none !important}#gather .brief .sub{display:block !important;font-size:15px !important}}
 @media (min-width:761px) and (max-width:1100px){.table{transform:scale(.84)}}
 @media (min-width:761px) and (max-height:840px){.table{transform:scale(.88);margin-top:44px}}
 @media (min-width:761px) and (max-height:740px){.table{transform:scale(.76);margin-top:30px}}
 @media (max-width:760px){html{scroll-snap-type:none}.scr{--i:20px;height:100vh;height:100lvh;min-height:520px;scroll-snap-align:none}.flow{overflow-anchor:none}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.close-btn{right:24px;bottom:22px}.pickhit{display:none !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}.dbar{display:none}.rsv{height:auto !important;min-height:100vh;min-height:100lvh}.rsv-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;align-items:stretch;gap:28px;padding:84px var(--i) 72px}.rsv-info{flex:none;gap:14px}.rsv-line{font-size:20px}.facts{font-size:14px;gap:8px 18px}.rsv-widget{flex:none;width:100%;height:auto;max-height:none}.rg{height:620px;flex:none}#bar .corner.bot{display:none !important}.cue-here{display:none}.layer{position:fixed;z-index:35;background:rgba(12,10,9,.94);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px 14px calc(56px + env(safe-area-inset-bottom));box-sizing:border-box}.m-hint{display:block;flex:none;text-align:center;color:rgba(246,239,237,.7);font-weight:400;pointer-events:none}.table{flex:none;margin:0;transform:none !important}.sheet{animation:none;cursor:pointer}.sheet.page{width:calc(1140px * var(--kp,.28)) !important;height:calc(1480px * var(--kp,.28)) !important}.page .sheet-in{transform:scale(var(--kp,.28))}.food-table{width:calc(1140px * var(--kp,.28) + 30px) !important;height:calc(1480px * var(--kp,.28) + 20px) !important}.food-table .sheet.front{left:0 !important;top:20px !important;transform:rotate(-1.2deg) !important}.food-table .sheet.back{left:30px !important;top:0 !important;transform:rotate(2.4deg) !important}.bar-table{display:flex;gap:12px;width:auto !important;height:auto !important}.bar-table .sheet{position:relative !important;left:auto !important;top:auto !important}.sheet.tall{width:calc(582px * var(--kt,.3)) !important;height:calc(1484px * var(--kt,.3)) !important}.tall .sheet-in{transform:scale(var(--kt,.3))}.pickhit{display:none !important}html.menu-open,html.menu-open body{overflow:hidden}.reader{position:fixed;inset:0;z-index:60;background:#0c0a09;display:flex;align-items:center;justify-content:center;padding:0 0 26px;box-sizing:border-box}.reader .sheet{position:relative !important;left:auto !important;top:auto !important;transform:none !important;margin:0}.reader .page .sheet-in{width:760px;height:auto;padding:48px 46px 44px}.reader .page .sec{display:block;margin-bottom:26px}.reader .page .sec-h{margin-bottom:18px}.reader .page .mi{margin-bottom:10px}.reader .page .foot{position:static;display:block;text-align:right;margin-top:10px}.reader .tall .sheet-in{height:auto;padding-bottom:50px}.reader-x{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;color:rgba(246,239,237,.6)}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+.lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
+.enq[hidden]{display:none}
+.enq-hit{position:fixed;inset:0;background:transparent;border:0;cursor:pointer}
+.enq-card{position:relative;width:min(600px,100%);box-sizing:border-box;padding:24px 28px 22px;font-family:var(--font-mono);transform:rotate(-.6deg)}
+.enq-card{background:#F5F2EB url(paper-hm.jpg) 0 0/640px repeat !important;background-blend-mode:normal !important;color:#16130F;box-shadow:0 1px 1px rgba(0,0,0,.22),0 4px 10px -3px rgba(0,0,0,.35),0 28px 52px -20px rgba(0,0,0,.7),inset 0 0 40px rgba(110,90,60,.07)}
+.enq-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:.5px dashed #231F20}
+.enq-card h2{margin:16px 0 4px;font-family:var(--font-serif);font-weight:400;font-size:30px;line-height:1.1}
+.enq-lede{margin:0 0 14px;font-family:var(--font-serif);font-size:15px;color:#5E5347}
+.enq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}
+.f{display:flex;flex-direction:column;gap:4px;border-top:.5px dotted #5E5347;padding:10px 0}
+.f.wide{grid-column:1/-1}
+.f .lab{font-size:10px}
+.f input,.f select,.f textarea{font-family:var(--font-serif);font-size:16px;color:#231F20;background:rgba(255,255,255,.55);border:0;border-bottom:1px solid rgba(35,31,32,.35);border-radius:0;padding:8px 6px;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,#231F20 50%),linear-gradient(135deg,#231F20 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.f textarea{resize:vertical;min-height:72px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:1px solid #231F20;outline-offset:0}
+.f.bad input,.f.bad select{border-bottom-color:#B7312C;background-color:rgba(183,49,44,.08)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enq-msg{min-height:20px;margin:8px 0 0;font-family:var(--font-serif);font-size:15px}
+.enq-msg.err{color:#8E241F}
+.enq-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;padding-top:14px;border-top:.5px dashed #231F20;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.enq-send{height:44px;padding:0 22px;background:#B7312C;color:#F6EFED;border:0;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.enq-send:hover,.enq-send:focus-visible{background:#8E241F}
+.enq-send[disabled]{opacity:.6;cursor:wait}
+.enq-done h2{margin-top:22px}
+html.enq-open,html.enq-open body{overflow:hidden}
+@media (max-width:560px){.enq{padding-top:64px}.enq-card{transform:none;padding:20px 18px}.enq-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -169,7 +206,7 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 <main class="flow" style="background: #050404;">
 <section id="menu" class="scr" aria-label="The menu" style="background: #080605; color: #F6EFED; font-family: var(--font-serif); border-top: 0.5px solid rgba(246,239,237,0.15);">
 <div class="film">
-<img id="menuPhoto" class="bleed" src="ref-makers.jpg" alt="Reference: two young men in work aprons standing before shelves of small clay figures, in black and white" loading="lazy" style="object-position: 50% 40%;">
+<img id="menuPhoto" class="bleed" src="night-guests.jpg" alt="Guests at dinner in the house, the bar lit behind them" loading="lazy" style="object-position: 50% 50%;">
 <div class="lift"></div>
 <div class="vig"></div>
 <div class="scrim"></div>
@@ -178,8 +215,8 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div id="menuBrief" class="brief">
 <span class="lab" style="color: rgba(246,239,237,0.85);">The menu</span>
-<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">Made for the middle of the table. Order a few for everyone, then a few more.</p>
-<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Familiar dishes, each with something from the larder in it.</p>
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">Inspired food for sharing and tasting. A table of six can try most of the menu.</p>
+<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Most of it you&rsquo;ll recognise. There&rsquo;s usually a twist from our larder.</p>
 <button type="button" class="open-btn" id="openMenu">Open the menu</button>
 </div>
 
@@ -193,7 +230,6 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div class="corner bot lab" style="z-index: 2;">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
 <span style="line-height: 0.8;" id="menuFolio">The menu</span>
 </div>
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);" id="menuCount">02 / 02</span>
@@ -201,7 +237,7 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </section>
 
 <section id="kitchen" class="scr" aria-label="Kitchen" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
-<img class="print pull" src="ref-fish.jpg" alt="Reference: a cured fish fillet on a dark terracotta plate beside half a lime" style="left: 64%; filter: brightness(.88);">
+<img class="print pull" src="photo-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on a stoneware plate" style="left: 64%;">
 <div class="grain"></div>
 
 
@@ -215,11 +251,11 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 <div style="display: flex; flex-direction: column;">
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food for sharing, cooked from a larder we keep adding to.</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food you share, with a few things we make ourselves.</span>
 </div>
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Led by Chef Joseph Mathew, a kitchen that cooks for the whole table.</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Chef Joseph Mathew runs the kitchen.</span>
 </div>
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
@@ -233,7 +269,6 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div class="corner bot lab">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. image, to be shot</span>
 <span style="line-height: 0.8;">Kitchen</span>
 </div>
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);">01 / 02</span>
@@ -241,10 +276,10 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </section>
 
 <section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
-<div class="reel fadein" style="background: #1A1A18 url(film-tomato-poster.jpg) center / cover no-repeat;"><video src="film-tomato.mp4" poster="film-tomato-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Reference film: a chef plates a tomato dome on black rice, topped with pickle slices and a green oil"></video></div>
+<div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
 <div class="hscrim"></div>
 <div class="grain"></div>
-<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A house to gather in.</p>
+<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A big old house with a kitchen and a bar, connected through a larder.</p>
 
 
 
@@ -259,7 +294,6 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div class="corner bot">
 <div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span class="refnote" style="font-weight: 400; opacity: 0.75;">Ref. film, to be shot</span>
 <span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
 </div>
 <span class="lab byline" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
@@ -277,8 +311,8 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 
 <div id="barBrief" class="brief">
 <span class="lab" style="color: rgba(246,239,237,0.85);">Bar</span>
-<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">The same shelves as the kitchen, worked from the other side.</p>
-<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Cocktails for a long evening, and house brews for those not drinking.</p>
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A bar enveloped in copper, ageing with time and energy.</p>
+<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Cocktails, and a few house brews if you&rsquo;re not drinking.</p>
 <button type="button" class="open-btn" id="openBar">Open the cocktail menu</button>
 </div>
 
@@ -291,7 +325,56 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </div>
 
 <div class="corner bot lab" style="z-index: 2;">
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Brine, the bar</span>
+<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">The bar</span>
+</div>
+</section>
+
+<section id="gather" class="scr" aria-label="Gatherings" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
+<div class="film">
+<img class="bleed" src="room-longtable.jpg" alt="A long wooden table set for a group, under the glass-block roof of the house" loading="lazy" style="object-position: 50% 62%;">
+<div class="lift"></div>
+<div class="vig"></div>
+<div class="scrim"></div>
+<div class="fgrain"></div>
+</div>
+<div class="brief">
+<span class="lab" style="color: rgba(246,239,237,0.85);">Grand gatherings</span>
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A place for grand gatherings.</p>
+<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">If it&rsquo;s a big celebration, this is the place for it. Tell us a bit about it and we&rsquo;ll get back to you.</p>
+<button type="button" class="open-btn" data-enquire>Plan a celebration</button>
+</div>
+<div class="corner bot lab" style="z-index: 2;">
+<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Grand gatherings</span>
+</div>
+</section>
+
+<section id="nights" class="scr" aria-label="Larder Nights" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
+<img class="print pull" src="photo-cup-dark.jpg" alt="A hand holding a dark clay cup of ice cream, a wooden spoon of crumble resting across it" loading="lazy" style="left: 64%;">
+<div class="grain"></div>
+<div class="label">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
+<span>Now and then</span>
+<span>Few seats</span>
+</div>
+<div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
+<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Larder Nights</h1>
+<div style="display: flex; flex-direction: column;">
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food, ferments and some art.</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The house</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We close for the night and keep it small.</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">How to come</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We put it on Instagram first.</span>
+</div>
+</div>
+</div>
+<div class="corner bot lab">
+<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Larder Nights</span>
 </div>
 </section>
 
@@ -300,14 +383,13 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 <div class="rsv-in">
 <div class="rsv-info">
 <span class="lab" style="color: rgba(246,239,237,0.85);">Reservations</span>
-<p class="rsv-line">Bring your people.</p>
+<p class="rsv-line">Coming over? Book a table.</p>
 <dl class="facts">
 <dt class="lab">Hours</dt><dd>Tuesday to Sunday, 5pm to 1am</dd>
 <dt class="lab">Tables</dt><dd>Held for two and a half hours. Walk-ins whenever there is room.</dd>
 <dt class="lab">Entry</dt><dd>Guests 21 and over</dd>
 <dt class="lab">Address</dt><dd>872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru 560038</dd>
-<dt class="lab">Events</dt><dd>Birthdays, anniversaries and office evenings, for up to 120 guests.</dd>
-<dt class="lab">Larder Nights</dt><dd>Now and then, we close the house for a few hours of food, ferments and art. Announced first on Instagram.</dd>
+<dt class="lab">Grand gatherings</dt><dd>If it&rsquo;s a big celebration, this is the place for it. Room for up to 250 people. <button type="button" class="lnk" data-enquire>Send us the details</button></dd>
 </dl>
 </div>
 <div class="rsv-widget">
@@ -321,6 +403,28 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
 </div>
 </section>
 </main>
+<div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
+<button type="button" class="enq-hit" data-enq-close aria-label="Close the form"></button>
+<form class="enq-card" id="enqForm" data-endpoint="" novalidate>
+<div class="enq-top lab"><span>Celebrations</span><span>Up to 250 guests</span></div>
+<h2 id="enqTitle">Tell us about it</h2>
+<p class="enq-lede">A few details and we&rsquo;ll get back to you.</p>
+<div class="enq-grid">
+<label class="f"><span class="lab">Your name</span><input id="enqName" name="name" autocomplete="name" required></label>
+<label class="f"><span class="lab">Phone</span><input id="enqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label class="f wide"><span class="lab">Email</span><input id="enqEmail" name="email" type="email" autocomplete="email"></label>
+<label class="f"><span class="lab">Occasion</span><select id="enqOccasion" name="occasion" required><option value="">Choose one</option><option>Birthday</option><option>Anniversary</option><option>Office party</option><option>Engagement or wedding</option><option>Something else</option></select></label>
+<label class="f"><span class="lab">Date</span><input id="enqDate" name="date" type="date" required></label>
+<label class="f"><span class="lab">Guests</span><input id="enqGuests" name="guests" type="number" min="2" max="250" inputmode="numeric" required></label>
+<label class="f"><span class="lab">Time</span><select id="enqTime" name="time"><option value="">Any time</option><option>Early evening</option><option>Dinner</option><option>Late night</option></select></label>
+<label class="f wide"><span class="lab">Anything else</span><textarea id="enqNotes" name="notes" rows="3"></textarea></label>
+<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+</div>
+<p class="enq-msg" id="enqMsg" role="status"></p>
+<div class="enq-foot"><button type="button" class="lnk" data-enq-close>Close</button><button type="submit" class="enq-send" id="enqSend">Send</button></div>
+</form>
+</div>
+
 <script>
 (function () {
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
@@ -461,6 +565,43 @@ html[data-sec="reserve"] .dbar .res{background:#8E241F}
     v.addEventListener('canplay', go);
     go();
   }
+})();
+</script>
+<script>(function () {
+  var box = document.getElementById('enq'), form = document.getElementById('enqForm');
+  if (!box || !form) return;
+  var msg = document.getElementById('enqMsg'), send = document.getElementById('enqSend'), last = null;
+  var d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  document.getElementById('enqDate').min = today;
+  function open(e) { last = e && e.currentTarget; box.hidden = false; document.documentElement.classList.add('enq-open'); setTimeout(function () { document.getElementById('enqName').focus(); }, 50); }
+  function close() { box.hidden = true; document.documentElement.classList.remove('enq-open'); if (last) last.focus(); }
+  document.querySelectorAll('[data-enquire]').forEach(function (b) { b.addEventListener('click', open); });
+  box.querySelectorAll('[data-enq-close]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  if (location.hash === '#enquire') open();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var bad = !el.value.trim() || (el.type === 'number' && (+el.value < 2 || +el.value > 250));
+      el.closest('.f').classList.toggle('bad', bad); if (bad) ok = false;
+    });
+    var em = document.getElementById('enqEmail');
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { em.closest('.f').classList.add('bad'); ok = false; } else em.closest('.f').classList.remove('bad');
+    if (!ok) { msg.className = 'enq-msg err'; msg.textContent = 'Please fill in the marked fields. Guests can be 2 to 250.'; return; }
+    var data = new URLSearchParams(new FormData(form));
+    if (data.get('company')) return;
+    var url = form.getAttribute('data-endpoint');
+    if (!url) { msg.className = 'enq-msg err'; msg.textContent = 'This form isn\u2019t connected yet. Please call us to plan your celebration.'; return; }
+    send.disabled = true; msg.className = 'enq-msg'; msg.textContent = 'Sending\u2026';
+    fetch(url, { method: 'POST', mode: 'no-cors', body: data }).then(function () {
+      form.classList.add('enq-done');
+      form.innerHTML = '<div class="enq-top lab"><span>Celebrations</span><span>Received</span></div><h2>Thank you</h2><p class="enq-lede">We have your details and we\u2019ll get back to you soon.</p><div class="enq-foot"><span></span><button type="button" class="enq-send" data-enq-close>Close</button></div>';
+      form.querySelector('[data-enq-close]').addEventListener('click', close);
+    }).catch(function () {
+      send.disabled = false; msg.className = 'enq-msg err'; msg.textContent = 'That didn\u2019t go through. Check your connection and try again.';
+    });
+  });
 })();
 </script>
 <script>  (function () {
