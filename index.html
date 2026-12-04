@@ -174,7 +174,12 @@ html[data-sec="kitchen"] .ml-k,html[data-sec="brine"] .ml-l,html[data-sec="bar"]
 .layer{padding-top:146px !important}
 .x-btn{position:fixed;top:calc(96px + env(safe-area-inset-top));right:16px;height:36px}
 .rsv-in{padding-top:116px !important}
-.scr{--sb:calc(max(calc(100lvh - 100svh), 60px) + 36px)}
+.scr{--sb:96px}
+@supports (height:100svh){.scr{--sb:calc(max(calc(100lvh - 100svh), 60px) + 36px)}}
+.mbar{background:#0C0A09 !important;height:52px}
+.mlinks{background:#0C0A09 !important;top:calc(52px + env(safe-area-inset-top)) !important;padding:0 0 8px !important;border-bottom:.5px solid rgba(246,239,237,.12)}
+.mnav:not([hidden]) ~ .mlinks{display:none}
+.mbar,.mlinks{transform:translateZ(0)}
 .stmt{bottom:calc(var(--i) + 40px + var(--sb)) !important}
 .scr>.corner.bot{bottom:calc(var(--i) + var(--sb) - 8px)}
 .cue-dn{bottom:calc(var(--i) + var(--sb) - 8px)}
@@ -678,19 +683,25 @@ fbq('track', 'PageView');
     }
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     land();
-    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var touched = false;
+    function stop() { touched = true; }
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, once: true }); });
+    var phone = window.matchMedia && window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the peek is a desktop hint only, and never runs once the visitor has touched the page
+    if (!phone && !calm) {
       setTimeout(function () {
         var b = document.getElementById('brine'), h = document.documentElement;
-        if (!b || location.hash || Math.abs(window.scrollY - b.offsetTop) > 4) return;
+        if (touched || !b || location.hash || Math.abs(window.scrollY - b.offsetTop) > 4) return;
         h.style.scrollSnapType = 'none';
         window.scrollTo({ top: b.offsetTop - Math.round(window.innerHeight * 0.16), behavior: 'smooth' });
         setTimeout(function () {
-          window.scrollTo({ top: b.offsetTop, behavior: 'smooth' });
+          if (!touched) window.scrollTo({ top: b.offsetTop, behavior: 'smooth' });
           setTimeout(function () { h.style.scrollSnapType = ''; }, 900);
         }, 1100);
       }, 2600);
     }
-    window.addEventListener('load', function () { if (window.scrollY < 10) land(); });
+    window.addEventListener('load', function () { if (!touched && window.scrollY < 10) land(); });
   })();
 </script>
 <script>  (function () {
