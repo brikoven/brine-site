@@ -156,6 +156,8 @@ html[data-sec="gather"] .nl-b,html[data-sec="nights"] .nl-b{background-size:0 1p
 .x-btn:hover,.x-btn:focus-visible{background:#F6EFED;color:#16130F}
 .x-btn span{font-size:13px;line-height:1}
 .mlinks{display:none}
+.reel video::-webkit-media-controls,.reel video::-webkit-media-controls-panel,.reel video::-webkit-media-controls-overlay-play-button,.reel video::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none;opacity:0 !important}
+.reel video{pointer-events:none}
 .fld-lead span{display:block;font-size:15.5px !important}
 .menu-link{color:#16130F;font-size:inherit;text-decoration-thickness:1px}
 .menu-link:hover,.menu-link:focus-visible{text-decoration-thickness:2px}
@@ -174,8 +176,12 @@ html[data-sec="kitchen"] .ml-k,html[data-sec="brine"] .ml-l,html[data-sec="bar"]
 .layer{padding-top:146px !important}
 .x-btn{position:fixed;top:calc(96px + env(safe-area-inset-top));right:16px;height:36px}
 .rsv-in{padding-top:116px !important}
-.scr{--sb:96px}
-@supports (height:100svh){.scr{--sb:calc(max(calc(100lvh - 100svh), 60px) + 36px)}}
+/* phones: the page scrolls inside one fixed pane, a screen at a time, so browser bars never resize it */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.flow{position:fixed;top:0;left:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scroll-behavior:smooth}
+.flow>.scr{height:100% !important;min-height:0 !important;scroll-snap-align:start;scroll-snap-stop:always}
+.flow>#reserve{height:auto !important;min-height:100% !important;scroll-snap-stop:normal}
+.scr{--sb:84px}
 .mbar{background:#0C0A09 !important;height:52px}
 .mlinks{background:#0C0A09 !important;top:calc(52px + env(safe-area-inset-top)) !important;padding:0 0 8px !important;border-bottom:.5px solid rgba(246,239,237,.12)}
 .mnav:not([hidden]) ~ .mlinks{display:none}
@@ -323,7 +329,7 @@ fbq('track', 'PageView');
 
 
 <section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
-<div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
+<div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
 <div class="hscrim"></div>
 <div class="grain"></div>
 <p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A big old house with a kitchen and a bar, connected through a larder.</p>
@@ -566,6 +572,18 @@ fbq('track', 'PageView');
 </script>
 <script>document.querySelectorAll("[data-open-menu]").forEach(function(b){b.addEventListener("click",function(){var o=document.getElementById("openMenu");if(o)o.click();});});</script>
 <script>(function () {
+  var v = document.querySelector('.reel video'); if (!v) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.controls = false;
+  function go() { if (!v.paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  ['touchstart', 'touchend', 'click', 'scroll', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, go, { passive: true, capture: true });
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+  v.addEventListener('pause', function () { if (!document.hidden) setTimeout(go, 300); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) go(); }).observe(v);
+  go();
+})();</script>
+<script>(function () {
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     document.querySelectorAll('.layer:not([hidden])').forEach(function (l) { var b = l.querySelector('[data-close],[data-close-bar]'); if (b) b.click(); });
@@ -676,10 +694,12 @@ fbq('track', 'PageView');
 })();
 </script>
 <script>  (function () {
+    function pane() { var f = document.querySelector('.flow'); return f && getComputedStyle(f).overflowY === 'auto' ? f : null; }
     function land() {
-      if (location.hash) return;
-      var b = document.getElementById('brine');
-      if (b) window.scrollTo({ top: b.offsetTop, behavior: 'instant' });
+      var f = pane(), b = document.getElementById(location.hash ? location.hash.slice(1) : 'brine');
+      if (!b) return;
+      if (f) { f.style.scrollBehavior = 'auto'; f.scrollTop = b.offsetTop; f.style.scrollBehavior = ''; }
+      else if (!location.hash) window.scrollTo({ top: b.offsetTop, behavior: 'instant' });
     }
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     land();
@@ -701,16 +721,19 @@ fbq('track', 'PageView');
         }, 1100);
       }, 2600);
     }
-    window.addEventListener('load', function () { if (!touched && window.scrollY < 10) land(); });
+    window.addEventListener('load', function () { var f = pane(); if (!touched && (f ? f.scrollTop < 10 : window.scrollY < 10)) land(); });
   })();
 </script>
 <script>  (function () {
+    function pane() { var f = document.querySelector('.flow'); return f && getComputedStyle(f).overflowY === 'auto' ? f : null; }
     function track() {
-      var y = window.scrollY + window.innerHeight * 0.45, cur = 'brine';
+      var f = pane(), top = f ? f.scrollTop : window.scrollY;
+      var y = top + window.innerHeight * 0.45, cur = 'brine';
       document.querySelectorAll('section.scr').forEach(function (sec) { if (sec.offsetTop <= y) cur = sec.id; });
       document.documentElement.setAttribute('data-sec', cur);
     }
     window.addEventListener('scroll', track, { passive: true });
+    document.addEventListener('scroll', track, { passive: true, capture: true });
     setTimeout(track, 60);
   })();
 </script>
