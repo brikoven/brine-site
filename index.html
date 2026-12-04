@@ -197,8 +197,38 @@ html.enq-open,html.enq-open body{overflow:hidden}
 
 .enq-sum{margin-top:10px;padding-top:12px;border-top:.5px dotted #5E5347;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#16130F}
 </style>
+<!-- Meta Pixel -->
+<div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
+<button type="button" class="enq-hit" data-enq-close aria-label="Close the form"></button>
+<form class="enq-card" id="enqForm" data-endpoint="https://script.google.com/macros/s/AKfycbxHIHzzq2jpzgh4C5A8U5erIeTiV_bBbVF66TORdd6zC9-QYXLhVEBjVHl1nRxGbFdL/exec" novalidate>
+<div class="enq-top lab"><span>Celebrations</span><span>Up to 250 guests</span></div>
+<h2 id="enqTitle">Tell us about it</h2>
+<p class="enq-lede">A few details and we&rsquo;ll get back to you.</p>
+<div class="enq-grid">
+<label class="f"><span class="lab">Your name</span><input id="enqName" name="name" autocomplete="name" required></label>
+<label class="f"><span class="lab">Phone</span><input id="enqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label class="f wide"><span class="lab">Email</span><input id="enqEmail" name="email" type="email" autocomplete="email"></label>
+<label class="f"><span class="lab">Occasion</span><select id="enqOccasion" name="occasion" required><option value="">Choose one</option><option>Birthday</option><option>Anniversary</option><option>Office party</option><option>Engagement or wedding</option><option>Something else</option></select></label>
+<label class="f"><span class="lab">Date</span><input id="enqDate" name="date" type="date" required></label>
+<label class="f"><span class="lab">Guests</span><input id="enqGuests" name="guests" type="number" min="2" max="250" inputmode="numeric" required></label>
+<label class="f"><span class="lab">Time</span><select id="enqTime" name="time"><option value="">Any time</option><option>Morning</option><option>Day</option><option>Early evening</option><option>Dinner</option><option>Late night</option></select></label>
+<label class="f wide"><span class="lab">Anything else</span><textarea id="enqNotes" name="notes" rows="3"></textarea></label>
+<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+</div>
+<p class="enq-msg" id="enqMsg" role="status"></p>
+<div class="enq-foot"><button type="button" class="lnk" data-enq-close>Close</button><button type="submit" class="enq-send" id="enqSend">Send</button></div>
+</form>
+</div>
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1519536616177580');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1519536616177580&ev=PageView&noscript=1"></noscript>
 <header class="mbar">
 <button type="button" class="mb-l" id="navBtn" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
 <a href="#brine" class="mb-logo" aria-label="Brine" data-nav><img src="wordmark-bone.svg" alt="Brine"></a>
@@ -238,8 +268,8 @@ html.enq-open,html.enq-open body{overflow:hidden}
 <h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
 <div style="display: flex; flex-direction: column;">
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food for sharing and tasting. A table of six can try most of the menu.</span>
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Made here</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We make a fair bit from scratch. Breads, noodles, ferments, sauces. Our food is best enjoyed with a few plates passed around the table, in no particular order.</span>
 </div>
 <div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
@@ -405,28 +435,6 @@ html.enq-open,html.enq-open body{overflow:hidden}
 </div>
 </section>
 </main>
-<div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
-<button type="button" class="enq-hit" data-enq-close aria-label="Close the form"></button>
-<form class="enq-card" id="enqForm" data-endpoint="https://script.google.com/macros/s/AKfycbxHIHzzq2jpzgh4C5A8U5erIeTiV_bBbVF66TORdd6zC9-QYXLhVEBjVHl1nRxGbFdL/exec" novalidate>
-<div class="enq-top lab"><span>Celebrations</span><span>Up to 250 guests</span></div>
-<h2 id="enqTitle">Tell us about it</h2>
-<p class="enq-lede">A few details and we&rsquo;ll get back to you.</p>
-<div class="enq-grid">
-<label class="f"><span class="lab">Your name</span><input id="enqName" name="name" autocomplete="name" required></label>
-<label class="f"><span class="lab">Phone</span><input id="enqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-<label class="f wide"><span class="lab">Email</span><input id="enqEmail" name="email" type="email" autocomplete="email"></label>
-<label class="f"><span class="lab">Occasion</span><select id="enqOccasion" name="occasion" required><option value="">Choose one</option><option>Birthday</option><option>Anniversary</option><option>Office party</option><option>Engagement or wedding</option><option>Something else</option></select></label>
-<label class="f"><span class="lab">Date</span><input id="enqDate" name="date" type="date" required></label>
-<label class="f"><span class="lab">Guests</span><input id="enqGuests" name="guests" type="number" min="2" max="250" inputmode="numeric" required></label>
-<label class="f"><span class="lab">Time</span><select id="enqTime" name="time"><option value="">Any time</option><option>Early evening</option><option>Dinner</option><option>Late night</option></select></label>
-<label class="f wide"><span class="lab">Anything else</span><textarea id="enqNotes" name="notes" rows="3"></textarea></label>
-<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-</div>
-<p class="enq-msg" id="enqMsg" role="status"></p>
-<div class="enq-foot"><button type="button" class="lnk" data-enq-close>Close</button><button type="submit" class="enq-send" id="enqSend">Send</button></div>
-</form>
-</div>
-
 <script>
 (function () {
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
@@ -579,6 +587,47 @@ html.enq-open,html.enq-open body{overflow:hidden}
   }, true);
 })();</script>
 <script>(function () {
+  function fire(kind, name, params) { try { if (window.fbq) fbq(kind, name, params || {}); } catch (e) {} }
+  function sectionOf(el) { var s = el.closest && el.closest('section.scr'); return s ? s.id : (el.closest && el.closest('.mbar,.dbar,.mlinks,.mnav') ? 'header' : 'page'); }
+  // every button and link
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a,button'); if (!el) return;
+    var label = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var where = sectionOf(el);
+    fire('trackCustom', 'ButtonClick', { label: label, section: where });
+    if (el.id === 'openMenu') fire('track', 'ViewContent', { content_name: 'Food menu', content_category: 'Menu' });
+    if (el.id === 'openBar') fire('track', 'ViewContent', { content_name: 'Cocktail menu', content_category: 'Menu' });
+    if (el.hasAttribute('data-enquire')) fire('trackCustom', 'OpenEnquiryForm', { section: where });
+    var href = el.getAttribute('href') || '';
+    if (href === '#reserve' || el.classList.contains('res') || el.classList.contains('mb-r')) fire('trackCustom', 'ReserveClick', { section: where });
+    if (href.indexOf('reservego') > -1) fire('track', 'FindLocation', { content_name: 'ReserveGo booking page' });
+    if (href.indexOf('instagram') > -1) fire('trackCustom', 'InstagramClick', { section: where });
+  }, true);
+  // a printed page or card opened full screen on phones
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.table .sheet');
+    if (a && window.matchMedia('(max-width:760px)').matches) fire('trackCustom', 'ReadMenuPage', { page: a.getAttribute('aria-label') || '' });
+  });
+  // each screen seen, once per visit
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var id = en.target.id;
+        if (en.isIntersecting && !seen[id]) { seen[id] = 1; fire('trackCustom', 'SectionView', { section: id }); }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('section.scr').forEach(function (s) { io.observe(s); });
+  }
+  // booking widget reached
+  var rg = document.querySelector('.rg');
+  if (rg && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fire('trackCustom', 'BookingWidgetView'); io2.disconnect(); } }, { threshold: 0.5 });
+    io2.observe(rg);
+  }
+})();
+</script>
+<script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
   if (!box || !form) return;
   var msg = document.getElementById('enqMsg'), send = document.getElementById('enqSend'), last = null;
@@ -619,6 +668,7 @@ html.enq-open,html.enq-open body{overflow:hidden}
       .then(function (j) {
         if (!j || !j.ok) return fail();
         if (done) return; done = true; clearTimeout(timer);
+        try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Celebration enquiry', content_category: who.occasion || 'Celebration', num_guests: Number(who.guests) || 0, time_of_day: data.get('time') || 'Any time' }); } catch (e) {}
         var d = who.date ? new Date(who.date + 'T00:00:00') : null;
         var when = d && !isNaN(d) ? d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
         var first = String(who.name || '').trim().split(/\s+/)[0];
