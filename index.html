@@ -146,6 +146,26 @@ html[data-sec="gather"] .nl-b,html[data-sec="nights"] .nl-b{background-size:0 1p
 @media (min-width:761px) and (max-height:740px){.table{transform:scale(.76);margin-top:30px}}
 @media (max-width:760px){html{scroll-snap-type:none}.scr{--i:20px;height:100vh;height:100lvh;min-height:520px;scroll-snap-align:none}.flow{overflow-anchor:none}.lab{font-size:10px}.corner.top{display:none !important}.mbar{display:flex}.refnote{display:none !important}#food .corner.bot,#menu .corner.bot{display:none !important}.stmt{left:var(--i) !important;right:var(--i) !important;top:auto !important;bottom:calc(var(--i) + 56px) !important;max-width:300px;font-size:21px;line-height:1.32}.print{left:50% !important;width:100%;object-fit:cover}#food .print{top:64px;height:64%;width:auto;object-fit:fill}.label{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--i) + 4px);transform:none;animation:none;padding:14px 16px 10px}.label h1{font-size:22px !important;margin:0 0 6px !important}.fld{grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:7px 0 !important}.fld span:first-child{font-size:9px !important;padding-top:0 !important}.fld span:last-child{font-size:13.5px !important;line-height:1.4 !important}.film{top:8px;left:8px;right:8px;bottom:8px}.brief{left:24px;right:24px;max-width:none;bottom:calc(var(--i) + 16px);gap:14px}.brief p{font-size:19px !important}.brief .sub{display:none}.close-btn{right:24px;bottom:22px}.pickhit{display:none !important}.reel video{object-position:55% 50%}.hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.72) 100%)}.cues{position:static;transform:none}.cue-line{display:none}.cue-up{position:absolute;z-index:3;top:66px;left:50%;transform:translateX(-50%)}.cue-dn{position:absolute;z-index:3;right:var(--i);bottom:var(--i)}.byline{display:none}.dbar{display:none}.rsv{height:auto !important;min-height:100vh;min-height:100lvh}.rsv-in{position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;align-items:stretch;gap:28px;padding:84px var(--i) 72px}.rsv-info{flex:none;gap:14px}.rsv-line{font-size:20px}.facts{font-size:14px;gap:8px 18px}.rsv-widget{flex:none;width:100%;height:auto;max-height:none}.rg{height:620px;flex:none}#bar .corner.bot{display:none !important}.cue-here{display:none}.layer{position:fixed;z-index:35;background:rgba(12,10,9,.94);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px 14px calc(56px + env(safe-area-inset-bottom));box-sizing:border-box}.m-hint{display:block;flex:none;text-align:center;color:rgba(246,239,237,.7);font-weight:400;pointer-events:none}.table{flex:none;margin:0;transform:none !important}.sheet{animation:none;cursor:pointer}.sheet.page{width:calc(1140px * var(--kp,.28)) !important;height:calc(1480px * var(--kp,.28)) !important}.page .sheet-in{transform:scale(var(--kp,.28))}.food-table{width:calc(1140px * var(--kp,.28) + 30px) !important;height:calc(1480px * var(--kp,.28) + 20px) !important}.food-table .sheet.front{left:0 !important;top:20px !important;transform:rotate(-1.2deg) !important}.food-table .sheet.back{left:30px !important;top:0 !important;transform:rotate(2.4deg) !important}.bar-table{display:flex;gap:12px;width:auto !important;height:auto !important}.bar-table .sheet{position:relative !important;left:auto !important;top:auto !important}.sheet.tall{width:calc(582px * var(--kt,.3)) !important;height:calc(1484px * var(--kt,.3)) !important}.tall .sheet-in{transform:scale(var(--kt,.3))}.pickhit{display:none !important}html.menu-open,html.menu-open body{overflow:hidden}.reader{position:fixed;inset:0;z-index:60;background:#0c0a09;display:flex;align-items:center;justify-content:center;padding:0 0 26px;box-sizing:border-box}.reader .sheet{position:relative !important;left:auto !important;top:auto !important;transform:none !important;margin:0}.reader .page .sheet-in{width:760px;height:auto;padding:48px 46px 44px}.reader .page .sec{display:block;margin-bottom:26px}.reader .page .sec-h{margin-bottom:18px}.reader .page .mi{margin-bottom:10px}.reader .page .foot{position:static;display:block;text-align:right;margin-top:10px}.reader .tall .sheet-in{height:auto;padding-bottom:50px}.reader-x{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;color:rgba(246,239,237,.6)}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+
+.lbl-open{background:none;border:0;padding:4px 0;font:inherit;font-weight:700;letter-spacing:inherit;text-transform:inherit;color:#16130F;cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-position:0 100%;background-size:100% 1px;background-repeat:no-repeat}
+.print.blurred{transform:translateX(-50%) scale(1.04)}
+.label.gone{transform:translateY(10px) rotate(-1.5deg)}
+.x-btn{position:absolute;z-index:6;top:calc(var(--i) + 60px);right:var(--i);display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px;background:rgba(12,10,9,.55);color:#F6EFED;border:.5px solid rgba(246,239,237,.5);cursor:pointer}
+.x-btn:hover,.x-btn:focus-visible{background:#F6EFED;color:#16130F}
+.x-btn span{font-size:13px;line-height:1}
+.mlinks{display:none}
+@media (max-width:760px){
+.mlinks{position:fixed;z-index:40;top:calc(52px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:4px 0 10px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0))}
+.mlinks>*{pointer-events:auto}
+.mlinks .conn{width:16px}
+.ml{color:#F6EFED;text-decoration:none;padding:8px 2px;font-size:10px;background:linear-gradient(currentColor,currentColor) 2px calc(100% - 4px)/0 1px no-repeat;transition:background-size .4s ease}
+html[data-sec="kitchen"] .ml-k,html[data-sec="brine"] .ml-l,html[data-sec="bar"] .ml-b{background-size:calc(100% - 4px) 1px}
+.mnav:not([hidden]) ~ .mlinks{display:none}
+.cue-up{display:none !important}
+.layer{padding-top:146px !important}
+.x-btn{position:fixed;top:calc(96px + env(safe-area-inset-top));right:16px;height:36px}
+.rsv-in{padding-top:116px !important}
+}
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
 .enq[hidden]{display:none}
@@ -189,6 +209,7 @@ html.enq-open,html.enq-open body{overflow:hidden}
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span></div>
 </nav>
+<nav class="mlinks lab" aria-label="Sections"><a href="#kitchen" class="ml ml-k">Kitchen</a><span class="conn" aria-hidden="true"></span><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#bar" class="ml ml-b">Bar</a></nav>
 <header class="dbar lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 14px;">
 <a href="#kitchen" class="nl nl-k">Kitchen</a>
@@ -204,23 +225,40 @@ html.enq-open,html.enq-open body{overflow:hidden}
 </header>
 
 <main class="flow" style="background: #050404;">
-<section id="menu" class="scr" aria-label="The menu" style="background: #080605; color: #F6EFED; font-family: var(--font-serif); border-top: 0.5px solid rgba(246,239,237,0.15);">
-<div class="film">
-<img id="menuPhoto" class="bleed" src="night-guests.jpg" alt="Guests at dinner in the house, the bar lit behind them" loading="lazy" style="object-position: 50% 50%;">
-<div class="lift"></div>
-<div class="vig"></div>
-<div class="scrim"></div>
-<div class="fgrain"></div>
+<section id="kitchen" class="scr" aria-label="Kitchen" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
+<img id="menuPhoto" class="print pull" src="photo-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on a stoneware plate" style="left: 64%;">
+<div class="grain"></div>
+<div class="label" id="menuBrief">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
+<span>Batch No. 1</span>
 </div>
-
-<div id="menuBrief" class="brief">
-<span class="lab" style="color: rgba(246,239,237,0.85);">The menu</span>
-<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">Inspired food for sharing and tasting. A table of six can try most of the menu.</p>
-<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Most of it you&rsquo;ll recognise. There&rsquo;s usually a twist from our larder.</p>
-<button type="button" class="open-btn" id="openMenu">Open the menu</button>
+<div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
+<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
+<div style="display: flex; flex-direction: column;">
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food for sharing and tasting. A table of six can try most of the menu.</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Chef Joseph Mathew runs the kitchen.</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The menu</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Most of it you&rsquo;ll recognise. There&rsquo;s usually a twist from our larder.</span>
+</div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Koji · Black garlic · Seaweed · Kaffir lime · Sencha</span>
+</div>
+</div>
+<div style="border-top: 0.5px dashed #231F20; margin-top: 4px; padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
+<button type="button" class="ll lbl-open" id="openMenu">Open the menu</button>
+</div>
 </div>
 
 <div class="layer" id="menuLayer" role="dialog" aria-label="The menu" hidden>
+<button type="button" class="x-btn lab" data-close aria-label="Close the menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close aria-label="Close the menu"></button>
 <span class="m-hint lab">Tap a page to read it</span>
 <div class="table food-table" id="menuTable">
@@ -230,50 +268,11 @@ html.enq-open,html.enq-open body{overflow:hidden}
 
 <div class="corner bot lab" style="z-index: 2;">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="line-height: 0.8;" id="menuFolio">The menu</span>
+<span style="line-height: 0.8;" id="menuFolio">Kitchen</span>
 </div>
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);" id="menuCount">02 / 02</span>
 </div>
 </section>
 
-<section id="kitchen" class="scr" aria-label="Kitchen" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
-<img class="print pull" src="photo-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on a stoneware plate" style="left: 64%;">
-<div class="grain"></div>
-
-
-
-<div class="label">
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
-<span>Batch No. 1</span>
-</div>
-<div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
-<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
-<div style="display: flex; flex-direction: column;">
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">Contents</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Food you share, with a few things we make ourselves.</span>
-</div>
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The kitchen</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Chef Joseph Mathew runs the kitchen.</span>
-</div>
-<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
-<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
-<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Koji · Black garlic · Seaweed · Kaffir lime · Sencha</span>
-</div>
-</div>
-<div style="border-top: 0.5px dashed #231F20; margin-top: 4px; padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
-<a href="#menu" class="ll" style="font-weight: 700;">Open the menu</a>
-</div>
-</div>
-
-<div class="corner bot lab">
-<div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="line-height: 0.8;">Kitchen</span>
-</div>
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">01 / 02</span>
-</div>
-</section>
 
 <section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
 <div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
@@ -317,6 +316,7 @@ html.enq-open,html.enq-open body{overflow:hidden}
 </div>
 
 <div class="layer" id="barLayer" role="dialog" aria-label="The cocktail menu" hidden>
+<button type="button" class="x-btn lab" data-close-bar aria-label="Close the cocktail menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close-bar aria-label="Close the cocktail menu"></button>
 <span class="m-hint lab">Tap a card to read it</span>
 <div class="table bar-table" id="barTable">
@@ -405,7 +405,7 @@ html.enq-open,html.enq-open body{overflow:hidden}
 </main>
 <div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
 <button type="button" class="enq-hit" data-enq-close aria-label="Close the form"></button>
-<form class="enq-card" id="enqForm" data-endpoint="" novalidate>
+<form class="enq-card" id="enqForm" data-endpoint="https://script.google.com/macros/s/AKfycbxHIHzzq2jpzgh4C5A8U5erIeTiV_bBbVF66TORdd6zC9-QYXLhVEBjVHl1nRxGbFdL/exec" novalidate>
 <div class="enq-top lab"><span>Celebrations</span><span>Up to 250 guests</span></div>
 <h2 id="enqTitle">Tell us about it</h2>
 <p class="enq-lede">A few details and we&rsquo;ll get back to you.</p>
@@ -454,8 +454,8 @@ html.enq-open,html.enq-open body{overflow:hidden}
   function isPhone() { return window.matchMedia('(max-width:760px)').matches; }
   function fit() {
     var W = window.innerWidth, H = window.innerHeight, r = document.documentElement.style;
-    r.setProperty('--kp', Math.min((W - 58) / 1140, (H - 166) / 1480).toFixed(4));
-    r.setProperty('--kt', Math.min((W - 40) / 1164, (H - 146) / 1484).toFixed(4));
+    r.setProperty('--kp', Math.min((W - 58) / 1140, (H - 236) / 1480).toFixed(4));
+    r.setProperty('--kt', Math.min((W - 40) / 1164, (H - 216) / 1484).toFixed(4));
     if (reader && !reader.hidden) sizeReader();
   }
   // Phone reader: one whole page, sized to fit the screen, no scrolling.
@@ -524,8 +524,8 @@ html.enq-open,html.enq-open body{overflow:hidden}
       if (!v) closeReader();
       layer.hidden = !v;
       document.documentElement.classList.toggle('menu-open', v && isPhone());
-      photo.className = v ? 'bleed blurred' : 'bleed';
-      brief.className = v ? 'brief gone' : 'brief';
+      photo.classList.toggle('blurred', v);
+      brief.classList.toggle('gone', v);
       if (o.onToggle) o.onToggle(v);
     }
     layout();
@@ -540,7 +540,7 @@ html.enq-open,html.enq-open body{overflow:hidden}
     table: 'menuTable', layer: 'menuLayer', photo: 'menuPhoto', brief: 'menuBrief', open: 'openMenu', closeAttr: 'data-close',
     onToggle: function (v) {
       var phone = window.matchMedia('(max-width:760px)').matches;
-      if (folio) folio.textContent = v ? (phone ? 'The menu' : 'Pick up a page to read it') : 'The menu';
+      if (folio) folio.textContent = v ? (phone ? 'The menu' : 'Pick up a page to read it') : 'Kitchen';
       if (count) count.style.display = v ? 'none' : '';
     }
   });
@@ -567,6 +567,15 @@ html.enq-open,html.enq-open body{overflow:hidden}
   }
 })();
 </script>
+<script>(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    document.querySelectorAll('.layer:not([hidden])').forEach(function (l) { var b = l.querySelector('[data-close],[data-close-bar]'); if (b) b.click(); });
+    var r = document.querySelector('.reader:not([hidden])'); if (r) r.click();
+    var q = document.getElementById('enq'); if (q && !q.hidden) { q.hidden = true; document.documentElement.classList.remove('enq-open'); }
+    document.documentElement.classList.remove('menu-open');
+  }, true);
+})();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
   if (!box || !form) return;
