@@ -189,6 +189,49 @@ body:not(.staff) .staffnav{display:none}
 #gpaper input:focus,#gpaper select:focus{outline:0;border-bottom:1px solid #16130F}
 .res.wide{min-height:58px;letter-spacing:.12em}
 .fine{text-align:center;font-style:italic}
+/* compact booking: one screen on phone and desktop */
+body:not(.staff) .top{grid-template-columns:1fr auto}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hrow .relnote{margin:0;font-family:var(--serif);font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;font-style:italic;color:var(--pmute)}
+#party .chip{min-width:0}
+#v-book{padding-top:16px}
+body:not(.staff) .top nav{display:none}
+.ctitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:.5px dashed #231F20}
+.ctitle h2{margin:0;font-size:26px}
+#gpaper{padding:22px 26px 18px}
+#gsteps .step{padding:9px 0 10px}
+#gsteps .step h3{margin:0 0 8px}
+.chip{min-height:38px}
+.day{min-width:52px;padding:5px 2px 6px}
+.day b{font-size:19px}
+.day small{font-size:9px}
+.day .dm{min-height:10px;margin-top:1px;font-size:7.5px}
+#party{gap:3px}
+#party .chip{width:38px;height:38px;font-size:16px}
+#party .chip[data-party=more]{width:auto;min-width:46px;padding:0 10px;border-radius:19px;font-size:15px}
+.relnote{margin:6px 0 0;font-size:12.5px}
+.times{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.slot{min-height:50px!important;padding:5px 2px!important}
+.slot .rg{font-size:16px!important}
+.slot small{font-size:11px!important}
+.legend-s{margin:6px 0 0;font-size:12px;font-style:italic;color:var(--pmute)}
+.demand{margin:0 0 6px;font-size:13px}
+#gform .f2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12px}
+#gform label{margin:0 0 8px}
+#gpaper input,#gpaper select{min-height:40px;padding:8px 2px}
+.more{margin:0 0 10px}
+.more summary{min-height:34px}
+.more .sub{font-size:10px;margin:8px 0 6px;color:#5E5347}
+#occs .chip,#diets .chip{min-height:34px;padding:4px 12px;font-size:14px}
+.res.wide{min-height:50px}
+.fine{margin:8px 0 0;font-size:12.5px}
+#gcard h2{margin:8px 0 6px;font-size:26px}
+#gcard .fld{padding:6px 0;font-size:15px}
+#gcard .bubble{font-size:13px;max-height:120px;overflow:auto}
+#gcard .share{margin-top:10px;min-height:44px}
+.hero{height:min(calc(100vh - 120px),640px)!important;min-height:420px!important}
+@media(max-width:860px){.hero{display:none}#gpaper{margin-top:0!important}#v-book{padding-top:12px}.facts{margin-top:24px}}
+@media(max-width:420px){#gpaper{padding:16px 14px 14px}.ctitle h2{font-size:22px}.day{min-width:46px}#party .chip{width:34px;height:34px}.slot .rg{font-size:14px!important}.slot small{font-size:10px!important}}
 @media(max-width:860px){.rsv{grid-template-areas:"hero" "card" "facts";grid-template-columns:minmax(0,1fr);gap:0 0}.hero{position:relative;top:auto;height:min(52vh,460px);min-height:320px;margin:calc(-1 * clamp(24px,3vw,44px)) calc(-1 * var(--i)) 0}#gpaper{position:relative;z-index:3;margin-top:-56px;padding:26px 22px 24px}.facts{margin-top:32px}.hero-in{bottom:84px}}
 
 @media(max-width:520px){.paper{padding:18px 16px}#gform .f2{grid-template-columns:minmax(0,1fr)}.facts{gap:8px 18px;font-size:14px}}
@@ -201,20 +244,20 @@ body:not(.staff) .staffnav{display:none}
 </div>
 <div class="paper" id="gpaper">
 <div id="gsteps">
-<div class="ptop lab"><span>Table booking</span><span>Two-hour seatings</span></div>
-<div class="step"><h3 class="lab">Date</h3><div id="days" class="chips"></div><p class="relnote" id="relnote"></p></div>
-<div class="step"><h3 class="lab">Guests</h3><div id="party" class="chips"></div><div class="tblfig" id="tbl" aria-hidden="true"></div><p class="tcap" id="tcap"></p><div class="stepper" id="pstep" hidden style="margin-top:10px"><button type="button" id="pminus" aria-label="Fewer guests">−</button><output id="pn">2</output><button type="button" id="pplus" aria-label="More guests">+</button></div><p class="warnp" id="bigparty" hidden>For more than 12 guests or a celebration that takes over the house, call us on +91 733 853 7171.</p></div>
+<div class="ctitle"><h2>Reserve a table</h2><span class="lab">Two-hour seatings</span></div>
+<div class="step"><h3 class="lab hrow"><span>Date</span><span class="relnote" id="relnote"></span></h3><div id="days" class="chips"></div></div>
+<div class="step"><h3 class="lab">Guests</h3><div id="party" class="chips"></div><div class="tblfig" id="tbl" aria-hidden="true" hidden></div><p class="tcap" id="tcap" hidden></p><div class="stepper" id="pstep" hidden style="margin-top:10px"><button type="button" id="pminus" aria-label="Fewer guests">−</button><output id="pn">2</output><button type="button" id="pplus" aria-label="More guests">+</button></div><p class="warnp" id="bigparty" hidden>For more than 12 guests or a celebration that takes over the house, call us on +91 733 853 7171.</p></div>
 <div class="step"><h3 class="lab">Seating</h3><p class="demand" id="demand" hidden></p><p class="demand" id="soldnote" hidden>This evening is sold out. Tables often open up, so join the waiting list for any seating below and we will message you if one does.</p><div id="times" class="times"></div></div>
-<div class="step"><h3 class="lab">Celebrating something? <span class="opt">Optional</span></h3><div id="occs" class="chips"></div><p class="occline" id="occline" hidden></p></div>
 <form id="gform" class="step" novalidate>
 <div class="f2"><label for="gname">Name<input id="gname" name="gname" autocomplete="name" required></label>
 <label for="gphone">WhatsApp number<input id="gphone" name="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98450 12345" required></label></div>
-<details class="more" id="gmore"><summary class="lab" id="gmoresum">Dietary needs, seating or a note</summary>
-<div class="lab" style="font-size:10px;margin:6px 0 10px;color:#5E5347">Dietary needs</div><div id="diets" class="chips"></div><p class="fine" style="text-align:left;margin:10px 0 16px">We remember these for your next visit.</p>
+<details class="more" id="gmore"><summary class="lab" id="gmoresum">Add an occasion, dietary needs or a note</summary>
+<div class="lab sub">Celebrating something?</div><div id="occs" class="chips"></div><p class="occline" id="occline" hidden></p>
+<div class="lab sub">Dietary needs</div><div id="diets" class="chips"></div><p class="fine" style="text-align:left;margin:6px 0 10px">We remember these for your next visit.</p>
 <div class="f2"><label for="gsec">Seating<select id="gsec" name="gsec"></select></label></div>
 <label for="gnotes">Anything we should know<input id="gnotes" name="gnotes" placeholder="Allergies, a cake, a quiet corner"></label></details>
 <button class="res wide" id="gsubmit" disabled>Choose a time</button>
-<p class="fine">Guests 21 and over. Your confirmation arrives on WhatsApp.</p>
+<p class="fine">Guests 21 and over · confirmation on WhatsApp</p>
 </form>
 </div>
 <div id="gcard" hidden aria-live="polite"></div>
@@ -506,21 +549,21 @@ function rBook(){
   if(g.time&&(big||(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time))))g.time=null;
   $('#days').innerHTML=days.map(x=>{const dd=pd(x),lock=x>W.end,full=!lock&&dayFull(x),fill=!lock&&!full&&dayFill(x)>=.7;return `<button type="button" class="chip day${lock?' lock':''}" ${lock?'disabled':''} data-day="${x}" aria-pressed="${x===g.date}" aria-label="${fd(x)}${lock?', opens soon':full?', sold out':fill?', filling up':''}"><small>${DN[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${MN[dd.getMonth()]}</small><i class="dm${full?' so':fill?' fl':''}">${lock?'Soon':full?'Sold out':fill?'Filling':''}</i></button>`}).join('');
   let op=W.opens;while(!isOpen(op))op=addDays(op,1);
-  $('#relnote').textContent=`Bookings open a week at a time. ${fd(op)} onwards opens ${DN[W.next.getDay()]} ${W.next.getDate()} ${MN[W.next.getMonth()]} at ${ft(pad(W.next.getHours())+':'+pad(W.next.getMinutes()))}, in ${until(W.next)}.`;
-  const rc=recent(g.date);$('#demand').hidden=rc<3||dayFull(g.date);$('#demand').textContent=`${rc} tables booked for ${fd(g.date)} in the last 24 hours.`;
+  $('#relnote').textContent=`Next week opens ${DN[W.next.getDay()]} ${ft(pad(W.next.getHours())+':'+pad(W.next.getMinutes())).replace(':00','')}`;$('#relnote').title=`${fd(addDays(W.end,1))} onwards opens ${DN[W.next.getDay()]} ${W.next.getDate()} ${MN[W.next.getMonth()]}, in ${until(W.next)}`;
+  const rc=recent(g.date);$('#demand').hidden=rc<3||dayFull(g.date);$('#demand').textContent=`${rc} tables booked for ${fd(g.date)} in the last day`;
   $('#soldnote').hidden=!dayFull(g.date);
-  $('#party').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button type="button" class="chip" data-party="${n}" aria-pressed="${n===g.party}">${n}</button>`).join('')+`<button type="button" class="chip" data-party="more" aria-pressed="${g.party>8}">More</button>`;
-  $('#pstep').hidden=g.party<=8;$('#pn').textContent=g.party;$('#bigparty').hidden=!big;
+  $('#party').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button type="button" class="chip" data-party="${n}" aria-pressed="${n===g.party}">${n}</button>`).join('')+`<button type="button" class="chip" data-party="more" aria-pressed="${g.party>7}" aria-label="8 or more guests">${g.party>7?g.party:'8+'}</button>`;
+  $('#pstep').hidden=g.party<=7;$('#pn').textContent=g.party;$('#bigparty').hidden=!big;
   if(g.drawn!==g.party){$('#tbl').innerHTML=drawTable(g.party,Math.min(g.drawn,g.party));$('#tcap').textContent=tcap(g.party);g.drawn=g.party}
   $('#diets').innerHTML=DIET.map(d=>`<button type="button" class="chip${ALLERGY(d)?' al':''}" data-diet="${d}" aria-pressed="${g.diet.includes(d)}">${d}</button>`).join('');
-  $('#gmoresum').textContent=g.diet.length?`Dietary: ${g.diet.join(' · ')}`:'Dietary needs, seating or a note';
+  const extra=[g.occ&&g.occ!=='None'?g.occ:'',...g.diet].filter(Boolean);$('#gmoresum').textContent=extra.length?extra.join(' · '):'Add an occasion, dietary needs or a note';
   $('#occs').innerHTML=OCC_G.map(o=>`<button type="button" class="chip" data-occ="${o}" aria-pressed="${o===g.occ}">${o}</button>`).join('');
   $('#occline').hidden=!OCC_LINE[g.occ];$('#occline').textContent=OCC_LINE[g.occ]||'';
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
   const tot=SECS.reduce((a,[k])=>a+cap(k),0)||1,busy=t=>Math.min(1,SECS.reduce((a,[k])=>a+used(g.date,k,t),0)/tot);
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots().map(t=>{const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t),b=busy(t),sc=slotCap(t),left=sc?sc-inSlot(g.date,t,ACTIVE).length:null,frac=sc?1-left/sc:b;
     const lb=ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':wl?'Sold out · waiting list':'Sold out';
-    const urg=ok&&lb!=='Available';return `<button type="button" class="slot${urg||wl?' few':''}${wl?' wl':''}${!ok&&!wl?' so':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t)}, ${kind(t)}, ${lb}"><b class="rg">${rng(t)}</b><small class="kd">${kind(t)}</small><small>${lb}</small></button>`}).join('');
+    const urg=ok&&lb!=='Available';return `<button type="button" class="slot${urg||wl?' few':''}${wl?' wl':''}${!ok&&!wl?' so':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t)}, ${kind(t)}, ${lb}"><b class="rg">${rng(t)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   rCard()}
 
 function rCard(){
@@ -530,7 +573,7 @@ function rCard(){
     const W=r.status==='waitlist',fn=esc(String(r.name).trim().split(/\s+/)[0]);
     c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true"><span>${W?'Waiting list':'Confirmed'}</span><b>No. ${pad(g.no||1)}</b></div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time)} · ${kind(r.time).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div><div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`${esc(secName(r.section))}, held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div><div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
   c.innerHTML='';
-  const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);b.textContent=g.time?`${wt?'Join the waiting list':'Confirm'} · ${fd(g.date)}, ${rng(g.time)}, ${g.party} ${g.party===1?'guest':'guests'}`:'Choose a time'}
+  const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);b.textContent=g.time?`${wt?`Join waiting list for ${g.party}`:`Book for ${g.party}`} · ${fd(g.date)} · ${rng(g.time)}`:'Choose a seating'}
 
 function rDash(){
   const d=S.date;$('#ddate').value=d;$('#dtitle').textContent=d===today()?'Tonight':fd(d);
@@ -635,7 +678,7 @@ function rSet(){
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;const g=S.g;
   if(t.dataset.day){g.date=t.dataset.day;rBook()}
-  else if(t.dataset.party){g.party=t.dataset.party==='more'?Math.max(9,g.party):Number(t.dataset.party);rBook()}
+  else if(t.dataset.party){g.party=t.dataset.party==='more'?Math.max(8,g.party):Number(t.dataset.party);rBook()}
   else if(t.dataset.diet){const d=t.dataset.diet;g.diet=g.diet.includes(d)?g.diet.filter(x=>x!==d):[...g.diet,d];rBook()}
   else if(t.dataset.ediet){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true')}
   else if(t.dataset.jump){const r=S.res.find(x=>x.id===t.dataset.jump);if(r){S.date=r.date;S.sel=r.id;S.adding=false;location.hash='dashboard'}}
