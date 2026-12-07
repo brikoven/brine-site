@@ -648,6 +648,109 @@ fbq('track', 'PageView');
 })();
 </script>
 <script>(function () {
+  // Anonymous visit log: one summary per visit, sent to Brine's Google script. No names, numbers or cookies.
+  var form = document.getElementById('enqForm');
+  var URL_ = form && form.getAttribute('data-endpoint');
+  if (!URL_ || !window.fetch) return;
+  var VERSION = 'v12-2026-12-07';
+  var ORDER = ['kitchen', 'brine', 'bar', 'gather', 'reserve'];
+  var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
+  function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+  function store(kind, key, make) {
+    try { var s = window[kind], v = s.getItem(key); if (!v) { v = make(); s.setItem(key, v); } return v; } catch (e) { return make(); }
+  }
+  var returning = false;
+  try { returning = !!localStorage.getItem('brine_v'); } catch (e) {}
+  var visitor = store('localStorage', 'brine_v', rid);
+  var session = store('sessionStorage', 'brine_s', rid);
+  var t0 = Date.now();
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var d = new Date();
+  var ua = navigator.userAgent || '', ref = document.referrer || '', refHost = '';
+  try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+  if (refHost && /brine\.kitchen$/.test(refHost)) refHost = '';
+  var q = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+  function source() {
+    var u = (q.utm_source || '').toLowerCase();
+    if (u) return u.indexOf('insta') > -1 || u === 'ig' ? 'instagram' : u.indexOf('face') > -1 || u === 'fb' ? 'facebook' : u.indexOf('google') > -1 ? 'google' : u.indexOf('whatsapp') > -1 || u === 'wa' ? 'whatsapp' : u;
+    if (q.fbclid && /Instagram/i.test(ua)) return 'instagram';
+    if (/Instagram/i.test(ua) || /instagram\.com$/.test(refHost)) return 'instagram';
+    if (/FBAN|FBAV/i.test(ua) || /facebook\.com$|fb\.com$/.test(refHost) || q.fbclid) return 'facebook';
+    if (q.gclid || /(^|\.)google\./.test(refHost)) return 'google';
+    if (/whatsapp/i.test(ua) || /whatsapp/.test(refHost)) return 'whatsapp';
+    if (/reservego/.test(refHost)) return 'reservego';
+    if (/zomato|district|swiggy|eazydiner/.test(refHost)) return 'listing';
+    return refHost ? 'other' : 'direct';
+  }
+  function device() { return /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'phone' : 'desktop'; }
+  function browser() { return /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /CriOS|Chrome/i.test(ua) && !/Edg/i.test(ua) ? 'chrome' : /Safari/i.test(ua) ? 'safari' : /Firefox|FxiOS/i.test(ua) ? 'firefox' : /Edg/i.test(ua) ? 'edge' : 'other'; }
+  var v = {
+    t: 'visit', session: session, visitor: visitor, returning: returning ? 1 : 0,
+    date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), hour: d.getHours(),
+    source: source(), referrer: refHost, device: device(), browser: browser(),
+    landing: (location.hash || '#brine').slice(1), version: VERSION,
+    duration_s: 0, path: '', furthest: '', scrolled_up: 0,
+    kitchen_s: 0, larder_s: 0, bar_s: 0, gather_s: 0, reserve_s: 0,
+    food_menu: 0, food_pages: 0, bar_menu: 0, bar_pages: 0, widget_seen: 0, widget_used: 0,
+    reserve_clicks: 0, booking_page: 0, calls: 0, instagram: 0, enquiry_opened: 0, enquiry_sent: 0
+  };
+  // screens: order seen, time on each, furthest point, whether they went up to the kitchen
+  var path = [], cur = null, since = Date.now(), maxIdx = -1;
+  function leave() { if (cur) { v[NAMES[cur] + '_s'] += Math.round((Date.now() - since) / 1000); } since = Date.now(); }
+  function enter(sec) {
+    if (!sec || sec === cur || ORDER.indexOf(sec) < 0) return;
+    leave(); cur = sec;
+    if (path[path.length - 1] !== NAMES[sec]) path.push(NAMES[sec]);
+    var i = ORDER.indexOf(sec); if (i > maxIdx) maxIdx = i;
+    if (sec === 'kitchen') v.scrolled_up = 1;
+  }
+  var h = document.documentElement;
+  new MutationObserver(function () { if (!document.hidden) enter(h.getAttribute('data-sec')); }).observe(h, { attributes: true, attributeFilter: ['data-sec'] });
+  setTimeout(function () { enter(h.getAttribute('data-sec')); }, 400);
+  // what people do
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a,button,.table .sheet'); if (!el) return;
+    var href = el.getAttribute('href') || '';
+    if (el.id === 'openMenu') v.food_menu++;
+    else if (el.id === 'openBar') v.bar_menu++;
+    else if (el.classList.contains('sheet') && window.matchMedia('(max-width:760px)').matches) { if (el.closest('#menuTable')) v.food_pages++; else v.bar_pages++; }
+    else if (el.hasAttribute('data-enquire')) v.enquiry_opened++;
+    else if (href.indexOf('tel:') === 0) v.calls++;
+    else if (href.indexOf('instagram') > -1) v.instagram++;
+    else if (href.indexOf('reservego') > -1) v.booking_page++;
+    if (href === '#reserve' || el.classList.contains('res') || el.classList.contains('mb-r')) v.reserve_clicks++;
+  }, true);
+  // on desktop, picking up the second food page also counts as reading it
+  document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.pickhit'); if (p) v.food_pages++; }, true);
+  var rg = document.querySelector('.rg');
+  if (rg && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { v.widget_seen = 1; io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(rg);
+  }
+  // a click inside the ReserveGo box moves focus into its frame
+  window.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === rg) v.widget_used = 1; }, 0); });
+  // a sent enquiry replaces the form with the thank-you note
+  if (form) new MutationObserver(function () { if (form.classList.contains('enq-done')) v.enquiry_sent = 1; }).observe(form, { attributes: true, attributeFilter: ['class'] });
+  // send the summary when the visitor leaves or switches away; the script keeps one row per visit
+  var lastSent = '';
+  function send() {
+    leave(); since = Date.now();
+    v.duration_s = Math.round((Date.now() - t0) / 1000);
+    v.path = path.join('>'); v.furthest = maxIdx >= 0 ? NAMES[ORDER[maxIdx]] : '';
+    var body = JSON.stringify(v);
+    if (body === lastSent || v.duration_s < 2) return;
+    lastSent = body;
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: 'text/plain' }))) return;
+    } catch (e) {}
+    try { fetch(URL_, { method: 'POST', mode: 'no-cors', keepalive: true, body: body, headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) send(); else { since = Date.now(); } });
+  window.addEventListener('pagehide', send);
+  setTimeout(send, 45000); setInterval(send, 120000);
+})();
+</script>
+<script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
   if (!box || !form) return;
   var msg = document.getElementById('enqMsg'), send = document.getElementById('enqSend'), last = null;
