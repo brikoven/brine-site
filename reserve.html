@@ -593,12 +593,15 @@ const OCC_LINE={'Birthday':'Happy birthday in advance. The team will know when y
 const NUMW=['','one','two','three','four'];
 const DIET=['Vegetarian','Vegan','Jain','Eggless','No pork','No beef','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy'];
 const ALLERGY=t=>/allerg/i.test(t);
+const pageAll=async mk=>{let out=[],i=0;for(;;){const {data,error}=await mk().range(i,i+999);if(error)return {error,data:out};out=out.concat(data||[]);if(!data||data.length<1000)return {data:out};i+=1000}};
+const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id';
 const gkey=p=>{const d=String(p||'').replace(/\D/g,'');return d.length>=10?(d.length===10?'91'+d:d):''};
 const gOf=r=>S.guests[gkey(r.phone)]||{};
 const hasAllergy=r=>{const G=gOf(r);return [...(G.diet||[]),...(r.diet||[])].some(ALLERGY)||!!String(G.allergies||'').trim()};
-const prevVisits=r=>{const k=gkey(r.phone);return k?S.res.filter(x=>x.id!==r.id&&gkey(x.phone)===k&&x.status==='completed').length:0};
-function hist(r){const k=gkey(r.phone);if(!k)return null;const rs=S.res.filter(x=>gkey(x.phone)===k).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));const done=rs.filter(x=>x.status==='completed'&&x.id!==r.id);const sc={};done.forEach(x=>{sc[x.section]=(sc[x.section]||0)+1});const fav=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];return{rs,visits:done.length,last:done.length?done[done.length-1].date:null,noshows:rs.filter(x=>x.status==='noshow').length,occ:[...new Set(rs.map(occ).filter(Boolean))],fav:fav?fav[0]:null,g:S.guests[k]||{}}}
-const memLine=H=>{if(!H)return 'No number on this booking, so nothing to remember yet.';const p=[H.visits?`Visit ${H.visits+1}`:'First visit'];if(H.last)p.push(`last came ${fd(H.last)}`);if(H.fav)p.push(`usually sits in ${secName(H.fav)}`);if(H.occ.length)p.push(`occasions: ${H.occ.join(', ').toLowerCase()}`);if(H.noshows)p.push(`${H.noshows} no-show${H.noshows>1?'s':''}`);return p.join(' · ')};
+const prevVisits=r=>{const k=gkey(r.phone);if(!k)return 0;const loc=S.res.filter(x=>x.id!==r.id&&gkey(x.phone)===k&&x.status==='completed').length;const s=S.gstats[k];return s?Math.max(loc,Number(s.visits)-(r.status==='completed'?1:0)):loc};
+function hist(r){const k=gkey(r.phone);if(!k)return null;const rs=S.res.filter(x=>gkey(x.phone)===k).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));const done=rs.filter(x=>x.status==='completed'&&x.id!==r.id);const sc={};done.forEach(x=>{sc[x.section]=(sc[x.section]||0)+1});const fav=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];const s=S.gstats[k]||{};const lastLoc=done.length?done[done.length-1].date:null;
+  return{rs,visits:Math.max(done.length,Number(s.visits||0)-(r.status==='completed'?1:0)),last:lastLoc||(s.last_visit&&s.last_visit<r.date?s.last_visit:null),first:s.first_visit||null,noshows:Math.max(rs.filter(x=>x.status==='noshow').length,Number(s.noshows||0)),occ:[...new Set(rs.map(occ).filter(Boolean))],fav:fav?fav[0]:(s.fav_section||null),spend:Number(s.spend||0),bills:Number(s.bills||0),top:Array.isArray(s.top_items)?s.top_items:[],tier:s.loyalty_tier||'',g:S.guests[k]||{}}}
+const memLine=H=>{if(!H)return 'No number on this booking, so nothing to remember yet.';const p=[H.visits?`Visit ${H.visits+1}`:'First visit'];if(H.last)p.push(`last came ${fd(H.last)}`);if(H.fav)p.push(`usually sits in ${secName(H.fav)}`);if(H.occ.length)p.push(`occasions: ${H.occ.join(', ').toLowerCase()}`);if(H.noshows)p.push(`${H.noshows} no-show${H.noshows>1?'s':''}`);if(H.spend)p.push(`spent ₹${H.spend.toLocaleString('en-IN')} over ${H.bills} bill${H.bills>1?'s':''}`);if(H.top&&H.top.length)p.push(`usually orders ${H.top.slice(0,3).join(', ')}`);if(H.tier)p.push(`${H.tier} tier`);if(H.first)p.push(`first came ${fd(H.first)}`);return p.join(' · ')};
 function guestFacts(r){const H=hist(r)||{rs:[],visits:0},G=H.g||{};const past=H.rs.filter(x=>x.id!==r.id).slice(-6).map(x=>`- ${fd(x.date)} ${ft(x.time)}, ${x.party} guests, ${secName(x.section)}, ${STL[x.status]||x.status}${occ(x)?', '+occ(x):''}${x.notes?', note: '+x.notes:''}`);
   return `Name: ${r.name}\nDietary: ${[...new Set([...(G.diet||[]),...(r.diet||[])])].join(', ')||'none recorded'}\nOther allergies: ${G.allergies||'none recorded'}\nLikes: ${G.likes||'none recorded'}\nTeam notes: ${G.notes||'none'}\nCompleted visits before this one: ${H.visits}\nPast bookings:\n${past.join('\n')||'none'}\nThis booking: ${fd(r.date)} ${ft(r.time)}, ${r.party} guests, ${secName(r.section)}${occ(r)?', occasion: '+occ(r):''}${r.notes?', note: '+r.notes:''}`}
 const VOICE='Brine is a restaurant and bar in a big old house in Indiranagar, Bengaluru: a kitchen and a copper bar connected through a larder. Voice: understated, warm and natural, like a good host. Short sentences. No emoji, no exclamation marks, no hype. Never promise anything the team has not confirmed: no free dishes, upgrades or special tables.';
@@ -634,7 +637,7 @@ const stc=s=>STL[s]?s:'confirmed';
 const occ=r=>r.occasion&&r.occasion!=='None'?r.occasion:'';
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getDate()} ${MN[d.getMonth()]}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
 
-const S={channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
+const S={gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
 
 const DUR=()=>Number(S.set.dur||S.set.step||120);
 const slots=()=>{const o=[];const st=Number(S.set.step)||120;for(let t=mins(S.set.first);t<=mins(S.set.last);t+=st)o.push(hm(t));return o};
@@ -732,7 +735,7 @@ function bCard(mode,x){
   if(G.likes)dl.push(['Likes',esc(G.likes)]);
   if(mode==='kitchen'&&G.drinks)dl.push(['Drinks',esc(G.drinks)]);
   if(G.notes)dl.push(['Front of house',esc(G.notes)]);
-  if(x.H&&x.H.fav)dl.push(['Usually sits',esc(secName(x.H.fav))]);
+  if(x.H&&x.H.fav)dl.push(['Usually sits',esc(secName(x.H.fav))]);if(x.H&&x.H.top&&x.H.top.length)dl.push(['Usually orders',esc(x.H.top.slice(0,4).join(', '))]);
   return `<article class="paper bcard${x.al?' al':''}"><div class="bc-h"><b>${esc(r.name)}</b><span>${esc(r.party)} · ${ft(r.time)}</span></div>
 <p class="sm">${esc(secName(r.section))} · ${esc(visitTxt(x))}${occ(r)?' · '+esc(occ(r)):''}${r.status==='seated'?' · <span class="pill st-seated">Seated</span>':r.status==='completed'?' · Left':''}</p>
 ${dl.length?`<dl>${dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}
@@ -777,9 +780,10 @@ const pct=(a,b)=>b?Math.round(a/b*100):0;
 const meter=p=>`<span class="meter"><i style="width:${Math.min(100,p)}%"></i></span>`;
 function tpStats(tps,tables){const ids=new Set(tables.map(r=>r.id)),rx=k=>tps.filter(t=>t.reaction===k).length,seen=tps.filter(t=>t.reaction!=='pending').length;
   return{n:tps.length,touched:new Set(tps.filter(t=>ids.has(t.res_id)).map(t=>t.res_id)).size,wowed:rx('wowed'),happy:rx('happy'),neutral:rx('neutral'),missed:rx('missed'),pending:rx('pending'),seen,wr:pct(rx('wowed'),seen)}}
+async function ensureFrom(f){if(!S.staff||f>=S.loadedFrom||S.fetching)return;S.fetching=true;try{const {data}=await pageAll(()=>sb.from('reservations').select(RES_COLS).gte('date',f).lt('date',S.loadedFrom).order('date'));const rows=(data||[]).map(fromRow);S.older=S.older.concat(rows);const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(rows.filter(x=>!ids.has(x.id)));S.loadedFrom=f}finally{S.fetching=false}render()}
 function rReports(){
   const v=$('#v-reports'),ae=document.activeElement;if(v.contains(ae)&&ae.matches('select,input:not(#rdate)'))return;
-  const a=S.rdate||today();S.rdate=a;$('#rdate').value=a;const[f,l]=rRange(),T=today();
+  const a=S.rdate||today();S.rdate=a;$('#rdate').value=a;const[f,l]=rRange(),T=today();if(f<S.loadedFrom){ensureFrom(f);$('#rgoal').textContent='Loading earlier bookings…'}
   $('#rper').innerHTML=[['day','Day'],['week','Week'],['month','Month']].map(([k,n])=>`<button type="button" class="chip" data-rp="${k}" aria-pressed="${S.rp===k}">${n}</button>`).join('');
   $('#rtitle').textContent=S.rp==='day'?(a===T?'Tonight':fd(a)):S.rp==='week'?`${fd(f)} to ${fd(l)}`:`${['January','February','March','April','May','June','July','August','September','October','November','December'][pd(f).getMonth()]} ${pd(f).getFullYear()}`;
   const tables=S.res.filter(r=>r.date>=f&&r.date<=l&&r.date<=T&&['confirmed','seated','completed'].includes(r.status));
@@ -939,7 +943,7 @@ ${S.channels.map(c=>`<form class="chform" data-ch="${esc(c.name)}"><div class="c
 ${ed?`<div class="row"><button class="btn small">Save ${esc(c.label)}</button><button type="button" class="btn ghost small" data-chkey="${esc(c.name)}">${c.key_hint?'Replace key':'Create key'}</button></div>`:''}</form>`).join('')}
 ${ed?`<form class="chform chadd" data-ch=""><h3>Add another platform</h3><div class="f2"><label>Name the platform sends<input name="name" placeholder="e.g. Magicpin" maxlength="40"></label><label>Name to show on bookings<input name="label" placeholder="e.g. Magicpin" maxlength="40"></label></div><div class="row"><button class="btn ghost small">Add platform</button></div></form>`:''}`}
 const BTYPE={1:'Normal booking',2:'Prepaid booking',3:'Discount',4:'Deal',5:'Event'};
-function chInfo(r){const o=r.offer||{};if(r.rg_id&&!r.ext_id)return `<div class="chinfo"><b>Mirrored from ReserveGo</b> · ${esc(r.source)}${o.platformId?` booking <code>${esc(o.platformId)}</code>`:''}${o.reservedBy?` · taken by ${esc(o.reservedBy)}`:''}${Array.isArray(o.tables)&&o.tables.length?` · table ${esc(o.tables.join(', '))}`:''}${o.requestedTime?` · booked for ${esc(ft(o.requestedTime))}`:''}<div class="sm">Make changes in ReserveGo until the switch-over. The next sync overwrites changes made here.</div></div>`;
+function chInfo(r){const o=r.offer||{};if(r.rg_id&&!r.ext_id)return `<div class="chinfo"><b>Mirrored from ReserveGo</b> · ${esc(r.source)}${o.platformId?` booking <code>${esc(o.platformId)}</code>`:''}${o.reservedBy?` · taken by ${esc(o.reservedBy)}`:''}${Array.isArray(o.tables)&&o.tables.length?` · table ${esc(o.tables.join(', '))}`:''}${o.requestedTime?` · booked for ${esc(ft(o.requestedTime))}`:''}${r.bill_amount!=null?` · bill ₹${Number(r.bill_amount).toLocaleString('en-IN')}${r.bill_number?' ('+esc(r.bill_number)+')':''}`:''}<div class="sm">Make changes in ReserveGo until the switch-over. The next sync overwrites changes made here.</div></div>`;
   if(!r.ext_id)return '';const bits=[];
   bits.push(`${esc(r.source)} booking <code>${esc(r.ext_id)}</code>`);if(Number(r.booking_type)>1)bits.push(esc(BTYPE[r.booking_type]||'Booking'));
   if(Number(r.prepaid)>0)bits.push(`Prepaid ₹${Number(r.prepaid).toLocaleString('en-IN')}`);
@@ -1110,12 +1114,12 @@ async function loadPublic(){
   if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}))}
   $('#mode').textContent='';render()}
 async function loadStaff(){
-  const [a,b,c,d,e,f,g]=await Promise.all([sb.from('reservations').select('*').gte('date',addDays(today(),-180)),sb.from('guests').select('*'),sb.from('templates').select('*'),sb.from('settings').select('data').eq('id',1).maybeSingle(),sb.from('guest_notes').select('*').order('created_at',{ascending:false}),sb.from('touchpoints').select('*').gte('date',addDays(today(),-400)).order('created_at',{ascending:true}),sb.from('channels').select('name,label,key_hint,tp_restaurant_id,webhook_url,alloc,active').order('name')]);
+  const [a,b,c,d,e,f,g,gs]=await Promise.all([pageAll(()=>sb.from('reservations').select(RES_COLS).gte('date',S.loadedFrom).order('date')),pageAll(()=>sb.from('guests').select('*').order('key')),sb.from('templates').select('*'),sb.from('settings').select('data').eq('id',1).maybeSingle(),pageAll(()=>sb.from('guest_notes').select('*').order('created_at',{ascending:false})),pageAll(()=>sb.from('touchpoints').select('*').gte('date',addDays(today(),-400)).order('created_at',{ascending:true})),sb.from('channels').select('name,label,key_hint,tp_restaurant_id,webhook_url,alloc,active').order('name'),pageAll(()=>sb.from('guest_stats').select('*').order('key'))]);
   if(a.error){toast('Could not load bookings: '+a.error.message);return}
   S.res=(a.data||[]).map(fromRow);const go={};(b.data||[]).forEach(x=>{go[x.key]=x});S.guests=go;
   const to={};(c.data||[]).forEach(x=>{to[x.key]={...x,updatedAt:x.updated_at}});S.tpl=to;
   if(d.data&&d.data.data)setSet(d.data.data);
-  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];
+  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];const st={};((gs&&gs.data)||[]).forEach(x=>{st[x.key]=x});S.gstats=st;if(S.older&&S.older.length){const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(S.older.filter(x=>!ids.has(x.id)))}
   render()}
 let reloadT=null;const reload=()=>{clearTimeout(reloadT);reloadT=setTimeout(loadStaff,400)};
 async function onSession(session){
@@ -1138,7 +1142,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-c';
+const APPV='brine-2026-12-07-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
