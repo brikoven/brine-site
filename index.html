@@ -274,18 +274,18 @@ fbq('track', 'PageView');
 <a href="#reserve" class="mb-r" data-nav>Reserve</a>
 </header>
 <nav class="mnav" id="mnav" aria-label="Main" hidden>
-<a href="#kitchen" data-nav>Kitchen</a>
 <a href="#brine" data-nav>Larder</a>
+<a href="#kitchen" data-nav>Kitchen</a>
 <a href="#bar" data-nav>Bar</a>
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span><span class="mcontact">Call <a class="clink" href="tel:+917338537171">+91 733 853 7171</a></span><span class="mcontact"><a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr on Instagram</a></span></div>
 </nav>
-<nav class="mlinks lab" aria-label="Sections"><a href="#kitchen" class="ml ml-k">Kitchen</a><span class="conn" aria-hidden="true"></span><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#bar" class="ml ml-b">Bar</a></nav>
+<nav class="mlinks lab" aria-label="Sections"><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#kitchen" class="ml ml-k">Kitchen</a><span class="conn" aria-hidden="true"></span><a href="#bar" class="ml ml-b">Bar</a></nav>
 <header class="dbar lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 14px;">
-<a href="#kitchen" class="nl nl-k">Kitchen</a>
-<span class="conn" aria-hidden="true"></span>
 <a href="#brine" class="nl nl-l">Larder</a>
+<span class="conn" aria-hidden="true"></span>
+<a href="#kitchen" class="nl nl-k">Kitchen</a>
 <span class="conn" aria-hidden="true"></span>
 <a href="#bar" class="nl nl-b">Bar</a>
 </nav>
@@ -296,6 +296,29 @@ fbq('track', 'PageView');
 </header>
 
 <main class="flow" style="background: #050404;">
+<section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
+<div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
+<div class="hscrim"></div>
+<div class="grain"></div>
+<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A big old house with a kitchen and a bar, connected through a larder.</p>
+
+
+
+
+<div class="cues lab">
+<span class="cue-here">Larder</span>
+<span class="cue-line" aria-hidden="true"></span>
+<a href="#kitchen" class="cue cue-dn"><span class="ar" aria-hidden="true">↓</span> Kitchen</a>
+</div>
+
+<div class="corner bot">
+<div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
+<span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
+</div>
+<span class="lab byline" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
+</div>
+</section>
+
 <section id="kitchen" class="scr" aria-label="Kitchen" style="background: #050404; color: #F6EFED; font-family: var(--font-serif);">
 <img id="menuPhoto" class="print pull" src="photo-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on a stoneware plate" style="left: 64%;">
 <div class="grain"></div>
@@ -339,30 +362,7 @@ fbq('track', 'PageView');
 </section>
 
 
-<section id="brine" class="scr" aria-label="Brine" style="background: #1A1A18; color: #F6EFED; font-family: var(--font-serif);">
-<div class="reel fadein" style="background: #1A1A18 url(film-brine-poster.jpg) center / cover no-repeat;"><video src="film-brine.mp4" poster="film-brine-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" aria-label="Film: the kitchen and bar at work, a tomato dome plated on black rice, drinks poured at the copper bar"></video></div>
-<div class="hscrim"></div>
-<div class="grain"></div>
-<p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A big old house with a kitchen and a bar, connected through a larder.</p>
 
-
-
-
-<div class="cues lab">
-<a href="#kitchen" class="cue cue-up">Kitchen <span class="ar" aria-hidden="true">↑</span></a>
-<span class="cue-line" aria-hidden="true"></span>
-<span class="cue-here">Larder</span>
-<span class="cue-line" aria-hidden="true"></span>
-<a href="#bar" class="cue cue-dn"><span class="ar" aria-hidden="true">↓</span> Bar</a>
-</div>
-
-<div class="corner bot">
-<div class="lab" style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="line-height: 0.8;">Tuesday to Sunday, 5pm to 1am</span>
-</div>
-<span class="lab byline" style="line-height: 0.8; color: rgba(246,239,237,0.8);">BY BRIK OVEN</span>
-</div>
-</section>
 
 <section id="bar" class="scr" aria-label="Bar" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
 <div class="film">
@@ -652,8 +652,8 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v12-2026-12-07';
-  var ORDER = ['kitchen', 'brine', 'bar', 'gather', 'reserve'];
+  var VERSION = 'v13-2026-12-07';
+  var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
   function store(kind, key, make) {
@@ -830,7 +830,7 @@ fbq('track', 'PageView');
         var b = document.getElementById('brine'), h = document.documentElement;
         if (touched || !b || location.hash || Math.abs(window.scrollY - b.offsetTop) > 4) return;
         h.style.scrollSnapType = 'none';
-        window.scrollTo({ top: b.offsetTop - Math.round(window.innerHeight * 0.16), behavior: 'smooth' });
+        window.scrollTo({ top: b.offsetTop + Math.round(window.innerHeight * 0.16), behavior: 'smooth' });
         setTimeout(function () {
           if (!touched) window.scrollTo({ top: b.offsetTop, behavior: 'smooth' });
           setTimeout(function () { h.style.scrollSnapType = ''; }, 900);
