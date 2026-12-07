@@ -259,8 +259,10 @@ body:not(.staff) .top nav{display:none}
 <div class="lab sub">Dietary needs</div><div id="diets" class="chips"></div><p class="fine" style="text-align:left;margin:6px 0 10px">We remember these for your next visit.</p>
 <div class="f2"><label for="gsec">Seating<select id="gsec" name="gsec"></select></label></div>
 <label for="gnotes">Anything we should know<input id="gnotes" name="gnotes" placeholder="Allergies, a cake, a quiet corner"></label></details>
+<label class="optin" for="gnews"><input type="checkbox" id="gnews" name="gnews"><span>Send me Brine's news on WhatsApp now and then. Optional. Reply STOP to end it.</span></label>
 <button class="res wide" id="gsubmit" disabled>Choose a time</button>
 <p class="fine">Guests 21 and over · confirmation on WhatsApp</p>
+<p class="fine pnote">We use your name, number and anything you add to hold your table, message you about it and remember your preferences. <a href="#privacy">How we look after your details</a></p>
 </form>
 </div>
 <div id="gcard" hidden aria-live="polite"></div>
@@ -413,8 +415,9 @@ td.nw{white-space:nowrap}
 </section>
 
 <section id="v-guests" class="view" hidden>
-<div class="ghead"><span class="lab dim">Guests</span><h1 style="margin-top:8px">Who comes to Brine</h1><p>Every guest is remembered by their WhatsApp number: visits, occasions, dietary needs and the team's notes. Tap a name to open their booking and edit the profile.</p></div>
+<div class="ghead"><span class="lab dim">Guests</span><h1 style="margin-top:8px">Who comes to Brine</h1><p>Every guest is remembered by their WhatsApp number: visits, occasions, dietary needs and the team's notes. Tap a name to open the profile: correct the name, number or email, record consent, or handle a request to see or erase their data.</p></div>
 <div class="lhead" style="margin-top:24px"><input id="gq" type="search" placeholder="Search name or number" aria-label="Search guests"></div>
+<div id="gprof" class="paper" hidden style="margin-top:24px;max-width:860px"></div>
 <div class="tbl"><table class="stack"><thead><tr><th>Guest</th><th>Visits</th><th>Last visit</th><th>Next booking</th><th>Dietary</th><th>Notes</th></tr></thead><tbody id="glist"></tbody></table></div>
 </section>
 
@@ -514,6 +517,25 @@ body.team .conn{width:10px}
 .chinfo details{margin-top:4px}
 .chinfo summary{cursor:pointer;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .rhow{margin:14px 0 0;color:var(--dim);font-size:15px}
+.optin{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;margin:2px 0 14px!important;font-family:inherit!important;font-size:14px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4}
+.optin input,.pck input{-webkit-appearance:checkbox!important;appearance:auto!important;width:18px!important;height:18px!important;min-height:0!important;margin:2px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;flex:none;accent-color:#16130F;color-scheme:light}
+#gprof h3{margin:24px 0 6px}
+.pnote a,.notice a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.notice{max-width:760px;margin:24px auto 0;font-size:17px;line-height:1.55}
+.notice h1{font-size:34px;margin:6px 0 10px}.notice h2{font-size:22px;margin:26px 0 6px}
+.notice ul{padding-left:20px;margin:6px 0}.notice li{margin:0 0 6px}
+.clist{list-style:none;padding:0;margin:6px 0 12px}.clist li{padding:6px 0;border-bottom:.5px solid rgba(35,31,32,.2)}
+.clist b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.btn.bad{color:var(--red2);border-color:var(--red)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:860px}
+.dgrid a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.dgrid h2{font-size:24px;margin:0 0 6px}
+.rqtbl td{vertical-align:top}.rqclose{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rqclose input{flex:1;min-width:140px}
+.overdue{color:var(--red2);font-weight:700}
+.pck{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;font-family:inherit!important;font-size:15px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 10px!important}
+.pck input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#16130F}
+.gbk{list-style:none;padding:0;margin:6px 0}.gbk li{padding:4px 0}
+.erbox{border:1px solid var(--red);padding:14px;margin:12px 0}
 .rhow summary{cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .rhow ol{margin:8px 0 0;padding-left:20px;max-width:70ch}
 .rhow li{margin:0 0 6px}
@@ -569,6 +591,12 @@ body.team .conn{width:10px}
 <form id="sform" class="paper" style="margin-top:24px;max-width:860px"></form>
 <div id="chpanel" class="paper" style="margin-top:24px;max-width:860px"></div>
 </section>
+<section id="v-privacy" class="view" hidden><div class="paper notice" id="pnotice"></div></section>
+<section id="v-data" class="view" hidden>
+<div class="ghead"><span class="lab dim">Privacy</span><h1 style="margin-top:8px">Guest data</h1><p>What the DPDP Act asks of us, in one place: consent, guests' requests, deletion, paperwork and a record of who did what.</p></div>
+<div class="figs" id="dfigs"></div>
+<div id="dbody" class="dgrid"></div>
+</section>
 </main>
 <footer class="note lab"><span id="mode"></span> <a href="#signout" id="authlink" class="clink" hidden></a></footer>
 <div id="toast" role="status"></div>
@@ -597,6 +625,15 @@ const pageAll=async mk=>{let out=[],i=0;for(;;){const {data,error}=await mk().ra
 const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id';
 const gkey=p=>{const d=String(p||'').replace(/\D/g,'');if(d.length<10||/^(\d)\1{9}$/.test(d.slice(-10)))return '';return d.length===10?'91'+d:d};
 const gOf=r=>S.guests[gkey(r.phone)]||{};
+const NOTICE_V='2026-12-07';
+const DEF_PRIV={retentionMonths:36,contact:'hello@brine.kitchen',phone:'+91 733 853 7171',officer:'Anirudh Nopany',noticeV:NOTICE_V};
+const priv=()=>({...DEF_PRIV,...((S.set&&S.set.privacy)||{})});
+const fdy=s=>{if(!s)return '';const d=pd(String(s).slice(0,10));return fd(String(s).slice(0,10))+' '+d.getFullYear()};
+const showPh=k=>!k?'':k.length===12&&k.startsWith('91')?k.slice(2,7)+' '+k.slice(7):'+'+k;
+const RQK={access:'See their data',correct:'Correct their data',erase:'Erase their data',withdraw:'Withdraw consent',nominate:'Nominate someone',grievance:'Complaint',other:'Other'};
+const CKIND={marketing_on:'Opted in to news',marketing_off:'Opted out of news',messages_off:'Asked for no WhatsApp messages',messages_on:'Happy to get booking messages again',notice:'Saw the privacy notice'};
+const PCHK=[['lawyer','A privacy lawyer has reviewed the notice and the deletion period'],['mailbox','The grievance mailbox exists and someone checks it daily'],['meta','Meta WhatsApp Business terms and data processing terms accepted'],['supabase','Supabase data processing agreement signed'],['platforms','Data terms in place with ReserveGo, District, Dineout and EazyDiner'],['posist','Data terms in place with Restroworks (POSist)'],['breach','Breach response plan agreed, with named people'],['team','Team briefed: no guest numbers on personal phones, no screenshots shared outside work groups']];
+const AUDL={sign_in:'Opened the team app',export:"Downloaded a guest's data",guest_edit:'Corrected a guest profile',guest_update:'Changed a guest profile',guest_delete:'Deleted a guest profile',booking_details:"Changed a booking's name, number or email",booking_delete:'Deleted a booking',consent:'Recorded a consent change',erase:'Erased a guest',retention_sweep:'Monthly deletion run',request_logged:'Logged a privacy request',request_updated:'Updated a privacy request'};
 const hasAllergy=r=>{const G=gOf(r);return [...(G.diet||[]),...(r.diet||[])].some(ALLERGY)||!!String(G.allergies||'').trim()};
 const prevVisits=r=>{const k=gkey(r.phone);if(!k)return 0;const loc=S.res.filter(x=>x.id!==r.id&&gkey(x.phone)===k&&x.status==='completed').length;const s=S.gstats[k];return s?Math.max(loc,Number(s.visits)-(r.status==='completed'?1:0)):loc};
 function hist(r){const k=gkey(r.phone);if(!k)return null;const rs=S.res.filter(x=>gkey(x.phone)===k).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));const done=rs.filter(x=>x.status==='completed'&&x.id!==r.id);const sc={};done.forEach(x=>{sc[x.section]=(sc[x.section]||0)+1});const fav=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];const s=S.gstats[k]||{};const lastLoc=done.length?done[done.length-1].date:null;
@@ -680,9 +717,9 @@ async function putRes(r){
   const i=S.res.findIndex(x=>x.id===r.id);if(i<0)S.res.push(r);else S.res[i]=r;render();return true}
 
 function render(){
-  const BV=S.route==='kitchen'||S.route==='bar';for(const v of['book','login','dashboard','guests','messages','settings','brief','reports'])$('#v-'+v).hidden=v==='brief'?!BV:v!==S.route;
+  const BV=S.route==='kitchen'||S.route==='bar';for(const v of['book','login','dashboard','guests','messages','settings','brief','reports','privacy','data'])$('#v-'+v).hidden=v==='brief'?!BV:v!==S.route;
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'));
-  if(S.route==='book')rBook();else if(S.route==='dashboard')rDash();else if(S.route==='messages')rMsgs();else if(S.route==='guests')rGuests();else if(BV)rBrief(S.route);else if(S.route==='reports')rReports();else rSet()}
+  if(S.route==='book')rBook();else if(S.route==='dashboard')rDash();else if(S.route==='messages')rMsgs();else if(S.route==='guests')rGuests();else if(BV)rBrief(S.route);else if(S.route==='reports')rReports();else if(S.route==='privacy')rNotice();else if(S.route==='data')rData();else rSet()}
 
 
 const TEAMS={research:'Research',foh:'Front of house',kitchen:'Kitchen',bar:'Bar'};
@@ -870,6 +907,8 @@ function rDetail(){
 <div class="f3"><label for="a-time">Seating<select id="a-time" name="time">${opts(slots().map(t=>[t,rng(t)]))}</select></label><label for="a-party">Guests<input id="a-party" name="party" type="number" min="1" max="250" value="2"></label><label for="a-sec">Section<select id="a-sec" name="section">${opts(SECS)}</select></label></div>
 <div class="f2"><label for="a-occ">Occasion<select id="a-occ" name="occ">${opts(OCC.map(o=>[o,o]))}</select></label><label for="a-src">Came via<select id="a-src" name="src">${opts(['Phone','Walk-in','Instagram','Google'].map(o=>[o,o]))}</select></label></div>
 <label for="a-notes">Notes<textarea id="a-notes" name="notes" rows="2"></textarea></label>
+<label class="optin" for="a-news"><input type="checkbox" id="a-news" name="news"><span>Guest agreed to Brine's news on WhatsApp. Only tick if they said yes.</span></label>
+<p class="sm" style="margin:0 0 10px">Tell phone guests their number is used for booking messages, and that the privacy notice is at reservations.brine.kitchen/privacy.</p>
 <div class="row"><button class="btn">Save booking</button><button type="button" class="btn ghost" data-act="canceladd">Cancel</button></div><p class="sm">Walk-ins are seated straight away and get no confirmation message.</p></form>`;return}
   const r=S.res.find(x=>x.id===S.sel),keep=el.dataset.id&&r&&el.dataset.id===r.id?{m:$('#e-msg')?.value||'',b:$('#brief')?.textContent||''}:null;el.dataset.id=r?r.id:'';
   if(!r){el.innerHTML=`<h2>Select a booking</h2><p class="mute">Tap a booking on the ledger or in the list to seat guests, change details or message them on WhatsApp.</p><button class="btn" type="button" data-act="add">Add a phone or walk-in booking</button>`;return}
@@ -879,6 +918,7 @@ ${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' 
 <div class="acts">${A.map(([s,l,c])=>`<button type="button" class="btn small ${c}" data-st="${s}">${l}</button>`).join('')}</div>
 <h3>Guest memory</h3>
 <p class="memline">${esc(memLine(hist(r)))}</p>
+${gkey(r.phone)?`<p class="sm">${gOf(r).messages_off?'<b>No WhatsApp messages</b> · ':''}${gOf(r).marketing?'Opted in to news':'Not opted in to news'} · <button type="button" class="ll" data-gopen="${esc(gkey(r.phone))}">Edit name, number and consent</button></p>`:''}
 ${gkey(r.phone)?`<div class="chips dchips" id="e-diet">${DIET.map(d=>`<button type="button" class="chip${ALLERGY(d)?' al':''}" data-ediet="${d}" aria-pressed="${[...(gOf(r).diet||[]),...(r.diet||[])].includes(d)}">${d}</button>`).join('')}</div>
 <div class="f2"><label for="e-allergy">Other allergies<input id="e-allergy" value="${esc(gOf(r).allergies||'')}" placeholder="Sesame, mustard"></label><label for="e-likes">Likes<input id="e-likes" value="${esc(gOf(r).likes||'')}" placeholder="Dishes, drinks, a table"></label></div>
 <div class="f2"><label for="e-drinks">Drinks<input id="e-drinks" value="${esc(gOf(r).drinks||'')}" placeholder="Mezcal, low sugar, no alcohol"></label><label for="e-email">Email<input id="e-email" type="email" value="${esc(gOf(r).email||r.email||'')}"></label></div>
@@ -894,10 +934,10 @@ ${S.ai?`<div class="aibox"><div class="row"><button type="button" class="btn pat
 <h3>Touch points</h3>
 ${tpHTML(r,null)}
 <h3>WhatsApp</h3>
-<div class="thread">${(r.messages||[]).map(m=>`<div class="bubble">${esc(m.t||(DEF_TPL[m.k]?fill(tplOf(m.k).body,r):''))}<small>${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')} · ${when(m.at)} · ${m.pending?'waiting to send on WhatsApp':m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team'}</small></div>`).join('')||'<p class="sm">No messages yet.</p>'}</div>
-${r.phone?`<p class="sm" style="margin-top:10px">These buttons open WhatsApp on your phone with the message filled in, for testing. In production the system sends them itself.</p>
+<div class="thread">${(r.messages||[]).map(m=>`<div class="bubble">${esc(m.t||(DEF_TPL[m.k]?fill(tplOf(m.k).body,r):''))}<small>${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')} · ${when(m.at)} · ${m.blocked?'not sent: '+esc(String(m.blocked).toLowerCase()):m.pending?'waiting to send on WhatsApp':m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team'}</small></div>`).join('')||'<p class="sm">No messages yet.</p>'}</div>
+${r.phone&&gOf(r).messages_off?'<p class="sm" style="margin-top:10px"><b>No WhatsApp.</b> This guest asked us not to message them. If they ask again, change it on their profile.</p>':''}${r.phone&&!gOf(r).messages_off?`<p class="sm" style="margin-top:10px">These buttons open WhatsApp on your phone with the message filled in, for testing. In production the system sends them itself.</p>
 <div class="sendrow">${['confirm','remind','thanks'].map(k=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(waLink(r,fill(tplOf(k).body,r)))}" data-send="${k}">${esc(tplOf(k).label)}</a>`).join('')}</div>
-${S.ai?`<div class="aibox"><div class="f2" style="align-items:end"><label for="e-purpose" style="margin:0">Personal message<select id="e-purpose"><option value="confirm">Booking confirmed</option><option value="remind">Reminder</option><option value="thanks">Thank you</option><option value="comeback">Come back</option></select></label><button type="button" class="btn pat small" data-act="draft" style="min-height:44px">Draft with AI</button></div><p class="aihint">The AI reads this guest's visits, dietary needs and notes, and drafts into the box below for you to check before sending.</p></div>`:''}
+${S.ai?`<div class="aibox"><div class="f2" style="align-items:end"><label for="e-purpose" style="margin:0">Personal message<select id="e-purpose"><option value="confirm">Booking confirmed</option><option value="remind">Reminder</option><option value="thanks">Thank you</option>${gOf(r).marketing?'<option value="comeback">Come back</option>':''}</select></label><button type="button" class="btn pat small" data-act="draft" style="min-height:44px">Draft with AI</button></div><p class="aihint">The AI reads this guest's visits, dietary needs and notes, and drafts into the box below for you to check before sending.</p></div>`:''}
 <label for="e-msg">Your own message<textarea id="e-msg" rows="4" placeholder="Free text works for 24 hours after the guest last wrote"></textarea></label>
 <a class="btn small" id="e-send" target="_blank" rel="noopener" href="https://wa.me/${waNum(r.phone)}">Send in WhatsApp</a>`:''}`;
   if(keep){if($('#e-msg'))$('#e-msg').value=keep.m;if($('#brief'))$('#brief').textContent=keep.b}}
@@ -907,7 +947,94 @@ function rGuests(){
   const q=S.gq.trim().toLowerCase(),qd=q.replace(/\D/g,'');
   const rows=Object.values(map).map(o=>{const G=S.guests[o.k]||{},rs=o.rs.sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time))),done=rs.filter(r=>r.status==='completed'),nxt=rs.find(r=>r.date>=t&&ACTIVE.includes(r.status)),last=done[done.length-1],name=G.name||(rs[rs.length-1]||{}).name||'Guest',diet=[...new Set([...(G.diet||[]),...rs.flatMap(r=>r.diet||[])])];return{o,G,name,done,nxt,last,diet,jump:(nxt||rs[rs.length-1]||{}).id}})
     .filter(x=>!q||x.name.toLowerCase().includes(q)||(qd&&x.o.k.includes(qd))).sort((a,b)=>b.done.length-a.done.length||a.name.localeCompare(b.name));
-  $('#glist').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Guest">${x.jump?`<button type="button" class="ll gl" data-jump="${esc(x.jump)}">${esc(x.name)}</button>`:esc(x.name)}${x.G.email?`<br><small class="dim">${esc(x.G.email)}</small>`:''}</td><td data-l="Visits">${x.done.length}</td><td data-l="Last visit" class="nw">${x.last?fd(x.last.date):'None yet'}</td><td data-l="Next booking" class="nw">${x.nxt?fd(x.nxt.date)+', '+ft(x.nxt.time):'None'}</td><td data-l="Dietary">${x.diet.map(d=>`<span class="tag${ALLERGY(d)?' al':''}">${esc(d)}</span>`).join('')}${x.G.allergies?`<span class="tag al">${esc(x.G.allergies)}</span>`:''}${!x.diet.length&&!x.G.allergies?'None recorded':''}</td><td data-l="Notes">${esc([x.G.likes&&('Likes '+x.G.likes),x.G.drinks&&('Drinks '+x.G.drinks),x.G.notes].filter(Boolean).join('. '))||'None'}${notesOf(x.o.k).length?` <span class="tag">${notesOf(x.o.k).length} note${notesOf(x.o.k).length>1?'s':''}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="6" class="mute">No guests yet.</td></tr>'}
+  $('#glist').innerHTML=rows.length?rows.map(x=>`<tr><td data-l="Guest"><button type="button" class="ll gl" data-gopen="${esc(x.o.k)}">${esc(x.name)}</button>${x.G.email?`<br><small class="dim">${esc(x.G.email)}</small>`:''}${x.G.marketing?' <span class="tag">News</span>':''}${x.G.messages_off?' <span class="tag al">No WhatsApp</span>':''}</td><td data-l="Visits">${x.done.length}</td><td data-l="Last visit" class="nw">${x.last?fd(x.last.date):'None yet'}</td><td data-l="Next booking" class="nw">${x.nxt?fd(x.nxt.date)+', '+ft(x.nxt.time):'None'}</td><td data-l="Dietary">${x.diet.map(d=>`<span class="tag${ALLERGY(d)?' al':''}">${esc(d)}</span>`).join('')}${x.G.allergies?`<span class="tag al">${esc(x.G.allergies)}</span>`:''}${!x.diet.length&&!x.G.allergies?'None recorded':''}</td><td data-l="Notes">${esc([x.G.likes&&('Likes '+x.G.likes),x.G.drinks&&('Drinks '+x.G.drinks),x.G.notes].filter(Boolean).join('. '))||'None'}${notesOf(x.o.k).length?` <span class="tag">${notesOf(x.o.k).length} note${notesOf(x.o.k).length>1?'s':''}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="6" class="mute">No guests yet.</td></tr>';rGProf()}
+
+function rGProf(){
+  const el=$('#gprof');if(!el)return;const k=S.gsel;if(!k){el.hidden=true;el.innerHTML='';return}
+  if(el.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select')&&el.dataset.k===k)return;
+  el.hidden=false;el.dataset.k=k;
+  const G=S.guests[k]||{},rs=S.res.filter(r=>gkey(r.phone)===k).sort((a,b)=>String(b.date+b.time).localeCompare(String(a.date+a.time))),st=(S.gstats||{})[k]||{};
+  const name=G.name||(rs[0]||{}).name||'Guest',ed=S.foh,adm=S.canEdit,diet=[...new Set([...(G.diet||[])])];
+  const ck=[G.marketing?['marketing_off',CKIND.marketing_off]:['marketing_on',CKIND.marketing_on],G.messages_off?['messages_on',CKIND.messages_on]:['messages_off',CKIND.messages_off]];
+  el.innerHTML=`<div class="dt-h"><h2>${esc(name)}</h2><button type="button" class="btn ghost small" data-act="gclose">Close</button></div>
+<p class="sm">${esc(G.phone||showPh(k))} · ${Number(st.visits)||0} visit${Number(st.visits)===1?'':'s'}${st.last_visit?' · last '+fdy(st.last_visit):''}${G.edited_at?` · corrected ${esc(when(G.edited_at))} by ${esc(G.edited_by||'the team')}`:''}</p>
+<form id="gpform" data-k="${esc(k)}" style="margin-top:12px">
+<div class="f2"><label>Name<input name="name" value="${esc(name)}" maxlength="80" required${ed?'':' disabled'}></label><label>WhatsApp number<input name="phone" inputmode="tel" value="${esc(G.phone||showPh(k))}"${ed?'':' disabled'}></label></div>
+<div class="f2"><label>Email<input name="email" type="email" value="${esc(G.email||'')}"${ed?'':' disabled'}></label><label>Drinks<input name="drinks" value="${esc(G.drinks||'')}"${ed?'':' disabled'}></label></div>
+<div class="chips dchips" id="gp-diet">${DIET.map(d=>`<button type="button" class="chip${ALLERGY(d)?' al':''}" data-ediet="${d}" aria-pressed="${diet.includes(d)}"${ed?'':' disabled'}>${d}</button>`).join('')}</div>
+<div class="f2"><label>Other allergies<input name="allergies" value="${esc(G.allergies||'')}"${ed?'':' disabled'}></label><label>Likes<input name="likes" value="${esc(G.likes||'')}"${ed?'':' disabled'}></label></div>
+<label>Profile note<input name="notes" value="${esc(G.notes||'')}"${ed?'':' disabled'}></label>
+${ed?'<button class="btn small">Save profile</button>':'<p class="sm">Only front of house can change profiles.</p>'}
+<p class="sm">A corrected name or email goes onto every booking under this number, including bookings mirrored from ReserveGo. A new number takes the bookings, notes and touch points with it; if that number already has a profile, the two are merged.</p></form>
+<h3>Consent</h3>
+<ul class="clist"><li><b>Booking messages</b>${G.messages_off?'Off. The guest asked for no WhatsApp messages, so nothing is sent.':'On, about their own bookings only.'}</li>
+<li><b>News on WhatsApp</b>${G.marketing?`Opted in${G.marketing_at?' on '+esc(fdy(G.marketing_at)):''}${G.marketing_src?' · '+esc(G.marketing_src):''}`:'Not opted in. News and come-back messages to this guest are blocked.'}</li>
+<li><b>Privacy notice</b>${G.notice_v?`Shown when they booked${G.notice_at?' on '+esc(fdy(G.notice_at)):''} · version ${esc(G.notice_v)}`:'Not shown yet. They came through a platform or ReserveGo, or the team added them.'}</li></ul>
+${ed&&G.key?`<form id="gcform" data-k="${esc(k)}"><div class="f2"><label>Record a change<select name="kind">${opts(ck)}</select></label><label>How did the guest tell us?<input name="src" maxlength="120" placeholder="Said so at the table, replied STOP"></label></div><button class="btn ghost small">Record change</button></form>`:''}
+<details class="rhow" id="gchist" data-k="${esc(k)}"><summary>Consent history</summary><div id="gchl" class="sm">Loading…</div></details>
+<h3>Bookings</h3>
+${rs.length?`<ul class="gbk">${rs.slice(0,8).map(r=>`<li><button type="button" class="ll" data-jump="${esc(r.id)}">${esc(fd(r.date))}, ${esc(rng(r.time))}</button> · ${esc(r.party)} · ${esc(STL[stc(r.status)]||r.status)} · ${esc(r.source||'Website')}</li>`).join('')}</ul>`:'<p class="sm">No bookings in the last four months.</p>'}
+<p class="sm">Shows recent bookings. Their full history is in the data download.</p>
+<h3>Their rights</h3>
+<p class="sm">Guests can ask to see their data, correct it, erase it, withdraw consent or complain. Log every request so there is a record of when it came in and what we did.</p>
+${ed?`<div class="row"><button type="button" class="btn ghost small" data-act="gexport">Download their data</button><button type="button" class="btn ghost small" data-act="greq">Log a request</button>${adm?'<button type="button" class="btn ghost small bad" data-act="gerase">Erase this guest</button>':''}</div>`:''}
+${S.greq===k?rqForm(k,G):''}
+${S.gerase===k&&adm?`<form id="erform" class="erbox" data-k="${esc(k)}"><b>Erase ${esc(name)}?</b><p class="sm">This removes their name, number, email, notes, dietary needs, team notes and message history from every booking, and deletes the profile. Covers, bills and touch-point counts stay, unnamed, so the reports still add up. It cannot be undone. Old ReserveGo bookings will not bring them back; a new booking starts a fresh profile.</p><label>Reason<input name="why" maxlength="200" placeholder="Guest asked by email on 7 Dec"></label><label>Type ERASE to confirm<input name="conf" autocomplete="off"></label><div class="row"><button class="btn small bad">Erase for good</button><button type="button" class="btn ghost small" data-act="gerasex">Keep the guest</button></div></form>`:''}`}
+function rqForm(k,G){return `<form class="rqform" data-k="${esc(k||'')}" style="margin-top:12px">${k?'':`<div class="f2"><label>Guest name<input name="gname" maxlength="120"></label><label>WhatsApp number or email<input name="contact" maxlength="160"></label></div>`}
+<div class="f2"><label>Request<select name="kind">${opts(Object.entries(RQK))}</select></label>${k?`<label>How to reach them<input name="contact" maxlength="160" value="${esc([G&&G.phone,G&&G.email].filter(Boolean).join(' · '))}"></label>`:'<span></span>'}</div>
+<label>What they asked<input name="detail" maxlength="2000" placeholder="In their words, and how it reached us"></label>
+<div class="row"><button class="btn small">Log request</button>${k?'<button type="button" class="btn ghost small" data-act="greqx">Cancel</button>':''}</div></form>`}
+function rNotice(){const p=priv(),el=$('#pnotice');if(!el)return;
+  el.innerHTML=`<span class="lab">Brine · Privacy notice · version ${esc(p.noticeV)}</span>
+<h1>How we look after your details</h1>
+<p>Brine is run by Brik Oven Private Limited, 872/B, 80 Feet Road, Indiranagar, Bengaluru. This notice explains what we keep when you book a table, why, and how to change your mind.</p>
+<h2>What we keep, and why</h2><ul>
+<li><b>Your name and WhatsApp number</b>, to hold your table and message you about it: the confirmation, a reminder, any change, a waiting-list update and a thank-you after your visit.</li>
+<li><b>Your email</b>, if you give it, to reach you if WhatsApp does not.</li>
+<li><b>Occasion, dietary needs, allergies and notes</b>, so the kitchen and bar can prepare. We remember them for your next visit.</li>
+<li><b>Your visits and what the table spent</b>, from our billing system, so we recognise you when you come back.</li>
+<li><b>Notes our team makes</b> about how you like things, so the next evening goes as well as the last.</li>
+<li>If you book through District, Dineout, EazyDiner or ReserveGo, they send us the details you gave them for that booking.</li></ul>
+<h2>News on WhatsApp</h2><p>Only if you tick the box when you book, or tell us in person. Reply STOP to any message and we stop. Your booking messages still come.</p>
+<h2>Who else handles it</h2><p>Companies that run parts of the service for us, on our instructions only: Meta (WhatsApp), Supabase (our database, stored in Mumbai), Netlify (this website), ReserveGo (our previous booking system), Restroworks (billing) and Anthropic (an AI assistant our team may use to draft messages and briefs). We do not sell your details.</p>
+<h2>How long we keep it</h2><p>While you keep visiting. If you have not booked for ${esc(p.retentionMonths)} months, we erase your name, number, email and notes automatically. We keep the unnamed numbers, such as how many guests came, for our accounts.</p>
+<h2>Your rights</h2><p>You can ask for a summary of what we hold about you, ask us to correct it or erase it, withdraw your consent, nominate someone to act for you, or complain. Write to <a href="mailto:${esc(p.contact)}">${esc(p.contact)}</a> or call ${esc(p.phone)}. ${esc(p.officer)} handles these requests. We aim to reply within 30 days. If you are not satisfied, you can complain to the Data Protection Board of India.</p>
+<h2>Age</h2><p>Online booking is for guests 21 and over. We only take the details of the person who books, not the rest of the table.</p>
+<p class="sm" style="margin-top:24px"><a href="#">Back to booking</a></p>`}
+function rData(){const p=priv(),gs=Object.values(S.guests),t=today(),rq=S.preqs||[],adm=S.canEdit;
+  const open=rq.filter(r=>r.status==='open'),over=open.filter(r=>r.due<t);
+  $('#dfigs').innerHTML=[[gs.length.toLocaleString('en-IN'),'Guests on file'],[gs.filter(g=>g.marketing).length,'Opted in to news'],[gs.filter(g=>g.notice_v).length,'Saw the notice'],[gs.filter(g=>g.messages_off).length,'No WhatsApp'],[open.length,'Open requests'],[over.length,'Overdue'],[S.pdue??'–','Due for deletion, 30 days']].map(([x,y])=>`<div class="fig1"><b>${x}</b><span>${y}</span></div>`).join('');
+  const el=$('#dbody');if(el.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))return;
+  const ch=S.pchecks||{};
+  el.innerHTML=`<section class="paper"><h2>Guest requests</h2><p class="sm" style="margin:0 0 12px">Log every request to see, correct or erase data, withdraw consent, or complain, from WhatsApp, email, phone or at the table. Close each within 30 days; overdue ones turn red.</p>
+${rqForm('',null)}
+<div class="tbl" style="margin-top:16px"><table class="stack rqtbl"><thead><tr><th>Received</th><th>Guest</th><th>Request</th><th>Due</th><th>Status</th></tr></thead><tbody>${rq.length?rq.map(r=>`<tr><td data-l="Received" class="nw">${esc(when(r.received_at))}</td><td data-l="Guest">${r.guest_key&&S.guests[r.guest_key]?`<button type="button" class="ll" data-gopen="${esc(r.guest_key)}">${esc(S.guests[r.guest_key].name||r.guest_name)}</button>`:esc(r.guest_name||'Unnamed')}${r.contact?`<br><small>${esc(r.contact)}</small>`:''}</td><td data-l="Request"><b>${esc(RQK[r.kind]||r.kind)}</b>${r.detail?`<br><small>${esc(r.detail)}</small>`:''}</td><td data-l="Due" class="nw${r.status==='open'&&r.due<t?' overdue':''}">${esc(fdy(r.due))}</td><td data-l="Status">${r.status==='open'?`<form class="rqclose" data-id="${esc(r.id)}"><input name="outcome" maxlength="1000" placeholder="What we did"><select name="st"><option value="done">Done</option><option value="declined">Declined</option></select><button class="btn ghost small">Close</button></form>`:`${r.status==='done'?'Done':'Declined'} ${esc(when(r.closed_at))}${r.outcome?`<br><small>${esc(r.outcome)}</small>`:''}`}</td></tr>`).join(''):'<tr><td colspan="5" class="mute">No requests yet.</td></tr>'}</tbody></table></div></section>
+<section class="paper"><h2>Notice and deletion</h2><p class="sm" style="margin:0 0 12px">Guests see the notice under the booking button and at <a href="https://reservations.brine.kitchen/privacy" target="_blank" rel="noopener">reservations.brine.kitchen/privacy</a>, version ${esc(p.noticeV)}. On the 2nd of every month, guests with no booking for ${esc(p.retentionMonths)} months are erased: names, numbers, emails, notes and messages go; covers and bills stay for the reports. ${S.pdue??0} guest${S.pdue===1?' is':'s are'} due in the next 30 days.</p>
+<form id="pvform"><div class="f2"><label>Email for privacy requests<input name="contact" type="email" value="${esc(p.contact)}"${adm?'':' disabled'}></label><label>Phone<input name="phone" value="${esc(p.phone)}"${adm?'':' disabled'}></label></div>
+<div class="f2"><label>Person who handles requests<input name="officer" value="${esc(p.officer)}"${adm?'':' disabled'}></label><label>Erase guests after, months without a booking<input name="months" type="number" min="12" max="120" value="${esc(p.retentionMonths)}"${adm?'':' disabled'}></label></div>
+${adm?'<button class="btn small">Save</button>':'<p class="sm">Only the admin login can change these.</p>'}</form></section>
+<section class="paper"><h2>Paperwork</h2><p class="sm" style="margin:0 0 12px">The parts of compliance that live outside this system. Tick each one off when it is done.</p>
+${PCHK.map(([k,l])=>`<label class="pck"><input type="checkbox" class="pckb" data-pck="${k}"${ch[k]&&ch[k].done?' checked':''}${adm?'':' disabled'}><span>${esc(l)}${ch[k]&&ch[k].done?`<br><small class="dim">${esc(ch[k].by)} · ${esc(when(ch[k].at))}</small>`:''}</span></label>`).join('')}</section>
+<section class="paper"><h2>If guest data leaks</h2><ol class="sm" style="padding-left:20px;margin:0">
+<li>Stop it. Change the team passwords, replace the platform keys in Settings, and pause any platform the leak came through.</li>
+<li>Write down what leaked, how many guests, when it started and when we found out.</li>
+<li>Report it to CERT-In within 6 hours of finding it.</li>
+<li>Tell the Data Protection Board of India straight away, and send the full report within 72 hours.</li>
+<li>Tell each affected guest plainly: what happened, what it means for them, what we have done, and who to contact.</li></ol></section>
+${adm?`<section class="paper"><h2>Activity log</h2><p class="sm" style="margin:0 0 12px">Who opened the app, downloaded, corrected or erased guest data, or changed consent. Kept for two years.</p>${S.audit?`<div class="tbl"><table class="stack"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Guest</th></tr></thead><tbody>${S.audit.length?S.audit.map(a=>`<tr><td data-l="When" class="nw">${esc(when(a.at))}</td><td data-l="Who">${esc(a.actor)}</td><td data-l="What">${esc(AUDL[a.action]||a.action)}${a.detail&&a.detail.fields?` <small>(${esc(a.detail.fields.join(', '))})</small>`:''}${a.detail&&a.detail.changed&&a.detail.changed.length?` <small>(${esc(a.detail.changed.join(', '))})</small>`:''}</td><td data-l="Guest">${a.target&&S.guests[a.target]?`<button type="button" class="ll" data-gopen="${esc(a.target)}">${esc(S.guests[a.target].name)}</button>`:esc(a.target.startsWith('erased:')?'Erased guest':a.target)}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">Nothing logged yet.</td></tr>'}</tbody></table></div>`:'<button type="button" class="btn ghost small" data-act="audload">Show the latest 100</button>'}</section>`:''}`}
+async function loadPriv(){if(!S.foh)return;
+  const [pr,pc,pd]=await Promise.all([sb.from('privacy_requests').select('*').order('received_at',{ascending:false}).limit(500),sb.from('privacy_checks').select('*'),sb.rpc('privacy_due',{within_days:30})]);
+  S.preqs=(pr&&pr.data)||[];const c={};((pc&&pc.data)||[]).forEach(x=>c[x.key]=x);S.pchecks=c;S.pdue=pd&&!pd.error?pd.data:null}
+function exportText(d){const g=d.guest||{},L=[];const line=(a,b)=>L.push(a+': '+(b==null||b===''?'none':b));
+  L.push('Brine · Your data','Prepared '+new Date(d.generated_at).toLocaleString('en-IN'),'');
+  line('Name',g.name);line('WhatsApp number',g.phone);line('Email',g.email);line('Dietary needs',(g.diet||[]).join(', '));line('Allergies',g.allergies);line('Likes',g.likes);line('Drinks',g.drinks);line('Profile note',g.notes);
+  line('News on WhatsApp',g.marketing?'Yes, since '+String(g.marketing_at||'').slice(0,10)+(g.marketing_src?' ('+g.marketing_src+')':''):'No');line('Booking messages',g.messages_off?'Off at your request':'On');
+  L.push('','Bookings ('+d.bookings.length+')');d.bookings.forEach(b=>{L.push(`- ${b.date} ${b.time}, ${b.party} guests, ${b.status}, via ${b.source}${b.occasion&&b.occasion!=='None'?', '+b.occasion:''}${b.notes?', note: '+b.notes:''}${(b.diet||[]).length?', dietary: '+b.diet.join(', '):''}${b.bill_amount!=null?', bill ₹'+b.bill_amount:''}`);(b.messages||[]).forEach(m=>L.push(`    WhatsApp ${String(m.at||'').slice(0,10)}: ${m.text||m.kind}`))});
+  L.push('','Notes by our team ('+d.team_notes.length+')');d.team_notes.forEach(n=>L.push(`- ${String(n.at).slice(0,10)} (${n.team}): ${n.note}`));
+  L.push('','Special touches ('+d.touch_points.length+')');d.touch_points.forEach(t=>L.push(`- ${t.date}: ${t.kind}${t.detail?', '+t.detail:''}`));
+  L.push('','Consent record');d.consent.forEach(c=>L.push(`- ${String(c.at).slice(0,10)}: ${CKIND[c.kind]||c.kind}${c.source?' ('+c.source+')':''}`));
+  L.push('','Who handles your data for us: Meta (WhatsApp), Supabase (database, Mumbai), Netlify (website), ReserveGo, Restroworks (billing), Anthropic (AI drafting).','To correct or erase any of this, reply to this message or write to '+priv().contact+'.');
+  return L.join('\n')}
 
 function rMsgs(){
   const k=S.tk,t=tplOf(k),busy=document.activeElement===$('#tbody');
@@ -974,6 +1101,15 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.party){g.party=t.dataset.party==='more'?Math.max(8,g.party):Number(t.dataset.party);rBook()}
   else if(t.dataset.diet){const d=t.dataset.diet;g.diet=g.diet.includes(d)?g.diet.filter(x=>x!==d):[...g.diet,d];rBook()}
   else if(t.dataset.ediet){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true')}
+  else if(t.dataset.gopen){S.gsel=t.dataset.gopen;S.greq=S.gerase=null;if(S.route!=='guests')location.hash='guests';else rGuests();setTimeout(()=>{const p=$('#gprof');if(p&&!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+  else if(t.dataset.act==='gclose'){S.gsel=null;rGuests()}
+  else if(t.dataset.act==='greq'){S.greq=S.gsel;S.gerase=null;rGProf()}
+  else if(t.dataset.act==='greqx'){S.greq=null;rGProf()}
+  else if(t.dataset.act==='gerase'){S.gerase=S.gsel;S.greq=null;rGProf()}
+  else if(t.dataset.act==='gerasex'){S.gerase=null;rGProf()}
+  else if(t.dataset.act==='gexport'){const k=S.gsel;t.disabled=true;const {data,error}=await sb.rpc('guest_export',{k});t.disabled=false;if(error)return toast('Could not prepare the data: '+error.message);
+    const nm=((data.guest&&data.guest.name)||'guest').replace(/[^A-Za-z0-9 ]+/g,'').trim()||'guest';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText(data)],{type:'text/plain;charset=utf-8'}));a.download=`Brine data - ${nm}.txt`;document.body.appendChild(a);a.click();a.remove();toast('Downloaded. Send it to the guest from the number or email they wrote from.')}
+  else if(t.dataset.act==='audload'){t.disabled=true;const {data,error}=await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(100);if(error){t.disabled=false;return toast('Could not load the log: '+error.message)}S.audit=data||[];rData()}
   else if(t.dataset.jump){const r=S.res.find(x=>x.id===t.dataset.jump);if(r){S.date=r.date;S.sel=r.id;S.adding=false;location.hash='dashboard'}}
   else if(t.dataset.act==='saveguest'){const r=S.res.find(x=>x.id===S.sel);if(!r)return;const k=gkey(r.phone);if(!k)return toast('This booking has no number to remember.');
     const diet=[...document.querySelectorAll('#e-diet [aria-pressed=true]')].map(b=>b.dataset.ediet);settle();
@@ -1041,7 +1177,9 @@ document.addEventListener('input',e=>{
   if(e.target.id==='q'){S.q=e.target.value;rList(dayRes(S.date).sort((a,b)=>mins(a.time)-mins(b.time)))}
   else if(e.target.id==='tbody')prev();
   else if(e.target.id==='gq'){S.gq=e.target.value;rGuests()}});
-document.addEventListener('change',async e=>{if(e.target.classList.contains('tprx')){const id=e.target.dataset.tp,rx=e.target.value;const {error}=await sb.from('touchpoints').update({reaction:rx,updated_at:new Date().toISOString()}).eq('id',id);if(error)return toast('Could not save the reaction: '+error.message);S.tps=S.tps.map(x=>x.id===id?{...x,reaction:rx}:x);e.target.className='tprx rx-'+rx;e.target.blur();toast('Reaction saved: '+RX[rx]+'.');return}
+document.addEventListener('toggle',async e=>{const d=e.target;if(d.id!=='gchist'||!d.open)return;const k=d.dataset.k;const {data,error}=await sb.from('consent_log').select('*').eq('guest_key',k).order('at',{ascending:false}).limit(100);const l=$('#gchl');if(!l)return;
+  l.innerHTML=error?'Could not load the history.':data.length?'<ul class="gbk">'+data.map(c=>`<li>${esc(when(c.at))} · ${esc(CKIND[c.kind]||c.kind)}${c.source?' · '+esc(c.source):''}${c.notice_v?' · notice '+esc(c.notice_v):''}${c.by&&c.by!=='guest'?' · '+esc(c.by):''}</li>`).join('')+'</ul>':'No consent changes recorded yet.'},true);
+document.addEventListener('change',async e=>{if(e.target.classList.contains('pckb')){const k=e.target.dataset.pck,row={key:k,done:e.target.checked,by:S.email,at:new Date().toISOString()};const {error}=await sb.from('privacy_checks').upsert(row);if(error){e.target.checked=!e.target.checked;return toast('Only the admin login can tick these off.')}S.pchecks[k]=row;e.target.blur();rData();return}if(e.target.classList.contains('tprx')){const id=e.target.dataset.tp,rx=e.target.value;const {error}=await sb.from('touchpoints').update({reaction:rx,updated_at:new Date().toISOString()}).eq('id',id);if(error)return toast('Could not save the reaction: '+error.message);S.tps=S.tps.map(x=>x.id===id?{...x,reaction:rx}:x);e.target.className='tprx rx-'+rx;e.target.blur();toast('Reaction saved: '+RX[rx]+'.');return}
   if(e.target.id==='rdate'&&e.target.value){S.rdate=e.target.value;rReports()}else if(e.target.id==='bdate'&&e.target.value){S.bdate=e.target.value;render()}else if(e.target.id==='ddate'&&e.target.value){S.date=e.target.value;S.sel=null;rDash()}else if(e.target.id==='gsec'){S.g.sec=e.target.value;rBook()}});
 const KEY='brine-guest';
 const prefill=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){$('#gname').value=v.name||'';$('#gphone').value=v.phone||'';$('#gemail').value=v.email||'';if(Array.isArray(v.diet))S.g.diet=v.diet.filter(d=>DIET.includes(d))}}catch(e){}};
@@ -1055,13 +1193,37 @@ document.addEventListener('submit',async e=>{
     const email=f.gemail.value.trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast(BOOKERR.email),f.gemail.focus();
     if(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time)){toast('That seating and its waiting list have just filled. Pick another.');g.time=null;return rBook()}
     const btn=$('#gsubmit');btn.disabled=true;btn.textContent='Booking…';settle();
-    const {data,error}=await sb.rpc('public_book',{p:{name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet}});
+    const {data,error}=await sb.rpc('public_book',{p:{name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet,marketing:!!f.gnews.checked,nv:priv().noticeV||NOTICE_V}});
     if(error){const m=String(error.message||'');toast(BOOKERR[m]||'Could not book just now. Please try again, or call us on +91 733 853 7171.');await loadPublic();return}
     try{localStorage.setItem(KEY,JSON.stringify({name,phone,email,diet:g.diet}))}catch(e){}
     const r={id:data.id,name,phone,date:g.date,time:g.time,party:g.party,section:data.section||'',status:data.status,occasion:g.occ||'None',diet:g.diet.slice(),messages:[]};
     const mk=data.status==='waitlist'?'waitlist':'confirm';r.messages=[{k:mk,by:'auto',at:new Date().toISOString(),t:fill(tplOf(mk).body,r)}];
     g.no=data.no||1;g.done=r;g.time=null;g.sec='any';g.occ='None';f.reset();prefill();rBook();loadPublic();
     if(innerWidth<900)$('#gpaper').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(f.id==='gpform'){if(!S.foh)return;const k=f.dataset.k,diet=[...document.querySelectorAll('#gp-diet [aria-pressed=true]')].map(b=>b.dataset.ediet);
+    const p={name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),drinks:f.drinks.value.trim(),allergies:f.allergies.value.trim(),likes:f.likes.value.trim(),notes:f.notes.value.trim(),diet};
+    if(!p.name)return toast('The guest needs a name.'),f.name.focus();if(!gkey(p.phone))return toast('Check the WhatsApp number.'),f.phone.focus();
+    const b=f.querySelector('button');b.disabled=true;settle();const {data,error}=await sb.rpc('guest_save',{k,p});b.disabled=false;
+    if(error)return toast(error.message||'Could not save the profile.');
+    if(data.key!==k)delete S.guests[k];S.guests[data.key]=data;S.gsel=data.key;await loadStaff();toast(data.merged?'Saved, and merged with the profile that already had that number.':data.key!==k?'Saved. Bookings, notes and touch points moved to the new number.':'Profile saved on every booking for this guest.')}
+  else if(f.id==='gcform'){const k=f.dataset.k,src=f.src.value.trim();if(!src)return toast('Say how the guest told us.'),f.src.focus();
+    const b=f.querySelector('button');b.disabled=true;settle();const {data,error}=await sb.rpc('guest_consent',{k,kind:f.kind.value,src});b.disabled=false;
+    if(error)return toast(error.message);S.guests[k]=data;rGProf();rGuests();toast('Recorded: '+CKIND[f.kind.value]+'.')}
+  else if(f.classList.contains('rqform')){const k=f.dataset.k||'',G=S.guests[k]||{},detail=f.detail.value.trim(),contact=(f.contact&&f.contact.value.trim())||'',gname=k?(G.name||''):(f.gname?f.gname.value.trim():'');
+    if(!k&&!gname&&!contact)return toast('Add who asked.');let gk=k;if(!gk){const m=gkey(contact);if(m&&S.guests[m])gk=m}
+    const b=f.querySelector('button');b.disabled=true;settle();const {data,error}=await sb.from('privacy_requests').insert({guest_key:gk,guest_name:gname||(S.guests[gk]||{}).name||'',contact,kind:f.kind.value,detail,created_by:S.email}).select().single();b.disabled=false;
+    if(error)return toast('Could not log it: '+error.message);(S.preqs=S.preqs||[]).unshift(data);S.greq=null;f.reset();render();toast(`Logged. Due by ${fdy(data.due)}.`)}
+  else if(f.classList.contains('rqclose')){const id=f.dataset.id,outcome=f.outcome.value.trim();if(!outcome)return toast('Say what we did.'),f.outcome.focus();
+    const row={status:f.st.value,outcome,closed_at:new Date().toISOString(),closed_by:S.email};const {error}=await sb.from('privacy_requests').update(row).eq('id',id);if(error)return toast('Could not close it: '+error.message);
+    Object.assign(S.preqs.find(x=>x.id===id),row);settle();rData();toast('Request closed.')}
+  else if(f.id==='pvform'){if(!S.canEdit)return;const p={...priv(),contact:f.contact.value.trim(),phone:f.phone.value.trim(),officer:f.officer.value.trim(),retentionMonths:Math.max(12,Math.min(120,Number(f.months.value)||36))};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.contact))return toast('Check the email address.');
+    const {data:cur,error:e1}=await sb.from('settings').select('data').eq('id',1).single();if(e1)return toast('Could not save: '+e1.message);
+    const {error}=await sb.from('settings').update({data:{...cur.data,privacy:p},updated_at:new Date().toISOString()}).eq('id',1);if(error)return toast('Only the admin login can change these.');
+    S.set.privacy=p;settle();await loadPriv();rData();toast('Saved. The privacy notice now shows these details.')}
+  else if(f.id==='erform'){const k=f.dataset.k,why=f.why.value.trim();if(!why)return toast('Give the reason.'),f.why.focus();if(f.conf.value.trim()!=='ERASE')return toast('Type ERASE to confirm.'),f.conf.focus();
+    const b=f.querySelector('button');b.disabled=true;settle();const {data,error}=await sb.rpc('guest_erase',{k,why});b.disabled=false;if(error)return toast(error.message);
+    delete S.guests[k];S.gsel=null;S.gerase=null;await loadStaff();toast(`Erased. ${data.bookings} booking${data.bookings===1?'':'s'} kept for the numbers, with no personal details.`)}
   else if(f.classList.contains('chform')){if(!S.canEdit)return;const b=f.querySelector('button');b.disabled=true;let error;
     if(!f.dataset.ch){const name=f.name.value.trim(),label=f.label.value.trim()||name;if(!name){b.disabled=false;return toast('Add the name the platform sends.')}({error}=await sb.from('channels').insert({name,label}));if(!error)S.channels.push({name,label,key_hint:'',tp_restaurant_id:'',webhook_url:'',alloc:{},active:true})}
     else{const alloc={};slots().forEach(t=>{const v=f['al-'+t].value;if(v!=='')alloc[t]=Math.max(0,Number(v)||0)});const row={alloc,webhook_url:f.webhook.value.trim(),tp_restaurant_id:f.tprid.value.trim(),active:f.active.value==='1'};({error}=await sb.from('channels').update(row).eq('name',f.dataset.ch));if(!error)Object.assign(S.channels.find(x=>x.name===f.dataset.ch),row)}
@@ -1085,21 +1247,21 @@ document.addEventListener('submit',async e=>{
     if(!walk&&r.phone)r=withMsg(r,'confirm','auto');
     if(r.email&&gkey(r.phone)&&!(S.guests[gkey(r.phone)]||{}).email)putGuest(gkey(r.phone),{name:r.name,phone:r.phone,email:r.email});
     const over=used(r.date,r.section,r.time)+r.party>cap(r.section);settle();
-    if(await putRes(r)){S.adding=false;S.sel=r.id;rDash();toast((walk?'Walk-in seated.':r.phone?'Booked. Confirmation sent on WhatsApp.':'Booked.')+(over?` ${secName(r.section)} is over its seats at that time.`:''))}}
+    const news=!!(f.news&&f.news.checked);if(await putRes(r)){if(news&&gkey(r.phone)){const k=gkey(r.phone);if(!S.guests[k])await putGuest(k,{name:r.name,phone:r.phone});const {data:gd,error:ge}=await sb.rpc('guest_consent',{k,kind:'marketing_on',src:'Told the team ('+r.source+')'});if(ge)toast('Booked, but the opt-in was not saved: '+ge.message);else S.guests[k]=gd}S.adding=false;S.sel=r.id;rDash();toast((walk?'Walk-in seated.':r.phone?'Booked. Confirmation sent on WhatsApp.':'Booked.')+(over?` ${secName(r.section)} is over its seats at that time.`:''))}}
   else if(f.id==='sform'){const caps={};SECS.forEach(([k])=>caps[k]=Math.max(0,Number(f['cap-'+k].value)||0));
     if(mins(f.last.value)<mins(f.first.value))return toast('Last seating must come after the first.');
     const dv=Number(f.dur.value)||120,perSlot={};slots().forEach(t=>{const el=f['ps-'+t.replace(':','')];if(el)perSlot[t]=Math.max(0,Number(el.value)||0)});const doc={caps,perSlot,relDay:Number(f.reld.value),relTime:f.relt.value,weeks:Number(f.weeks.value)||1,waitPct:Math.min(100,Math.max(0,Number(f.waitpct.value)||0)),first:f.first.value,last:f.last.value,step:dv,dur:dv,remind:Math.max(1,Number(f.remind.value)||3),maxParty:Math.max(1,Number(f.maxp.value)||12)};
-    const {error}=await sb.from('settings').update({data:doc,updated_at:new Date().toISOString()}).eq('id',1);if(error)return toast('Only admins can change settings.');
+    if(S.set.privacy)doc.privacy=S.set.privacy;const {error}=await sb.from('settings').update({data:doc,updated_at:new Date().toISOString()}).eq('id',1);if(error)return toast('Only admins can change settings.');
     settle();S.set={...DEF_SET,...doc};rSet();toast('Settings saved. Guest booking now uses them.')}
 });
 
-const STAFF_V=['dashboard','guests','kitchen','bar','reports','messages','settings'];
+const STAFF_V=['dashboard','guests','kitchen','bar','reports','messages','data','settings'];
 const views=()=>S.foh?STAFF_V:[S.role,'reports'];
-const NAVN={dashboard:'Team',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',settings:'Settings'};
+const NAVN={dashboard:'Team',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',data:'Privacy',settings:'Settings'};
 function setNav(){const sn=document.querySelector('.staffnav');if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}</a>`).join('')}
 const TEAM=/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search);
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
-const route=()=>{const h=location.hash.slice(1);if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
+const route=()=>{const h=location.hash.slice(1);if(h==='privacy'){S.route='privacy'}else if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 setInterval(()=>{if(S.route==='book'&&!$('#v-book').contains(document.activeElement))rBook();if(S.route==='dashboard'&&S.date===today()&&!$('#v-dashboard').contains(document.activeElement))rLedger(dayRes(S.date))},60000);
 
@@ -1119,7 +1281,7 @@ async function loadStaff(){
   S.res=(a.data||[]).map(fromRow);const go={};(b.data||[]).forEach(x=>{go[x.key]=x});S.guests=go;
   const to={};(c.data||[]).forEach(x=>{to[x.key]={...x,updatedAt:x.updated_at}});S.tpl=to;
   if(d.data&&d.data.data)setSet(d.data.data);
-  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];const st={};((gs&&gs.data)||[]).forEach(x=>{st[x.key]=x});S.gstats=st;if(S.older&&S.older.length){const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(S.older.filter(x=>!ids.has(x.id)))}
+  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];const st={};((gs&&gs.data)||[]).forEach(x=>{st[x.key]=x});S.gstats=st;await loadPriv();if(S.older&&S.older.length){const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(S.older.filter(x=>!ids.has(x.id)))}
   render()}
 let reloadT=null;const reload=()=>{clearTimeout(reloadT);reloadT=setTimeout(loadStaff,400)};
 async function onSession(session){
@@ -1130,7 +1292,7 @@ async function onSession(session){
   S.staff=true;S.canEdit=!!data.admin;S.email=String(email).toLowerCase();S.role=data.role||'host';S.foh=['host','manager','admin'].includes(S.role);document.body.classList.add('staff');setNav();
   al.hidden=!TEAM;al.textContent=`Signed in as ${email} · Sign out`;
   S.ai=async(prompt,opts)=>{const {data:out,error}=await sb.functions.invoke('ai',{body:{prompt}});if(error||!out||out.error)throw new Error((out&&out.error)||'The AI is not switched on yet.');opts&&opts.onText&&opts.onText({text:out.text});return{text:out.text}};
-  await loadStaff();
+  await loadStaff();sb.rpc('audit',{a:'sign_in'}).then(()=>{},()=>{});
   if(!S.chan)S.chan=sb.channel('brine').on('postgres_changes',{event:'*',schema:'public',table:'reservations'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guests'},reload).on('postgres_changes',{event:'*',schema:'public',table:'templates'},reload).on('postgres_changes',{event:'*',schema:'public',table:'settings'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guest_notes'},reload).on('postgres_changes',{event:'*',schema:'public',table:'touchpoints'},reload).subscribe();
   if(TEAM&&!views().includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#'+views()[0]);route()}
 document.addEventListener('click',async e=>{const a=e.target.closest('#authlink');if(a&&a.getAttribute('href')==='#signout'){e.preventDefault();await sb.auth.signOut();location.hash=''}});
@@ -1142,7 +1304,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-e';
+const APPV='brine-2026-12-07-f';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
