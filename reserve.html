@@ -488,6 +488,7 @@ td.nw{white-space:nowrap}
 #rper .chip{color:var(--ink);background:transparent;border:.5px solid rgba(246,239,237,.4);box-shadow:none;padding:0 14px}
 #rper .chip[aria-pressed=true]{background:#F5F2EB;color:#16130F;border-color:#F5F2EB}
 body.team .top nav{gap:8px}
+@media(max-width:700px){body.team .top nav{flex-wrap:wrap;row-gap:12px;overflow:visible}}
 body.team .conn{width:10px}
 .rnav .chip{min-height:40px}
 .rtbl td b{font-weight:400}
@@ -1085,7 +1086,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-06-c';
+const APPV='brine-2026-12-07-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
