@@ -939,7 +939,8 @@ ${S.channels.map(c=>`<form class="chform" data-ch="${esc(c.name)}"><div class="c
 ${ed?`<div class="row"><button class="btn small">Save ${esc(c.label)}</button><button type="button" class="btn ghost small" data-chkey="${esc(c.name)}">${c.key_hint?'Replace key':'Create key'}</button></div>`:''}</form>`).join('')}
 ${ed?`<form class="chform chadd" data-ch=""><h3>Add another platform</h3><div class="f2"><label>Name the platform sends<input name="name" placeholder="e.g. Magicpin" maxlength="40"></label><label>Name to show on bookings<input name="label" placeholder="e.g. Magicpin" maxlength="40"></label></div><div class="row"><button class="btn ghost small">Add platform</button></div></form>`:''}`}
 const BTYPE={1:'Normal booking',2:'Prepaid booking',3:'Discount',4:'Deal',5:'Event'};
-function chInfo(r){if(!r.ext_id)return '';const o=r.offer||{},bits=[];
+function chInfo(r){const o=r.offer||{};if(r.rg_id&&!r.ext_id)return `<div class="chinfo"><b>Mirrored from ReserveGo</b> · ${esc(r.source)}${o.platformId?` booking <code>${esc(o.platformId)}</code>`:''}${o.reservedBy?` · taken by ${esc(o.reservedBy)}`:''}${Array.isArray(o.tables)&&o.tables.length?` · table ${esc(o.tables.join(', '))}`:''}${o.requestedTime?` · booked for ${esc(ft(o.requestedTime))}`:''}<div class="sm">Make changes in ReserveGo until the switch-over. The next sync overwrites changes made here.</div></div>`;
+  if(!r.ext_id)return '';const bits=[];
   bits.push(`${esc(r.source)} booking <code>${esc(r.ext_id)}</code>`);if(Number(r.booking_type)>1)bits.push(esc(BTYPE[r.booking_type]||'Booking'));
   if(Number(r.prepaid)>0)bits.push(`Prepaid ₹${Number(r.prepaid).toLocaleString('en-IN')}`);
   if(o.discount&&o.discount.dicountName)bits.push(`Discount: ${esc(o.discount.dicountName)}${o.discount.discountValue?` (${o.discount.discountType==1?o.discount.discountValue+'%':'₹'+o.discount.discountValue})`:''}`);
@@ -1137,7 +1138,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-b';
+const APPV='brine-2026-12-07-c';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
