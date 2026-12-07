@@ -495,6 +495,24 @@ body.team .conn{width:10px}
 .meter{display:inline-block;width:90px;height:6px;background:rgba(246,239,237,.14);vertical-align:middle;margin-left:8px;position:relative}
 .meter i{position:absolute;inset:0 auto 0 0;background:#E0726C}
 .rsec{margin-top:38px}
+.chconn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 18px;font-size:14px}
+.chconn dt{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pmute);padding-top:3px}
+.chconn dd{margin:0;overflow-wrap:anywhere}
+.chconn code,.chinfo code,.keybox code{font-family:var(--mono);font-size:12.5px}
+.chform{border-top:.5px dashed rgba(35,31,32,.35);padding-top:16px;margin-top:16px}
+.chhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chhead h3{margin:0 0 6px;font-size:22px}
+.chhead .sm{font-size:13px;color:var(--pmute)}
+.chk{display:flex!important;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.chk select{width:auto!important;min-height:36px;padding:2px 28px 2px 8px;font-size:13px}
+.keybox{background:#16130F;color:#F5F2EB;padding:16px 18px;margin:0 0 8px}
+.keybox b{font-weight:400;display:block;margin-bottom:8px}
+.keybox code{display:block;font-size:14px;overflow-wrap:anywhere;padding:10px;background:rgba(245,242,235,.08);margin-bottom:8px}
+.keybox .sm{color:rgba(245,242,235,.7)}
+.keybox .btn{color:#F5F2EB;border-color:#F5F2EB}
+.chinfo{font-size:14px;line-height:1.5;padding:8px 10px;margin:8px 0 4px;border:.5px solid rgba(35,31,32,.35);background:rgba(35,31,32,.04)}
+.chinfo details{margin-top:4px}
+.chinfo summary{cursor:pointer;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .rhow{margin:14px 0 0;color:var(--dim);font-size:15px}
 .rhow summary{cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .rhow ol{margin:8px 0 0;padding-left:20px;max-width:70ch}
@@ -549,6 +567,7 @@ body.team .conn{width:10px}
 <section id="v-settings" class="view" hidden>
 <div class="ghead"><span class="lab dim">Settings</span><h1 style="margin-top:8px">Seats and seatings</h1><p>Seats per section decide which seatings guests can book. Each seating is two hours, so a booking counts against its section for that seating.</p></div>
 <form id="sform" class="paper" style="margin-top:24px;max-width:860px"></form>
+<div id="chpanel" class="paper" style="margin-top:24px;max-width:860px"></div>
 </section>
 </main>
 <footer class="note lab"><span id="mode"></span> <a href="#signout" id="authlink" class="clink" hidden></a></footer>
@@ -615,7 +634,7 @@ const stc=s=>STL[s]?s:'confirmed';
 const occ=r=>r.occasion&&r.occasion!=='None'?r.occasion:'';
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getDate()} ${MN[d.getMonth()]}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
 
-const S={tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
+const S={channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
 
 const DUR=()=>Number(S.set.dur||S.set.step||120);
 const slots=()=>{const o=[];const st=Number(S.set.step)||120;for(let t=mins(S.set.first);t<=mins(S.set.last);t+=st)o.push(hm(t));return o};
@@ -852,7 +871,7 @@ function rDetail(){
   if(!r){el.innerHTML=`<h2>Select a booking</h2><p class="mute">Tap a booking on the ledger or in the list to seat guests, change details or message them on WhatsApp.</p><button class="btn" type="button" data-act="add">Add a phone or walk-in booking</button>`;return}
   const st=stc(r.status),A={waitlist:[['confirmed','Give them a table','pat'],['cancelled','Remove from list','bad']],confirmed:[['seated','Seat now','pat'],['noshow','No-show','bad'],['cancelled','Cancel','bad']],seated:[['completed','Mark completed','pat']],completed:[['confirmed','Reopen','ghost']],noshow:[['confirmed','Restore','ghost']],cancelled:[['confirmed','Restore','ghost']]}[st];
   el.innerHTML=`<div class="dt-h"><h2>${esc(r.name)}</h2><span class="pill st-${st}">${STL[st]}</span></div>
-<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
+${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
 <div class="acts">${A.map(([s,l,c])=>`<button type="button" class="btn small ${c}" data-st="${s}">${l}</button>`).join('')}</div>
 <h3>Guest memory</h3>
 <p class="memline">${esc(memLine(hist(r)))}</p>
@@ -904,6 +923,31 @@ function prev(){
   const bad=[...body.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]).filter(v=>!(v in vars(r)));
   $('#twarn').hidden=!bad.length;$('#twarn').textContent=bad.length?`Unknown blank: ${bad.map(b=>'{{'+b+'}}').join(', ')}. It would be sent as typed.`:''}
 
+
+const API_BASE='https://reservations.brine.kitchen';
+const confirmKey=c=>{const k='chk-'+c.name;if(S[k])return true;S[k]=true;toast(`Tap Replace key again to confirm. ${c.label}'s current key will stop working.`);return false};
+function rChannels(){
+  const el=$('#chpanel'),ae=document.activeElement;if(!el||(el.contains(ae)&&ae.matches('input,select,textarea')))return;const ed=S.canEdit;
+  const cov=(c,t)=>c.alloc&&c.alloc[t]!=null?c.alloc[t]:'';
+  el.innerHTML=`<h2>Booking platforms</h2><p class="sm" style="margin:6px 0 14px">District, Dineout and EazyDiner can send bookings straight into this system. The connection uses the same fields and paths as ReserveGo's partner API, so a platform already connected to ReserveGo only needs a new address and key. Bookings arrive confirmed, with the platform's name as the source.</p>
+<dl class="chconn"><dt>Base URL</dt><dd><code>${API_BASE}</code></dd><dt>rgRestaurantId</dt><dd><code>brine</code></dd><dt>Endpoints</dt><dd><code>/api/bookings/cloudTelephony/outlet/inventory</code><br><code>/api/bookings/reservation/create</code><br><code>/api/bookings/reservation/update/status</code><br><code>/api/bookings/reservation/get/status</code><br><code>/api/bookings/reservation/update/payment</code></dd></dl>
+${S.chkey?`<div class="keybox"><b>New key for ${esc(S.chkey.label)}</b><code>${esc(S.chkey.key)}</code><p class="sm">Copy it now and send it to the platform securely. It will not be shown again. Creating a new key stops the old one working.</p><div class="row"><button type="button" class="btn small" data-act="chcopy">Copy key</button><button type="button" class="btn ghost small" data-act="chhide">Done</button></div></div>`:''}
+${S.channels.map(c=>`<form class="chform" data-ch="${esc(c.name)}"><div class="chhead"><h3>${esc(c.label)} <span class="sm">sends as “${esc(c.name)}”</span></h3><label class="chk">Bookings<select name="active"${ed?'':' disabled'}><option value="1"${c.active?' selected':''}>Accepting</option><option value="0"${c.active?'':' selected'}>Paused</option></select></label></div>
+<p class="sm" style="margin:0 0 10px">${c.key_hint?`Key ending ${esc(c.key_hint)}.`:'No key yet, so this platform cannot connect.'} Covers it may sell per seating; leave blank to let it sell any free table.</p>
+<div class="sgrid">${slots().map(t=>`<label>${rng(t)}<input name="al-${t}" type="number" min="0" max="250" value="${cov(c,t)}" placeholder="Any"${ed?'':' disabled'}></label>`).join('')}</div>
+<div class="f2"><label>Status updates go to<input name="webhook" type="url" value="${esc(c.webhook_url)}" placeholder="https://partner.example/brine/status"${ed?'':' disabled'}></label><label>Their ID for Brine<input name="tprid" value="${esc(c.tp_restaurant_id)}"${ed?'':' disabled'}></label></div>
+${ed?`<div class="row"><button class="btn small">Save ${esc(c.label)}</button><button type="button" class="btn ghost small" data-chkey="${esc(c.name)}">${c.key_hint?'Replace key':'Create key'}</button></div>`:''}</form>`).join('')}
+${ed?`<form class="chform chadd" data-ch=""><h3>Add another platform</h3><div class="f2"><label>Name the platform sends<input name="name" placeholder="e.g. Magicpin" maxlength="40"></label><label>Name to show on bookings<input name="label" placeholder="e.g. Magicpin" maxlength="40"></label></div><div class="row"><button class="btn ghost small">Add platform</button></div></form>`:''}`}
+const BTYPE={1:'Normal booking',2:'Prepaid booking',3:'Discount',4:'Deal',5:'Event'};
+function chInfo(r){if(!r.ext_id)return '';const o=r.offer||{},bits=[];
+  bits.push(`${esc(r.source)} booking <code>${esc(r.ext_id)}</code>`);if(Number(r.booking_type)>1)bits.push(esc(BTYPE[r.booking_type]||'Booking'));
+  if(Number(r.prepaid)>0)bits.push(`Prepaid ₹${Number(r.prepaid).toLocaleString('en-IN')}`);
+  if(o.discount&&o.discount.dicountName)bits.push(`Discount: ${esc(o.discount.dicountName)}${o.discount.discountValue?` (${o.discount.discountType==1?o.discount.discountValue+'%':'₹'+o.discount.discountValue})`:''}`);
+  if(Array.isArray(o.deal)&&o.deal.length)bits.push('Deal: '+o.deal.map(d=>esc(`${d.dealName||'Deal'}${d.dealQty>1?' ×'+d.dealQty:''}`)).join(', '));
+  if(r.veg_count!=null||r.nonveg_count!=null)bits.push(`Veg ${r.veg_count??0} · Non-veg ${r.nonveg_count??0}`);
+  if(r.bill_amount!=null)bits.push(`Bill ₹${Number(r.bill_amount).toLocaleString('en-IN')}${r.bill_number?' · '+esc(r.bill_number):''}`);
+  return `<div class="chinfo">${bits.join(' · ')}${o.terms?`<details><summary>Platform terms</summary><div class="sm">${esc(String(o.terms).replace(/<[^>]+>/g,' '))}</div></details>`:''}</div>`}
+
 function rSet(){
   if($('#sform').contains(document.activeElement))return;
   const st=S.set,times=[];for(let t=16*60;t<=23*60;t+=30)times.push(hm(t));
@@ -917,7 +961,7 @@ function rSet(){
 <div class="sgrid"><label for="s-rd">Release day<select id="s-rd" name="reld">${opts([1,2,3,4,5,6,0].map(i=>[i,['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]]),Number(st.relDay??5))}</select></label><label for="s-rt">Release time<select id="s-rt" name="relt">${opts(Array.from({length:24},(_,h)=>[hm(h*60),ft(hm(h*60))]),st.relTime||'17:00')}</select></label><label for="s-wk">Weeks open at a time<select id="s-wk" name="weeks">${opts([[1,'1 week'],[2,'2 weeks'],[3,'3 weeks'],[4,'4 weeks']],Number(st.weeks)||1)}</select></label></div>
 <h2 style="margin-top:20px">Seatings</h2><p class="sm" style="margin:6px 0 14px">Now: ${slots().map(rng).join(', ')}.</p>
 <div class="sgrid"><label for="s-first">First seating<select id="s-first" name="first">${opts(times.map(t=>[t,ft(t)]),st.first)}</select></label><label for="s-last">Last seating<select id="s-last" name="last">${opts(times.map(t=>[t,ft(t)]),st.last)}</select></label><label for="s-dur">Seating length<select id="s-dur" name="dur">${opts([[90,'1½ hours'],[120,'2 hours'],[150,'2½ hours']],DUR())}</select></label><label for="s-wp">Waiting list, % of bookings<input id="s-wp" name="waitpct" type="number" min="0" max="100" value="${esc(st.waitPct??40)}"></label><label for="s-rem">Reminder, hours before<input id="s-rem" name="remind" type="number" min="1" max="48" value="${esc(st.remind)}"></label><label for="s-max">Largest party online<input id="s-max" name="maxp" type="number" min="1" max="60" value="${esc(st.maxParty)}"></label></div>
-<div class="row"><button class="btn"${S.canEdit?'':' disabled'}>Save settings</button></div>${S.canEdit?'':'<p class="sm">Only editors of this page can change settings.</p>'}`}
+<div class="row"><button class="btn"${S.canEdit?'':' disabled'}>Save settings</button></div>${S.canEdit?'':'<p class="sm">Only editors of this page can change settings.</p>'}`;rChannels()}
 
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;const g=S.g;
@@ -943,6 +987,9 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.rp){S.rp=t.dataset.rp;rReports()}
   else if(t.id==='rprev'||t.id==='rnext'){const s=t.id==='rprev'?-1:1,a=S.rdate||today();if(S.rp==='month'){const d=pd(a),n=new Date(d.getFullYear(),d.getMonth()+s,1);S.rdate=`${n.getFullYear()}-${pad(n.getMonth()+1)}-01`}else S.rdate=addDays(a,s*(S.rp==='week'?7:1));rReports()}
   else if(t.id==='rtoday'){S.rdate=today();rReports()}
+  else if(t.dataset.chkey){const c=S.channels.find(x=>x.name===t.dataset.chkey);if(!c)return;if(c.key_hint&&!confirmKey(c))return;t.disabled=true;const {data,error}=await sb.rpc('channel_new_key',{ch:c.name});t.disabled=false;if(error)return toast('Could not create the key: '+error.message);S.chkey={label:c.label,key:data};c.key_hint=String(data).slice(-4);rChannels();$('#chpanel').scrollIntoView({block:'start'})}
+  else if(t.dataset.act==='chcopy'){try{await navigator.clipboard.writeText(S.chkey.key);toast('Key copied.')}catch(x){toast('Select the key and copy it.')}}
+  else if(t.dataset.act==='chhide'){S.chkey=null;rChannels()}
   else if(t.id==='pwtog'){const i=$('#lpass'),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'Hide':'Show';t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',on?'Hide password':'Show password');i.focus()}
   else if(t.dataset.act==='print'){window.print()}
   else if(t.dataset.act==='bai'){t.disabled=true;await ask(BRIEFAI(S.route,S.bdate||today()),v=>{const b=$('#bai');if(b)b.textContent=v});t.disabled=false}
@@ -1010,6 +1057,10 @@ document.addEventListener('submit',async e=>{
     const mk=data.status==='waitlist'?'waitlist':'confirm';r.messages=[{k:mk,by:'auto',at:new Date().toISOString(),t:fill(tplOf(mk).body,r)}];
     g.no=data.no||1;g.done=r;g.time=null;g.sec='any';g.occ='None';f.reset();prefill();rBook();loadPublic();
     if(innerWidth<900)$('#gpaper').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(f.classList.contains('chform')){if(!S.canEdit)return;const b=f.querySelector('button');b.disabled=true;let error;
+    if(!f.dataset.ch){const name=f.name.value.trim(),label=f.label.value.trim()||name;if(!name){b.disabled=false;return toast('Add the name the platform sends.')}({error}=await sb.from('channels').insert({name,label}));if(!error)S.channels.push({name,label,key_hint:'',tp_restaurant_id:'',webhook_url:'',alloc:{},active:true})}
+    else{const alloc={};slots().forEach(t=>{const v=f['al-'+t].value;if(v!=='')alloc[t]=Math.max(0,Number(v)||0)});const row={alloc,webhook_url:f.webhook.value.trim(),tp_restaurant_id:f.tprid.value.trim(),active:f.active.value==='1'};({error}=await sb.from('channels').update(row).eq('name',f.dataset.ch));if(!error)Object.assign(S.channels.find(x=>x.name===f.dataset.ch),row)}
+    b.disabled=false;if(error)return toast('Could not save: '+error.message);document.activeElement&&document.activeElement.blur();rChannels();toast('Platform settings saved.')}
   else if(f.classList.contains('tpform')){const owner=f.owner.value.trim();if(!owner)return toast('Add who did it.'),f.owner.focus();
     const r=S.res.find(x=>x.id===f.dataset.res);if(!r)return;const team=f.dataset.team||(f.team&&f.team.value)||'foh';
     const row={res_id:r.id,guest_key:gkey(r.phone),date:r.date,team,kind:f.kind.value,detail:f.detail.value.trim(),owner,reaction:f.reaction.value,created_by:S.email};
@@ -1058,12 +1109,12 @@ async function loadPublic(){
   if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}))}
   $('#mode').textContent='';render()}
 async function loadStaff(){
-  const [a,b,c,d,e,f]=await Promise.all([sb.from('reservations').select('*').gte('date',addDays(today(),-180)),sb.from('guests').select('*'),sb.from('templates').select('*'),sb.from('settings').select('data').eq('id',1).maybeSingle(),sb.from('guest_notes').select('*').order('created_at',{ascending:false}),sb.from('touchpoints').select('*').gte('date',addDays(today(),-400)).order('created_at',{ascending:true})]);
+  const [a,b,c,d,e,f,g]=await Promise.all([sb.from('reservations').select('*').gte('date',addDays(today(),-180)),sb.from('guests').select('*'),sb.from('templates').select('*'),sb.from('settings').select('data').eq('id',1).maybeSingle(),sb.from('guest_notes').select('*').order('created_at',{ascending:false}),sb.from('touchpoints').select('*').gte('date',addDays(today(),-400)).order('created_at',{ascending:true}),sb.from('channels').select('name,label,key_hint,tp_restaurant_id,webhook_url,alloc,active').order('name')]);
   if(a.error){toast('Could not load bookings: '+a.error.message);return}
   S.res=(a.data||[]).map(fromRow);const go={};(b.data||[]).forEach(x=>{go[x.key]=x});S.guests=go;
   const to={};(c.data||[]).forEach(x=>{to[x.key]={...x,updatedAt:x.updated_at}});S.tpl=to;
   if(d.data&&d.data.data)setSet(d.data.data);
-  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];
+  const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];
   render()}
 let reloadT=null;const reload=()=>{clearTimeout(reloadT);reloadT=setTimeout(loadStaff,400)};
 async function onSession(session){
@@ -1086,7 +1137,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-a';
+const APPV='brine-2026-12-07-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }

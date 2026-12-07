@@ -1,2 +1,3 @@
 https://reservations.brine.kitchen/ /reserve.html 200!
 https://reservations.brine.kitchen/index.html /reserve.html 200!
+https://reservations.brine.kitchen/api/* https://zswkxtfrqyhbyjkeqjfr.supabase.co/functions/v1/channel-api/api/:splat 200!
