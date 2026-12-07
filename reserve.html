@@ -595,7 +595,7 @@ const DIET=['Vegetarian','Vegan','Jain','Eggless','No pork','No beef','Gluten-fr
 const ALLERGY=t=>/allerg/i.test(t);
 const pageAll=async mk=>{let out=[],i=0;for(;;){const {data,error}=await mk().range(i,i+999);if(error)return {error,data:out};out=out.concat(data||[]);if(!data||data.length<1000)return {data:out};i+=1000}};
 const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id';
-const gkey=p=>{const d=String(p||'').replace(/\D/g,'');return d.length>=10?(d.length===10?'91'+d:d):''};
+const gkey=p=>{const d=String(p||'').replace(/\D/g,'');if(d.length<10||/^(\d)\1{9}$/.test(d.slice(-10)))return '';return d.length===10?'91'+d:d};
 const gOf=r=>S.guests[gkey(r.phone)]||{};
 const hasAllergy=r=>{const G=gOf(r);return [...(G.diet||[]),...(r.diet||[])].some(ALLERGY)||!!String(G.allergies||'').trim()};
 const prevVisits=r=>{const k=gkey(r.phone);if(!k)return 0;const loc=S.res.filter(x=>x.id!==r.id&&gkey(x.phone)===k&&x.status==='completed').length;const s=S.gstats[k];return s?Math.max(loc,Number(s.visits)-(r.status==='completed'?1:0)):loc};
@@ -1142,7 +1142,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-d';
+const APPV='brine-2026-12-07-e';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
