@@ -205,6 +205,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .hscrim{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%)}
 .scrim{height:75%}
 }
+.mb-left{display:flex;align-items:center;gap:4px}
+.mb-m{display:inline-flex;align-items:center;height:30px;padding:0 11px;background:transparent;color:#F6EFED;border:.5px solid rgba(246,239,237,.6);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-m:active{background:rgba(246,239,237,.12)}
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
 .enq[hidden]{display:none}
@@ -269,7 +272,7 @@ fbq('track', 'PageView');
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1519536616177580&ev=PageView&noscript=1"></noscript>
 <header class="mbar">
-<button type="button" class="mb-l" id="navBtn" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
+<span class="mb-left"><button type="button" class="mb-l" id="navBtn" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button><button type="button" class="mb-m" aria-label="Open the food menu">Menu</button></span>
 <a href="#brine" class="mb-logo" aria-label="Brine" data-nav><img src="wordmark-bone.svg" alt="Brine"></a>
 <a href="#reserve" class="mb-r" data-nav>Reserve</a>
 </header>
@@ -652,7 +655,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v13-2026-12-07';
+  var VERSION = 'v14-2026-12-07';
   var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -750,6 +753,20 @@ fbq('track', 'PageView');
   setTimeout(send, 45000); setInterval(send, 120000);
 })();
 </script>
+<script>(function () {
+  document.querySelectorAll('.mb-m').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var nav = document.getElementById('mnav'), nb = document.getElementById('navBtn');
+      if (nav && !nav.hidden && nb) nb.click();
+      var k = document.getElementById('kitchen'), f = document.querySelector('.flow');
+      if (k) {
+        if (f && getComputedStyle(f).overflowY === 'auto') { f.style.scrollBehavior = 'auto'; f.scrollTop = k.offsetTop; f.style.scrollBehavior = ''; }
+        else k.scrollIntoView();
+      }
+      setTimeout(function () { var o = document.getElementById('openMenu'); if (o) o.click(); }, 80);
+    });
+  });
+})();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
   if (!box || !form) return;
