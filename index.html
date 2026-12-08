@@ -340,42 +340,47 @@ html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
   .ev-foot{display:none}
 }
 
-.rv[hidden]{display:none}
-.rv{position:fixed;inset:0;z-index:80;background:#0b0908;color:#F6EFED;display:flex;flex-direction:column;overscroll-behavior:contain}
-html.rv-open,html.rv-open body{overflow:hidden}
-.rv-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top)) calc(var(--i,24px) + 4px) 14px;border-bottom:.5px solid rgba(246,239,237,.12)}
-.rv-logo{height:clamp(16px,1.6vw,24px);width:auto;display:block}
-.rv-r{display:flex;align-items:center;gap:22px}
-.rv-tel{color:rgba(246,239,237,.75);text-decoration:none;font-size:10px;letter-spacing:.12em}
-.rv-x{-webkit-appearance:none;appearance:none;background:none;color:#F6EFED;border:.5px solid rgba(246,239,237,.6);height:32px;padding:0 12px;font:inherit;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.rv-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,520px) minmax(0,480px);justify-content:center;gap:clamp(16px,2.6vw,40px);padding:clamp(16px,2.6vh,30px) var(--i,24px) clamp(16px,3vh,32px)}
-.rv-pic{position:relative;overflow:hidden;min-height:0}
-.rv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.78)}
-.rv-pic::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
-.rv-cap{position:absolute;z-index:1;left:clamp(18px,2.2vw,30px);right:clamp(18px,2.2vw,30px);bottom:clamp(18px,3vh,30px);display:flex;flex-direction:column;gap:14px}
-.rv-cap .lab{font-size:10px;letter-spacing:.12em;color:rgba(246,239,237,.8)}
-.rv-cap h2{margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.05}
-.rv-card{min-height:0;display:flex;flex-direction:column;background:#F5F2EB url(paper-hm.jpg) center/cover;color:#16130F;padding:16px 18px 12px;box-shadow:0 20px 50px -16px rgba(0,0,0,.8)}
-.rv-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:.5px dashed #231F20}
-.rv-head h3{margin:0;font-family:var(--font-serif);font-weight:400;font-size:24px;line-height:1.1}
-.rv-head .lab{font-size:10px;letter-spacing:.1em;font-weight:700}
-.rv-frame{flex:1;min-height:420px;margin:12px auto 0;width:100%;max-width:440px;border-radius:20px;overflow:hidden;clip-path:inset(0 round 20px);background:#fff}
-.rv-frame iframe{display:block;width:100%;height:100%;border:0}
-.rv-note{margin:10px 0 0;font-family:var(--font-serif);font-size:13px;line-height:1.4;color:#3a332c;text-align:center}
-.rv-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:9px;border-top:.5px dashed #231F20;font-size:10px;letter-spacing:.1em}
-.rv-foot a,.rv-foot button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0 0 2px;font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#16130F;font-weight:700;text-decoration:none;border-bottom:1px solid #16130F;cursor:pointer}
+#reserve{background:#0b0908 !important}
+#reserve .rv-body{position:relative;z-index:1;box-sizing:border-box;height:100%;display:grid;grid-template-columns:minmax(0,520px) minmax(0,480px);justify-content:center;gap:clamp(16px,2.6vw,40px);
+  padding:calc(var(--i) + 62px) var(--i) calc(var(--i) + 34px)}
+#reserve .rv-pic{position:relative;overflow:hidden;min-height:0}
+#reserve .rv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.74)}
+#reserve .rv-pic::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.15) 62%,rgba(0,0,0,0))}
+#reserve .rv-cap{position:absolute;z-index:1;left:clamp(18px,2.2vw,30px);right:clamp(18px,2.2vw,30px);bottom:clamp(18px,3vh,30px);display:flex;flex-direction:column;gap:12px}
+#reserve .rv-cap .lab{font-size:10px;letter-spacing:.12em;color:rgba(246,239,237,.82)}
+#reserve .rv-cap h2{margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.05;color:#F6EFED}
+#reserve .rv-eve{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,239,237,.85)}
+#reserve .rv-eve small{text-transform:none;letter-spacing:0;font-family:var(--font-serif);font-size:12px;color:rgba(246,239,237,.7)}
+#reserve .rv-card{min-height:0;display:flex;flex-direction:column;background:#F5F2EB url(paper-hm.jpg) center/cover;color:#16130F;padding:16px 18px 12px;box-shadow:0 20px 50px -16px rgba(0,0,0,.8)}
+#reserve .rv-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:.5px dashed #231F20}
+#reserve .rv-head h3{margin:0;font-family:var(--font-serif);font-weight:400;font-size:24px;line-height:1.1}
+#reserve .rv-head .lab{font-size:10px;letter-spacing:.1em;font-weight:700}
+#reserve .rv-frame{flex:1;min-height:420px;margin:12px auto 0;width:100%;max-width:440px;border-radius:20px;overflow:hidden;clip-path:inset(0 round 20px);background:#fff}
+#reserve .rv-frame .rg{display:block;width:100% !important;height:100% !important;max-width:none !important;border:0;border-radius:0 !important;clip-path:none !important;margin:0 !important}
+#reserve .rv-note{margin:10px 0 0;font-family:var(--font-serif);font-size:13px;line-height:1.4;color:#3a332c;text-align:center}
+#reserve .rv-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:9px;border-top:.5px dashed #231F20;font-size:10px;letter-spacing:.1em}
+#reserve .rv-foot a,#reserve .rv-foot button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0 0 2px;font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#16130F;font-weight:700;text-decoration:none;border-bottom:1px solid #16130F;cursor:pointer}
+#reserve .rv-facts{display:none}
+#reserve .rv-addr{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--i) - 8px);display:flex;justify-content:center;gap:22px;font-size:10px;letter-spacing:.1em;color:rgba(246,239,237,.55)}
+#reserve .rv-addr a{color:inherit;text-decoration:none}
+#reserve .corner{display:none}
+@media (min-width:761px){#reserve.scr{height:min(100vh,860px) !important;min-height:0 !important}}
 @media (max-width:760px){
-  .rv-tel{display:none}
-  .rv-body{display:flex;flex-direction:column;gap:0;padding:0}
-  .rv-pic{flex:0 0 112px}
-  .rv-cap{left:16px;right:16px;bottom:12px;gap:6px}
-  .rv-cap h2{font-size:24px}
-  .rv-cap h2 br{display:none}
-  .rv-cap .lab:last-child{display:none}
-  .rv-card{flex:1;padding:12px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:none}
-  .rv-head h3{font-size:20px}
-  .rv-frame{min-height:0;margin-top:10px}
-  .rv-note{font-size:12px;margin-top:8px}
+  #reserve .rv-body{display:flex;flex-direction:column;gap:0;height:auto;padding:calc(52px + 34px + env(safe-area-inset-top)) 0 calc(var(--sb) + 24px)}
+  #reserve .rv-pic{flex:0 0 150px}
+  #reserve .rv-cap{left:16px;right:16px;bottom:14px;gap:6px}
+  #reserve .rv-cap h2{font-size:26px}
+  #reserve .rv-cap .rv-eve,#reserve .rv-cap .rv-hours{display:none}
+  #reserve .rv-card{padding:12px 12px 10px;box-shadow:none}
+  #reserve .rv-head h3{font-size:20px}
+  #reserve .rv-frame{flex:0 0 auto;height:min(600px,calc(var(--ph,100vh) - 150px));min-height:460px;margin-top:10px}
+  #reserve .rv-note{font-size:12px;margin-top:8px}
+  #reserve .rv-facts{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px 14px;margin:0;padding:22px 18px 0;color:#F6EFED}
+  #reserve .rv-facts dt{font-size:10px;letter-spacing:.1em;color:rgba(246,239,237,.6);padding-top:2px}
+  #reserve .rv-facts dd{margin:0;font-family:var(--font-serif);font-size:14px;line-height:1.45}
+  #reserve .rv-facts .rv-eve{gap:3px 10px}
+  #reserve .rv-facts .lnk{color:#F6EFED}
+  #reserve .rv-addr{display:none}
 }
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
@@ -607,26 +612,32 @@ fbq('track', 'PageView');
 
 <section id="reserve" class="scr rsv" aria-label="Reservations" style="background: #150D0A; color: #F6EFED; font-family: var(--font-serif);">
 <div class="grain"></div>
-<div class="rsv-in">
-<div class="rsv-info">
-<span class="lab" style="color: rgba(246,239,237,0.85);">Reservations</span>
-<p class="rsv-line">Coming over? Book a table.</p>
-<dl class="facts">
-<dt class="lab">Hours</dt><dd>Tuesday to Sunday, 5pm to 1am</dd>
-<dt class="lab">The evening</dt><dd><span class="eve"><span>5&ndash;7pm</span><span>Small plates and cocktails</span><span>7&ndash;11pm</span><span>Dinner and cocktails<br><small class="eve-note">Last dinner orders at 10:45pm</small></span><span>11pm on</span><span>Small plates and cocktails</span></span></dd>
-<dt class="lab">Your table</dt><dd>Yours for two hours, and a little longer if there&rsquo;s room. We hold it for 15 minutes, so let us know if you&rsquo;re running late.</dd>
+<div class="rv-body">
+<div class="rv-pic">
+<img src="room-longtable.jpg" alt="" loading="lazy">
+<div class="rv-cap">
+<span class="lab">Reservations</span>
+<h2>Coming over? <br>Book a table.</h2>
+<div class="rv-eve"><span>5&ndash;7pm</span><span>Small plates and cocktails</span><span>7&ndash;11pm</span><span>Dinner and cocktails <small>&middot; last orders 10:45pm</small></span><span>11pm on</span><span>Small plates and cocktails</span></div>
+<span class="lab rv-hours">Tuesday to Sunday &middot; 5pm to 1am &middot; Indiranagar</span>
+</div>
+</div>
+<div class="rv-card">
+<div class="rv-head"><h3>Reserve a table</h3><span class="lab">Two-hour seatings</span></div>
+<div class="rv-frame"><iframe class="rg" src="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" title="Book a table at Brine with ReserveGo" loading="lazy"></iframe></div>
+<p class="rv-note">Your table is yours for two hours, and a little longer if there&rsquo;s room. We hold it for 15 minutes, so let us know if you&rsquo;re running late. Walk-ins are always welcome.</p>
+<div class="rv-foot lab"><a href="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" target="_blank" rel="noopener">Open in a new tab</a><button type="button" data-enquire>Planning something big?</button></div>
+</div>
+<dl class="rv-facts">
+<dt class="lab">The evening</dt><dd><div class="rv-eve"><span>5&ndash;7pm</span><span>Small plates and cocktails</span><span>7&ndash;11pm</span><span>Dinner and cocktails <small>&middot; last orders 10:45pm</small></span><span>11pm on</span><span>Small plates and cocktails</span></div></dd>
 <dt class="lab">Walk-ins</dt><dd>Always welcome. Making last-minute plans? Just give us a call.</dd>
 <dt class="lab">Entry</dt><dd>Guests 21 and over</dd>
+<dt class="lab">Grand gatherings</dt><dd>Room for up to 250 people. <button type="button" class="lnk" data-enquire>Send us the details</button></dd>
 <dt class="lab">Address</dt><dd>872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru 560038</dd>
-<dt class="lab">Grand gatherings</dt><dd>If it&rsquo;s a big celebration, this is the place for it. Room for up to 250 people. <button type="button" class="lnk" data-enquire>Send us the details</button></dd>
-<dt class="lab">Contact</dt><dd><a class="clink" href="tel:+917338537171">+91 733 853 7171</a><br><a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr on Instagram</a></dd>
+<dt class="lab">Contact</dt><dd><a class="clink" href="tel:+917338537171">+91 733 853 7171</a> &middot; <a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr</a></dd>
 </dl>
 </div>
-<div class="rsv-widget">
-<iframe class="rg" src="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" title="Book a table at Brine with ReserveGo" loading="lazy"></iframe>
-<a class="rg-alt lab" href="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" target="_blank" rel="noopener">Open the booking page in a new tab</a>
-</div>
-</div>
+<div class="rv-addr lab"><span>872/B, 80 Feet Road, Indiranagar</span><a href="tel:+917338537171">+91 733 853 7171</a><a href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr</a><span>Guests 21 and over</span></div>
 <div class="corner bot lab" style="color: rgba(246,239,237,0.45);">
 <span style="line-height: 0.8;">Brine</span>
 <span style="line-height: 0.8;">By Brik Oven</span>
@@ -844,7 +855,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v21-2026-12-08';
+  var VERSION = 'v22-2026-12-08';
   var ORDER = ['brine', 'kitchen', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -1059,50 +1070,6 @@ fbq('track', 'PageView');
     if (h > H) ev.style.transform = 'rotate(-.6deg) scale(' + (H / h).toFixed(3) + ')';
   }
   fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
-})();</script>
-<div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Reserve a table" hidden>
-<div class="rv-top">
-<img src="wordmark-bone.svg" alt="Brine" class="rv-logo">
-<span class="rv-r"><a class="rv-tel lab" href="tel:+917338537171">+91 733 853 7171</a><button type="button" class="rv-x lab">Close <span aria-hidden="true">&#10005;</span></button></span>
-</div>
-<div class="rv-body">
-<div class="rv-pic">
-<img src="room-longtable.jpg" alt="" loading="lazy">
-<div class="rv-cap">
-<span class="lab">Reservations</span>
-<h2>Coming over? <br>Book a table.</h2>
-<span class="lab">Tuesday to Sunday &middot; 5pm to 1am &middot; Indiranagar</span>
-</div>
-</div>
-<div class="rv-card">
-<div class="rv-head"><h3>Reserve a table</h3><span class="lab">Two-hour seatings</span></div>
-<div class="rv-frame"><iframe class="rg rv-rg" data-src="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" title="Book a table at Brine with ReserveGo"></iframe></div>
-<p class="rv-note">Your table is yours for two hours, and a little longer if there&rsquo;s room. We hold it for 15 minutes. Walk-ins are always welcome.</p>
-<div class="rv-foot lab"><a href="https://widget.reservego.co/widget/outlet/69c122280f2197fb392f8303?source=8" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="rv-enq">Planning something big?</button></div>
-</div>
-</div>
-</div>
-<script>(function () {
-  var rv = document.getElementById('rv'); if (!rv) return;
-  var frame = rv.querySelector('iframe'), back = null;
-  function open() {
-    if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
-    back = document.activeElement; rv.hidden = false; document.documentElement.classList.add('rv-open');
-    var nv = document.getElementById('mnav'), nb = document.getElementById('navBtn'); if (nv && !nv.hidden && nb) nb.click();
-    document.dispatchEvent(new CustomEvent('brine:reserve-open'));
-    var x = rv.querySelector('.rv-x'); if (x) x.focus();
-  }
-  function close() { rv.hidden = true; document.documentElement.classList.remove('rv-open'); if (back && back.focus) back.focus(); }
-  // every link to the reservations screen opens the booking view instead; the screen stays for anyone who scrolls there
-  window.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="#reserve"]'); if (!a) return;
-    e.preventDefault(); open();
-  }, true);
-  rv.querySelector('.rv-x').addEventListener('click', close);
-  rv.querySelectorAll('.rv-enq').forEach(function (b) { b.addEventListener('click', function () { close(); var q = document.querySelector('[data-enquire]'); if (q) q.click(); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !rv.hidden) close(); });
-  // warm up the widget once the page has settled, so it opens fast
-  window.addEventListener('load', function () { setTimeout(function () { if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src')); }, 4000); });
 })();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
