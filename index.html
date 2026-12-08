@@ -249,15 +249,25 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .kf-f{display:grid;grid-template-columns:84px 1fr;gap:10px;border-top:.5px dotted #5E5347;padding:8px 0 0;margin-top:9px}
 .kf-f span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
 .kf-f b{font-family:var(--font-serif);font-weight:400;font-size:14px;line-height:1.35}
-.kf-open,.kf-tog{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;border-bottom:1px solid currentColor;padding:0 0 2px;margin:0;font:inherit;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#231F20;cursor:pointer;white-space:nowrap}
+.kf-open,.kf-cock,.kf-tog{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;border-bottom:1px solid currentColor;padding:0 0 2px;margin:0;font:inherit;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#231F20;cursor:pointer;white-space:nowrap}
 .kf-tog{border-bottom-color:transparent;font-weight:400}
+.kf-btns{display:flex;gap:14px}
 }
 .kf-hide,.kf-hide~.kf-card{opacity:0;pointer-events:none;transition:opacity .3s}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.kf-s{transition:none}.kf-s.on img{animation:none}}
 
+#kitchen .bar-print{position:absolute;z-index:1;right:5vw;bottom:9vh;height:min(36vh,300px);width:auto;transform:rotate(2.4deg);
+  filter:grayscale(1) contrast(1.12) brightness(.9);box-shadow:0 1px 1px rgba(0,0,0,.4),0 18px 40px -12px rgba(0,0,0,.85);transition:filter .5s,opacity .5s}
+#kitchen .bar-print.blurred{filter:grayscale(1) blur(14px) brightness(.35);transform:rotate(2.4deg) scale(1.03)}
+html[data-sec="gather"] .nl-b{background-size:100% 1px !important}
+html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
+#menuBrief.gone{animation:none !important;opacity:0 !important;pointer-events:none;transition:opacity .4s}
+#menuPhoto.blurred{animation:none !important;filter:grayscale(1) contrast(1.15) blur(16px) brightness(.38) !important}
+@media (max-width:760px){#kitchen .bar-print{display:none}}
+
 #gather .g-first{display:contents}
 .g-events{position:absolute;z-index:3;right:calc(var(--i) + 3vw);top:50%;transform:translateY(-50%);width:min(430px,34vw,calc((min(100vh,860px) - 110px) * .66))}
-.ev{container-type:inline-size;position:relative;background:#F5F2EB url(paper-hm.jpg) center/cover;color:#16130F;padding:4% 4% 3.4%;transform:rotate(1.1deg);
+.ev{box-sizing:border-box;container-type:inline-size;position:relative;background:#F5F2EB url(paper-hm.jpg) center/cover;color:#16130F;padding:4% 4% 3.4%;transform:rotate(1.1deg);
   box-shadow:0 1px 1px rgba(0,0,0,.35),0 18px 40px -12px rgba(0,0,0,.75),0 40px 70px -30px rgba(0,0,0,.85);font-family:var(--font-mono)}
 .ev::after{content:'';position:absolute;inset:0;background:url(grain.png);opacity:.1;mix-blend-mode:multiply;pointer-events:none}
 .ev p{margin:0}
@@ -294,12 +304,19 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .ev [hidden]{display:none !important}
 .ev-cue{display:none}
 @media (max-width:1100px) and (min-width:761px){#gather .brief{max-width:min(420px,44vw)}}
+.ev-gather{display:none}
+.ev-book{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;margin:0;font:inherit;cursor:pointer}
+.ev-gfoot .ev-book{text-transform:inherit;letter-spacing:inherit;color:#16130F;font-weight:700;border-bottom:1.5px solid #16130F;padding:0 0 .4cqw}
 @media (max-width:760px){
-  .flow>#gather{height:auto !important;scroll-snap-stop:normal}
-  #gather .g-first{display:block;position:relative;height:var(--ph,100vh)}
-  #gather .g-events{position:relative;right:auto;top:auto;transform:none;width:auto;padding:26px 14px calc(var(--sb) + 30px);background:#080605}
-  .ev{transform:rotate(-.6deg);scroll-margin-top:100px}
-  #gather .brief .ev-cue{display:inline-block;text-decoration:none}
+  #gather .brief{display:none !important}
+  #gather .g-events{position:absolute;z-index:3;left:0;right:0;top:calc(52px + 34px + env(safe-area-inset-top) + 10px);bottom:calc(var(--sb) + 4px);transform:none;width:auto;
+    display:flex;align-items:center;justify-content:center;padding:0 12px;background:none}
+  #gather .ev{flex:0 0 auto;transform:rotate(-.6deg)}
+  .ev-gather{display:block;margin-top:2.4cqw;padding-top:2cqw;border-top:2px solid #16130F}
+  .ev-gl{font-size:max(10px,2.5cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .ev-gt{font-family:var(--font-serif);font-size:max(12px,3.4cqw);line-height:1.35;margin-top:1cqw !important}
+  .ev-gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:2.2cqw;font-size:max(10px,2.5cqw);letter-spacing:.1em;text-transform:uppercase}
+  .ev-foot{display:none}
 }
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
@@ -371,19 +388,19 @@ fbq('track', 'PageView');
 </header>
 <nav class="mnav" id="mnav" aria-label="Main" hidden>
 <a href="#brine" data-nav>Larder</a>
-<a href="#kitchen" data-nav>Kitchen</a>
-<a href="#bar" data-nav>Bar</a>
+<a href="#kitchen" data-nav>Kitchen &amp; Bar</a>
+<a href="#gather" data-nav>Gatherings</a>
 <a href="#reserve" data-nav>Reservations</a>
 <div class="meta lab"><span>Tuesday to Sunday, 5pm to 1am</span><span style="font-weight: 400; line-height: 1.6;">872/B, 80 Feet Road, HAL 2nd Stage, New Tippasandra, Bengaluru</span><span class="mcontact">Call <a class="clink" href="tel:+917338537171">+91 733 853 7171</a></span><span class="mcontact"><a class="clink" href="https://www.instagram.com/brine_blr/" target="_blank" rel="noopener">@brine_blr on Instagram</a></span></div>
 </nav>
-<nav class="mlinks lab" aria-label="Sections"><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#kitchen" class="ml ml-k">Kitchen</a><span class="conn" aria-hidden="true"></span><a href="#bar" class="ml ml-b">Bar</a></nav>
+<nav class="mlinks lab" aria-label="Sections"><a href="#brine" class="ml ml-l">Larder</a><span class="conn" aria-hidden="true"></span><a href="#kitchen" class="ml ml-k">Kitchen &amp; Bar</a><span class="conn" aria-hidden="true"></span><a href="#gather" class="ml ml-b">Gatherings</a></nav>
 <header class="dbar lab">
 <nav class="links" aria-label="Main" style="display: flex; align-items: center; gap: 14px;">
 <a href="#brine" class="nl nl-l">Larder</a>
 <span class="conn" aria-hidden="true"></span>
-<a href="#kitchen" class="nl nl-k">Kitchen</a>
+<a href="#kitchen" class="nl nl-k">Kitchen &amp; Bar</a>
 <span class="conn" aria-hidden="true"></span>
-<a href="#bar" class="nl nl-b">Bar</a>
+<a href="#gather" class="nl nl-b">Gatherings</a>
 </nav>
 <a href="#brine" class="home" aria-label="Brine" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; min-height: 44px;">
 <img src="wordmark-bone.svg" alt="Brine" style="height: clamp(16px, 2vw, 30px); width: auto; display: block;">
@@ -423,7 +440,7 @@ fbq('track', 'PageView');
 <span>Batch No. 1</span>
 </div>
 <div style="border-top: 0.5px dashed #231F20; margin: 14px 0 16px;"></div>
-<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen</h1>
+<h1 style="margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 1.1;">Kitchen &amp; Bar</h1>
 <div style="display: flex; flex-direction: column;">
 <div class="fld fld-lead" style="display: block; gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;"><span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</span>
 </div>
@@ -435,13 +452,18 @@ fbq('track', 'PageView');
 <span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The larder</span>
 <span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">Koji · Black garlic · Seaweed · Kaffir lime · Sencha</span>
 </div>
+<div class="fld" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; border-top: 0.5px dotted #5E5347; padding: 11px 0;">
+<span style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px;">The bar</span>
+<span style="font-family: var(--font-serif); font-size: 15px; line-height: 1.45; color: #231F20;">A bar enveloped in copper, ageing with time and energy. Cocktails, and a few house brews if you&rsquo;re not drinking.</span>
+</div>
 </div>
 <div style="border-top: 0.5px dashed #231F20; margin-top: 4px; padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;">
+<button type="button" class="ll lbl-open" id="openBar">Open the cocktail menu</button>
 <button type="button" class="ll lbl-open" id="openMenu">Open the menu</button>
 </div>
 </div>
 
-<div class="kf kfv-c" aria-label="From the kitchen" aria-roledescription="slideshow"><div class="kf-s"><img src="kf-fish2.jpg" alt="Charred whole fish with blistered cherry tomatoes and olive oil, in dappled sunlight" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-prawns2.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on dark wood" loading="eager" decoding="async"></div><div class="kf-s"><video src="kf-clip2.mp4" poster="kf-clip2.jpg" muted playsinline preload="none" aria-label="A guest eating a burger, a glass of wine beside her"></video></div><div class="kf-s"><img src="kf-cabbage2.jpg" alt="Charred cabbage with chilli crisp and herbs over a pool of yellow oil" loading="lazy" decoding="async"></div><div class="kf-s"><img src="kf-pasta.jpg" alt="Ribbon pasta with grated cheese and chives in a stoneware bowl on terrazzo" loading="lazy" decoding="async"></div><div class="kf-s"><video src="kf-clip3.mp4" poster="kf-clip3.jpg" muted playsinline preload="none" aria-label="A noodle bowl with sliced meat, a soft egg and nori, carried out on a tray"></video></div></div><div class="label kf-card kf-c"><div class="kf-row"><h2 class="kf-h">Kitchen</h2><div class="kf-meta"><button type="button" class="kf-arr kf-prev" aria-label="Previous">&lsaquo;</button><span class="kf-n"><b class="kf-i">01</b> / 06</span><button type="button" class="kf-arr kf-next" aria-label="Next">&rsaquo;</button><span class="kf-bar" aria-hidden="true"><i></i></span></div></div><div class="kf-more" hidden><p class="kf-p">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</p><div class="kf-f"><span>The cook</span><b>Chef Arjun Joseph Mathew</b></div><div class="kf-f"><span>The larder</span><b>Koji &middot; Black garlic &middot; Seaweed &middot; Kaffir lime &middot; Sencha</b></div></div><div class="kf-foot"><button type="button" class="ll kf-tog" aria-expanded="false">About the kitchen <span aria-hidden="true">+</span></button><button type="button" class="ll kf-open">Open the menu</button></div></div>
+<div class="kf kfv-c" aria-label="From the kitchen" aria-roledescription="slideshow"><div class="kf-s"><img src="kf-fish2.jpg" alt="Charred whole fish with blistered cherry tomatoes and olive oil, in dappled sunlight" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-prawns2.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on dark wood" loading="eager" decoding="async"></div><div class="kf-s"><video src="kf-clip2.mp4" poster="kf-clip2.jpg" muted playsinline preload="none" aria-label="A guest eating a burger, a glass of wine beside her"></video></div><div class="kf-s"><img src="kf-cabbage2.jpg" alt="Charred cabbage with chilli crisp and herbs over a pool of yellow oil" loading="lazy" decoding="async"></div><div class="kf-s"><img src="kf-pasta.jpg" alt="Ribbon pasta with grated cheese and chives in a stoneware bowl on terrazzo" loading="lazy" decoding="async"></div><div class="kf-s"><video src="kf-clip3.mp4" poster="kf-clip3.jpg" muted playsinline preload="none" aria-label="A noodle bowl with sliced meat, a soft egg and nori, carried out on a tray"></video></div><div class="kf-s"><img src="bar-bartender.jpg" alt="The bar at Brine: a bartender at work beneath the lit shelves" loading="lazy" decoding="async" style="object-position:78% 50%"></div></div><div class="label kf-card kf-c"><div class="kf-row"><h2 class="kf-h">Kitchen &amp; Bar</h2><div class="kf-meta"><button type="button" class="kf-arr kf-prev" aria-label="Previous">&lsaquo;</button><span class="kf-n"><b class="kf-i">01</b> / 07</span><button type="button" class="kf-arr kf-next" aria-label="Next">&rsaquo;</button><span class="kf-bar" aria-hidden="true"><i></i></span></div></div><div class="kf-more" hidden><p class="kf-p">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</p><div class="kf-f"><span>The cook</span><b>Chef Arjun Joseph Mathew</b></div><div class="kf-f"><span>The larder</span><b>Koji &middot; Black garlic &middot; Seaweed &middot; Kaffir lime &middot; Sencha</b></div><div class="kf-f"><span>The bar</span><b>A bar enveloped in copper, ageing with time and energy. Cocktails, and a few house brews if you&rsquo;re not drinking.</b></div></div><div class="kf-foot"><button type="button" class="ll kf-tog" aria-expanded="false">Read more <span aria-hidden="true">+</span></button><span class="kf-btns"><button type="button" class="ll kf-open">Food menu</button><button type="button" class="ll kf-cock">Cocktails</button></span></div></div>
 <div class="layer" id="menuLayer" role="dialog" aria-label="The menu" hidden>
 <button type="button" class="x-btn lab" data-close aria-label="Close the menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close aria-label="Close the menu"></button>
@@ -453,30 +475,11 @@ fbq('track', 'PageView');
 
 <div class="corner bot lab" style="z-index: 2;">
 <div style="display: flex; flex-direction: column; gap: 10px; color: rgba(246,239,237,0.8);">
-<span style="line-height: 0.8;" id="menuFolio">Kitchen</span>
+<span style="line-height: 0.8;" id="menuFolio">Kitchen &amp; Bar</span>
 </div>
 </div>
-</section>
-
-
-
-
-<section id="bar" class="scr" aria-label="Bar" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
-<div class="film">
-<img id="barPhoto" class="bleed" src="bar-bartender.jpg" alt="The bar at Brine: a bartender at work beneath the lit shelves" loading="lazy" style="object-position: 50% 55%;">
-<div class="lift"></div>
-<div class="vig"></div>
-<div class="scrim"></div>
-<div class="fgrain"></div>
-</div>
-
-<div id="barBrief" class="brief">
-<span class="lab" style="color: rgba(246,239,237,0.85);">Bar</span>
-<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A bar enveloped in copper, ageing with time and energy.</p>
-<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">Cocktails, and a few house brews if you&rsquo;re not drinking.</p>
-<button type="button" class="open-btn" id="openBar">Open the cocktail menu</button>
-</div>
-
+<img id="barPhoto" class="bar-print" src="bar-bartender.jpg" alt="The bar at Brine: a bartender at work beneath the lit shelves" loading="lazy">
+<div id="barBrief" hidden></div>
 <div class="layer" id="barLayer" role="dialog" aria-label="The cocktail menu" hidden>
 <button type="button" class="x-btn lab" data-close-bar aria-label="Close the cocktail menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close-bar aria-label="Close the cocktail menu"></button>
@@ -485,11 +488,12 @@ fbq('track', 'PageView');
 </div>
 <button type="button" class="close-btn" data-close-bar>Close the menu</button>
 </div>
-
-<div class="corner bot lab" style="z-index: 2;">
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">The bar</span>
-</div>
 </section>
+
+
+
+
+
 
 <section id="gather" class="scr" aria-label="Gatherings" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
 <div class="g-first">
@@ -504,7 +508,7 @@ fbq('track', 'PageView');
 <span class="lab" style="color: rgba(246,239,237,0.85);">Grand gatherings</span>
 <p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A place for grand gatherings.</p>
 <p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">If it&rsquo;s a big celebration, this is the place for it. Tell us a bit about it and we&rsquo;ll get back to you.</p>
-<button type="button" class="open-btn" data-enquire>Plan a celebration</button><a href="#whats-on" class="open-btn ev-cue">What&rsquo;s on <span aria-hidden="true">&darr;</span></a>
+<button type="button" class="open-btn" data-enquire>Plan a celebration</button>
 </div>
 <div class="corner bot lab" style="z-index: 2;">
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Grand gatherings</span>
@@ -538,6 +542,7 @@ fbq('track', 'PageView');
 </div>
 </div>
 <div class="ev-band" aria-hidden="true">DECEMBER</div>
+<div class="ev-gather"><p class="ev-gl">Grand gatherings</p><p class="ev-gt">If it&rsquo;s a big celebration, this is the place for it. Room for up to 250 people.</p><div class="ev-gfoot"><button type="button" class="ev-book" data-enquire>Plan a celebration</button><a href="#reserve" class="ev-book">Book a table</a></div></div>
 <footer class="ev-foot"><a href="#reserve" class="ev-book">Book a table</a><span>Indiranagar &middot; Tue&ndash;Sun</span></footer>
 </article>
 </div>
@@ -686,7 +691,7 @@ fbq('track', 'PageView');
     table: 'menuTable', layer: 'menuLayer', photo: 'menuPhoto', brief: 'menuBrief', open: 'openMenu', closeAttr: 'data-close',
     onToggle: function (v) {
       var phone = window.matchMedia('(max-width:760px)').matches;
-      if (folio) folio.textContent = v ? (phone ? 'The menu' : 'Pick up a page to read it') : 'Kitchen';
+      if (folio) folio.textContent = v ? (phone ? 'The menu' : 'Pick up a page to read it') : 'Kitchen & Bar';
       if (count) count.style.display = v ? 'none' : '';
     }
   });
@@ -782,8 +787,8 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v18-2026-12-08';
-  var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
+  var VERSION = 'v19-2026-12-08';
+  var ORDER = ['brine', 'kitchen', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
   function store(kind, key, make) {
@@ -953,6 +958,7 @@ fbq('track', 'PageView');
   k.querySelectorAll('.kf-prev').forEach(function (b) { b.addEventListener('click', function () { nudge(-1); }); });
   k.querySelectorAll('.kf-next').forEach(function (b) { b.addEventListener('click', function () { nudge(1); }); });
   k.querySelectorAll('.kf-open').forEach(function (b) { b.addEventListener('click', function () { var o = document.getElementById('openMenu'); if (o) o.click(); }); });
+  k.querySelectorAll('.kf-cock').forEach(function (b) { b.addEventListener('click', function () { var o = document.getElementById('openBar'); if (o) o.click(); }); });
   k.querySelectorAll('.kf-tog').forEach(function (b) { b.addEventListener('click', function () {
     var more = k.querySelector('.kf-more'), on = more.hidden; more.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
     b.lastElementChild.textContent = on ? '\u2212' : '+'; held = on; if (on) stop(); else play(); }); });
@@ -960,10 +966,21 @@ fbq('track', 'PageView');
     if (es[0].isIntersecting) { if (!seen) { seen = true; vids.forEach(function (v) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } }); show(0); } play(); } else { seen = false; stop(); }
   }, { threshold: 0.6 }).observe(k); else { seen = true; play(); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
-  var layer = document.getElementById('menuLayer');
-  if (layer) new MutationObserver(function () { open = !layer.hidden; g.classList.toggle('kf-hide', open); if (open) stop(); else play(); }).observe(layer, { attributes: true, attributeFilter: ['hidden'] });
+  var layers = ['menuLayer', 'barLayer'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function onLayer() { open = layers.some(function (l) { return !l.hidden; }); g.classList.toggle('kf-hide', open); if (open) stop(); else play(); }
+  layers.forEach(function (l) { new MutationObserver(onLayer).observe(l, { attributes: true, attributeFilter: ['hidden'] }); });
   show(0);
   requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('kf-go'); }); });
+})();</script>
+<script>(function () {
+  var bl = document.getElementById('barLayer'), ml = document.getElementById('menuLayer');
+  var mp = document.getElementById('menuPhoto'), mb = document.getElementById('menuBrief');
+  if (!bl) return;
+  new MutationObserver(function () {
+    var open = !bl.hidden, food = ml && !ml.hidden;
+    if (mp) mp.classList.toggle('blurred', open || food);
+    if (mb) mb.classList.toggle('gone', open || food);
+  }).observe(bl, { attributes: true, attributeFilter: ['hidden'] });
 })();</script>
 <script>(function () {
   var ist = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -971,6 +988,17 @@ fbq('track', 'PageView');
   var f = document.querySelector('.flow');
   function ph() { if (f) document.documentElement.style.setProperty('--ph', f.clientHeight + 'px'); }
   ph(); window.addEventListener('resize', ph);
+  var box = document.querySelector('#gather .g-events'), ev = box && box.querySelector('.ev');
+  function fit() {
+    if (!ev) return;
+    if (!window.matchMedia('(max-width:760px)').matches) { ev.style.width = ''; return; }
+    var H = box.clientHeight, w = box.clientWidth - 24;
+    ev.style.transform = '';
+    for (var n = 0; n < 3; n++) { ev.style.width = w + 'px'; var h = ev.offsetHeight; if (h <= H) break; w = Math.max(280, Math.floor(w * H / h) - 2); }
+    h = ev.offsetHeight;
+    if (h > H) ev.style.transform = 'rotate(-.6deg) scale(' + (H / h).toFixed(3) + ')';
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
 })();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
