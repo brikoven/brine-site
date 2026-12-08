@@ -214,10 +214,16 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #kitchen .kf{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;background:#0c0b0a}
 .kf-s{position:absolute;inset:0;opacity:0}
 .kf-go .kf-s{transition:opacity 1.6s ease}
-.kf-s img{display:block;width:100%;height:100%;object-fit:cover}
+.kf-s img,.kf-s video{display:block;width:100%;height:100%;object-fit:cover}
 .kf-s.on{opacity:1;z-index:2}
 .kf-s.was{opacity:1;z-index:1}
 .kf-s.on img{animation:kfdrift 6s ease-out both}
+.kf-s.on.still img{animation:none}
+#kitchen .kf{touch-action:pan-y}
+.kf-drag .kf-s{transition:none !important}
+.kf-slide .kf-s{transition:transform .38s cubic-bezier(.2,.7,.2,1) !important}
+.kf-arr{-webkit-appearance:none;appearance:none;background:none;border:0;padding:4px 6px;margin:0;font:inherit;font-size:15px;line-height:1;color:#231F20;cursor:pointer}
+.kf-arr:active{opacity:.5}
 @keyframes kfdrift{from{transform:scale(1.09)}to{transform:scale(1)}}
 #kitchen .kf::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 100%)}
 /* b: photos push in from the right like turning prints */
@@ -229,6 +235,10 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .kf-row{display:flex;align-items:center;gap:14px}
 .kf-meta{flex:1;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.09em;color:#5E5347;font-variant-numeric:tabular-nums}
 .kf-meta b{color:#231F20;font-weight:700}
+.kf-bar{flex:1;height:1px;background:rgba(35,31,32,.2);position:relative;overflow:hidden}
+.kf-bar i{position:absolute;inset:0;background:#231F20;transform-origin:0 50%;transform:scaleX(0)}
+.kf-run .kf-bar i{animation:kfbar var(--kf-t,4500ms) linear forwards}
+@keyframes kfbar{to{transform:scaleX(1)}}
 @keyframes kfbar{to{transform:scaleX(1)}}
 #kitchen .kf-a{padding:13px 15px 10px !important}
 /* b: a slim tag, counter sits on the photo */
@@ -384,7 +394,7 @@ fbq('track', 'PageView');
 </div>
 </div>
 
-<div class="kf kfv-c" aria-label="From the kitchen" aria-roledescription="slideshow"><div class="kf-s"><img src="kf-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-fish.jpg" alt="Charred fish with blistered tomatoes on a white plate" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-cabbage.jpg" alt="Charred cabbage on a pool of golden oil, with greens" loading="lazy" decoding="async"></div><div class="kf-s"><img src="kf-cup.jpg" alt="A dark clay cup of ice cream with a spoon of crumble across it" loading="lazy" decoding="async"></div></div><div class="label kf-card kf-c"><div class="kf-row"><h2 class="kf-h">Kitchen</h2><div class="kf-meta"><span class="kf-n"><b class="kf-i">01</b> / 04</span><span class="kf-bar" aria-hidden="true"><i></i></span></div></div><div class="kf-more" hidden><p class="kf-p">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</p><div class="kf-f"><span>The cook</span><b>Chef Arjun Joseph Mathew</b></div><div class="kf-f"><span>The larder</span><b>Koji &middot; Black garlic &middot; Seaweed &middot; Kaffir lime &middot; Sencha</b></div></div><div class="kf-foot"><button type="button" class="ll kf-tog" aria-expanded="false">About the kitchen <span aria-hidden="true">+</span></button><button type="button" class="ll kf-open">Open the menu</button></div></div>
+<div class="kf kfv-c" aria-label="From the kitchen" aria-roledescription="slideshow"><div class="kf-s"><img src="kf-fish2.jpg" alt="Charred whole fish with blistered cherry tomatoes and olive oil, in dappled sunlight" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-prawns2.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds, on dark wood" loading="eager" decoding="async"></div><div class="kf-s"><video src="kf-clip1.mp4" poster="kf-clip1.jpg" muted playsinline preload="none" aria-label="A guest biting into a burger at the table"></video></div><div class="kf-s"><img src="kf-cabbage2.jpg" alt="Charred cabbage with chilli crisp and herbs over a pool of yellow oil" loading="lazy" decoding="async"></div><div class="kf-s"><img src="kf-pasta.jpg" alt="Ribbon pasta with grated cheese and chives in a stoneware bowl on terrazzo" loading="lazy" decoding="async"></div><div class="kf-s"><video src="kf-clip2.mp4" poster="kf-clip2.jpg" muted playsinline preload="none" aria-label="A guest eating a burger, a glass of wine beside her"></video></div></div><div class="label kf-card kf-c"><div class="kf-row"><h2 class="kf-h">Kitchen</h2><div class="kf-meta"><button type="button" class="kf-arr kf-prev" aria-label="Previous">&lsaquo;</button><span class="kf-n"><b class="kf-i">01</b> / 06</span><button type="button" class="kf-arr kf-next" aria-label="Next">&rsaquo;</button><span class="kf-bar" aria-hidden="true"><i></i></span></div></div><div class="kf-more" hidden><p class="kf-p">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</p><div class="kf-f"><span>The cook</span><b>Chef Arjun Joseph Mathew</b></div><div class="kf-f"><span>The larder</span><b>Koji &middot; Black garlic &middot; Seaweed &middot; Kaffir lime &middot; Sencha</b></div></div><div class="kf-foot"><button type="button" class="ll kf-tog" aria-expanded="false">About the kitchen <span aria-hidden="true">+</span></button><button type="button" class="ll kf-open">Open the menu</button></div></div>
 <div class="layer" id="menuLayer" role="dialog" aria-label="The menu" hidden>
 <button type="button" class="x-btn lab" data-close aria-label="Close the menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close aria-label="Close the menu"></button>
@@ -692,7 +702,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v15-2026-12-08';
+  var VERSION = 'v16-2026-12-08';
   var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -810,26 +820,64 @@ fbq('track', 'PageView');
   var ss = [].slice.call(g.querySelectorAll('.kf-s')), n = ss.length, cur = 0, timer = null, T = 4500, seen = false, open = false, held = false;
   var nums = k.querySelectorAll('.kf-i'), bars = k.querySelectorAll('.kf-bar i'), metas = k.querySelectorAll('.kf-meta');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  k.style.setProperty('--kf-t', T + 'ms');
+  var vids = [].slice.call(g.querySelectorAll('video'));
+  function vidOf(i) { return ss[i] && ss[i].querySelector('video'); }
+  function dur() { var v = vidOf(cur); return v && v.duration ? Math.min(Math.max(v.duration * 1000 - 250, T), 15000) : (v ? 8000 : T); }
   function show(i) {
     var prev = cur; cur = (i + n) % n;
     ss.forEach(function (s, j) { s.classList.toggle('on', j === cur); s.classList.toggle('was', j === prev && prev !== cur); s.setAttribute('aria-hidden', j === cur ? 'false' : 'true'); });
     nums.forEach(function (x) { x.textContent = (cur < 9 ? '0' : '') + (cur + 1); });
+    vids.forEach(function (v) { if (v !== vidOf(cur)) v.pause(); });
   }
+  function startVid() { var v = vidOf(cur); if (!v) return; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function bar(on) { metas.forEach(function (m) { m.classList.remove('kf-run'); void m.offsetWidth; if (on) m.classList.add('kf-run'); }); }
-  function stop() { clearInterval(timer); timer = null; bar(false); }
-  function play() { if (calm || timer || open || held || !seen || document.hidden) return; timer = setInterval(function () { show(cur + 1); bar(true); }, T); bar(true); }
+  function stop() { clearTimeout(timer); timer = null; bar(false); var v = vidOf(cur); if (v) v.pause(); }
+  function step() { var d = dur(); k.style.setProperty('--kf-t', d + 'ms'); bar(true); timer = setTimeout(function () { ss.forEach(function (x) { x.classList.remove('still'); }); show(cur + 1); startVid(); step(); }, d); }
+  function play() { if (calm || timer || open || held || !seen || document.hidden) return; startVid(); step(); }
   function nudge(d) { stop(); show(cur + d); play(); }
-  var x0 = null, y0 = 0;
-  g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  g.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) nudge(dx < 0 ? 1 : -1); }, { passive: true });
-  g.addEventListener('click', function (e) { nudge(e.clientX < window.innerWidth / 3 ? -1 : 1); });
+  // drag left or right: the photo follows the finger and the next or previous one slides in
+  var x0 = null, y0 = 0, dx = 0, t0 = 0, dragging = false, decided = false, nb = null, W = 1;
+  function reset(el) { if (el) { el.style.transform = ''; el.style.opacity = ''; el.style.zIndex = ''; } }
+  g.addEventListener('touchstart', function (e) { if (e.touches.length > 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; t0 = Date.now(); dragging = false; decided = false; W = g.clientWidth || 1; }, { passive: true });
+  g.addEventListener('touchmove', function (e) {
+    if (x0 == null) return;
+    var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!decided) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; decided = true; dragging = Math.abs(mx) > Math.abs(my); if (dragging) { stop(); g.classList.add('kf-drag'); } }
+    if (!dragging) return;
+    if (e.cancelable) e.preventDefault();
+    dx = mx;
+    var want = ss[(cur + (dx < 0 ? 1 : -1) + n) % n];
+    if (nb && nb !== want) reset(nb);
+    nb = want;
+    ss[cur].style.transform = 'translateX(' + dx + 'px)';
+    nb.style.opacity = '1'; nb.style.zIndex = '3';
+    nb.style.transform = 'translateX(' + (dx < 0 ? W + dx : -W + dx) + 'px)';
+  }, { passive: false });
+  g.addEventListener('touchend', function () {
+    if (x0 == null) return; x0 = null;
+    if (!dragging) return;
+    var fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.45, go = nb && (Math.abs(dx) > W * 0.22 || (fast && Math.abs(dx) > 30));
+    var d = dx < 0 ? 1 : -1, here = ss[cur], other = nb;
+    g.classList.remove('kf-drag'); g.classList.add('kf-slide');
+    void g.offsetWidth;
+    if (go) { here.style.transform = 'translateX(' + (d > 0 ? -W : W) + 'px)'; other.style.transform = 'translateX(0)'; }
+    else { here.style.transform = 'translateX(0)'; if (other) other.style.transform = 'translateX(' + (d > 0 ? W : -W) + 'px)'; }
+    setTimeout(function () {
+      g.classList.remove('kf-slide');
+      if (go) { ss.forEach(function (x) { x.classList.remove('still'); }); other.classList.add('still'); show(cur + d); }
+      reset(here); reset(other); nb = null;
+      play();
+    }, 400);
+  });
+  g.addEventListener('click', function (e) { if (dragging) return; nudge(e.clientX < window.innerWidth / 3 ? -1 : 1); });
+  k.querySelectorAll('.kf-prev').forEach(function (b) { b.addEventListener('click', function () { nudge(-1); }); });
+  k.querySelectorAll('.kf-next').forEach(function (b) { b.addEventListener('click', function () { nudge(1); }); });
   k.querySelectorAll('.kf-open').forEach(function (b) { b.addEventListener('click', function () { var o = document.getElementById('openMenu'); if (o) o.click(); }); });
   k.querySelectorAll('.kf-tog').forEach(function (b) { b.addEventListener('click', function () {
     var more = k.querySelector('.kf-more'), on = more.hidden; more.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
     b.lastElementChild.textContent = on ? '\u2212' : '+'; held = on; if (on) stop(); else play(); }); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) { if (!seen) { seen = true; show(0); } play(); } else { seen = false; stop(); }
+    if (es[0].isIntersecting) { if (!seen) { seen = true; vids.forEach(function (v) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } }); show(0); } play(); } else { seen = false; stop(); }
   }, { threshold: 0.6 }).observe(k); else { seen = true; play(); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
   var layer = document.getElementById('menuLayer');
