@@ -254,6 +254,53 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 }
 .kf-hide,.kf-hide~.kf-card{opacity:0;pointer-events:none;transition:opacity .3s}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.kf-s{transition:none}.kf-s.on img{animation:none}}
+
+#gather .g-first{display:contents}
+.g-events{position:absolute;z-index:3;right:calc(var(--i) + 3vw);top:50%;transform:translateY(-50%);width:min(430px,34vw,calc((min(100vh,860px) - 110px) * .66))}
+.ev{container-type:inline-size;position:relative;background:#F5F2EB url(paper-hm.jpg) center/cover;color:#16130F;padding:4% 4% 3.4%;transform:rotate(1.1deg);
+  box-shadow:0 1px 1px rgba(0,0,0,.35),0 18px 40px -12px rgba(0,0,0,.75),0 40px 70px -30px rgba(0,0,0,.85);font-family:var(--font-mono)}
+.ev::after{content:'';position:absolute;inset:0;background:url(grain.png);opacity:.1;mix-blend-mode:multiply;pointer-events:none}
+.ev p{margin:0}
+.ev-top{display:flex;justify-content:space-between;font-size:max(10px,2.5cqw);letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding-bottom:1.6cqw;border-bottom:2px solid #16130F;margin-bottom:2.4cqw}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr 13cqw;gap:2.2cqw}
+.ev-box{border:1.5px solid #16130F;border-radius:1.2cqw;overflow:hidden;position:relative;min-width:0}
+.ev-img{margin:0;grid-column:1;grid-row:1;aspect-ratio:4/5;background:#EDE7DC}
+.ev-img img{display:block;width:100%;height:100%;object-fit:cover}
+.ev-feat{grid-column:2;grid-row:1;padding:2.4cqw;display:flex;flex-direction:column;gap:1.2cqw;justify-content:flex-start}
+.ev-brine{grid-column:3;grid-row:1 / span 2;display:flex;align-items:stretch;justify-content:center}
+.ev-brine img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.ev-tbr{padding:2.2cqw;display:flex;flex-direction:column;gap:1.2cqw;min-height:30cqw}
+.ev-date{display:flex;align-items:flex-end;gap:1.6cqw;line-height:.82}
+.ev-date b{font-size:14cqw;font-weight:700;letter-spacing:-.06em}
+.ev-date span{font-size:max(10px,2.4cqw);letter-spacing:.1em;text-transform:uppercase;line-height:1.15;padding-bottom:.4cqw}
+.ev-date-s b{font-size:10cqw}
+.ev-pill{align-self:flex-start;background:#16130F;color:#F5F2EB;font-weight:700;font-size:6.2cqw;letter-spacing:.04em;line-height:1;padding:1.1cqw 2cqw 1.2cqw;border-radius:.9cqw;margin-top:.8cqw}
+.ev-pill-s{font-size:max(9px,2.3cqw);letter-spacing:.12em;text-transform:uppercase;padding:1.1cqw 1.6cqw;margin-top:auto}
+.ev-k{font-size:max(10px,2.4cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.ev-t{font-family:var(--font-serif);font-size:max(13px,3.6cqw);line-height:1.2}
+.ev-s{font-size:max(10px,2.3cqw);letter-spacing:.06em;text-transform:uppercase;line-height:1.45}
+.ev-time{margin-top:auto !important}
+.ev-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#16130F 0 38%,transparent 42%);background-size:2.1cqw 2.1cqw;
+  -webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%);mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%)}
+.ev-tbr>*:not(.ev-dots){position:relative}
+.ev-band{font-weight:700;font-size:23.6cqw;letter-spacing:-.08em;line-height:.78;margin:3.4cqw 0 2.6cqw -1cqw;white-space:nowrap}
+.ev-list{border-top:2px solid #16130F;padding-top:1.8cqw}
+.ev-lh{font-size:max(10px,2.5cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:1cqw !important}
+.ev-row{display:flex;align-items:baseline;gap:1.2cqw;font-size:max(12px,3cqw);letter-spacing:.06em;text-transform:uppercase;line-height:1.7}
+.ev-row i{flex:1;border-bottom:1.5px dotted #16130F;transform:translateY(-.5cqw)}
+.ev-note{font-family:var(--font-serif);font-size:max(12px,3.1cqw);margin-top:1.2cqw !important}
+.ev-foot{display:flex;justify-content:space-between;align-items:center;margin-top:3cqw;padding-top:1.8cqw;border-top:1.5px solid #16130F;font-size:max(10px,2.4cqw);letter-spacing:.1em;text-transform:uppercase}
+.ev-book{color:#16130F;font-weight:700;text-decoration:none;border-bottom:1.5px solid #16130F;padding-bottom:.4cqw}
+.ev [hidden]{display:none !important}
+.ev-cue{display:none}
+@media (max-width:1100px) and (min-width:761px){#gather .brief{max-width:min(420px,44vw)}}
+@media (max-width:760px){
+  .flow>#gather{height:auto !important;scroll-snap-stop:normal}
+  #gather .g-first{display:block;position:relative;height:var(--ph,100vh)}
+  #gather .g-events{position:relative;right:auto;top:auto;transform:none;width:auto;padding:26px 14px calc(var(--sb) + 30px);background:#080605}
+  .ev{transform:rotate(-.6deg);scroll-margin-top:100px}
+  #gather .brief .ev-cue{display:inline-block;text-decoration:none}
+}
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
 .enq[hidden]{display:none}
@@ -445,6 +492,7 @@ fbq('track', 'PageView');
 </section>
 
 <section id="gather" class="scr" aria-label="Gatherings" style="background: #080605; color: #F6EFED; font-family: var(--font-serif);">
+<div class="g-first">
 <div class="film">
 <img class="bleed" src="room-longtable.jpg" alt="A long wooden table set for a group, under the glass-block roof of the house" loading="lazy" style="object-position: 50% 62%;">
 <div class="lift"></div>
@@ -456,10 +504,42 @@ fbq('track', 'PageView');
 <span class="lab" style="color: rgba(246,239,237,0.85);">Grand gatherings</span>
 <p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A place for grand gatherings.</p>
 <p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">If it&rsquo;s a big celebration, this is the place for it. Tell us a bit about it and we&rsquo;ll get back to you.</p>
-<button type="button" class="open-btn" data-enquire>Plan a celebration</button>
+<button type="button" class="open-btn" data-enquire>Plan a celebration</button><a href="#whats-on" class="open-btn ev-cue">What&rsquo;s on <span aria-hidden="true">&darr;</span></a>
 </div>
 <div class="corner bot lab" style="z-index: 2;">
 <span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Grand gatherings</span>
+</div>
+</div>
+<div class="g-events">
+<article class="ev" id="whats-on" aria-label="Events at Brine">
+<header class="ev-top"><span>What&rsquo;s on</span><span>December 2026</span></header>
+<div class="ev-grid">
+<figure class="ev-box ev-img" data-end="2026-12-13"><img src="ev-aya.png" alt="Aya, the DJ, printed in halftone" loading="lazy"></figure>
+<div class="ev-box ev-feat" data-end="2026-12-13">
+<div class="ev-date"><b>13</b><span>Dec<br>Sun</span></div>
+<div class="ev-pill">AYA</div>
+<p class="ev-k">On vinyl</p>
+<p class="ev-t">Japanese hip-hop / funk</p>
+<p class="ev-s">Noodles&nbsp;&middot; karaage&nbsp;&middot; shochu&nbsp;&middot; warm&nbsp;sake</p>
+<p class="ev-k ev-time">7 PM onwards</p>
+</div>
+<div class="ev-brine" aria-hidden="true"><img src="wordmark-ink-v.svg" alt=""></div>
+<div class="ev-box ev-tbr" data-end="2026-12-20">
+<div class="ev-dots" aria-hidden="true"></div>
+<div class="ev-date ev-date-s"><b>20</b><span>Dec<br>Sun</span></div>
+<p class="ev-t">Christmas lunch</p>
+<div class="ev-pill ev-pill-s">To be revealed</div>
+</div>
+<div class="ev-box ev-tbr" data-end="2026-12-31">
+<div class="ev-dots" aria-hidden="true"></div>
+<div class="ev-date ev-date-s"><b>31</b><span>Dec<br>Thu</span></div>
+<p class="ev-t">New Year&rsquo;s Eve</p>
+<div class="ev-pill ev-pill-s">To be revealed</div>
+</div>
+</div>
+<div class="ev-band" aria-hidden="true">DECEMBER</div>
+<footer class="ev-foot"><a href="#reserve" class="ev-book">Book a table</a><span>Indiranagar &middot; Tue&ndash;Sun</span></footer>
+</article>
 </div>
 </section>
 
@@ -702,7 +782,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v17-2026-12-08';
+  var VERSION = 'v18-2026-12-08';
   var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -884,6 +964,13 @@ fbq('track', 'PageView');
   if (layer) new MutationObserver(function () { open = !layer.hidden; g.classList.toggle('kf-hide', open); if (open) stop(); else play(); }).observe(layer, { attributes: true, attributeFilter: ['hidden'] });
   show(0);
   requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('kf-go'); }); });
+})();</script>
+<script>(function () {
+  var ist = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  document.querySelectorAll('.ev [data-end]').forEach(function (el) { if (el.getAttribute('data-end') < ist) el.hidden = true; });
+  var f = document.querySelector('.flow');
+  function ph() { if (f) document.documentElement.style.setProperty('--ph', f.clientHeight + 'px'); }
+  ph(); window.addEventListener('resize', ph);
 })();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
