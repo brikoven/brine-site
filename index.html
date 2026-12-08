@@ -208,6 +208,42 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mb-left{display:flex;align-items:center;gap:4px}
 .mb-m{display:inline-flex;align-items:center;height:30px;padding:0 11px;background:transparent;color:#F6EFED;border:.5px solid rgba(246,239,237,.6);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-m:active{background:rgba(246,239,237,.12)}
+.kf,.kf-card{display:none}
+@media (max-width:760px){
+#kitchen #menuPhoto,#kitchen #menuBrief{display:none !important}
+#kitchen .kf{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;background:#0c0b0a}
+.kf-s{position:absolute;inset:0;opacity:0}
+.kf-go .kf-s{transition:opacity 1.6s ease}
+.kf-s img{display:block;width:100%;height:100%;object-fit:cover}
+.kf-s.on{opacity:1;z-index:2}
+.kf-s.was{opacity:1;z-index:1}
+.kf-s.on img{animation:kfdrift 6s ease-out both}
+@keyframes kfdrift{from{transform:scale(1.09)}to{transform:scale(1)}}
+#kitchen .kf::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 100%)}
+/* b: photos push in from the right like turning prints */
+#kitchen .kf-card{display:block;position:absolute !important;z-index:4;left:16px !important;right:16px !important;top:auto !important;bottom:calc(var(--sb) + 10px) !important;width:auto !important;max-width:none !important;transform:none !important;margin:0 !important}
+.kf-h{margin:0;font-family:var(--font-serif);font-weight:400;font-size:22px;line-height:1.1}
+.kf-p{margin:8px 0 0;font-family:var(--font-serif);font-size:14px;line-height:1.4;color:#231F20}
+.kf-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:9px;border-top:.5px dashed #231F20;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.kf-foot span{font-family:var(--font-serif);font-size:13px;letter-spacing:0;text-transform:none}
+.kf-row{display:flex;align-items:center;gap:14px}
+.kf-meta{flex:1;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.09em;color:#5E5347;font-variant-numeric:tabular-nums}
+.kf-meta b{color:#231F20;font-weight:700}
+@keyframes kfbar{to{transform:scaleX(1)}}
+#kitchen .kf-a{padding:13px 15px 10px !important}
+/* b: a slim tag, counter sits on the photo */
+/* c: fold-out */
+#kitchen .kf-c{padding:12px 15px 10px !important}
+.kf-c .kf-foot{margin-top:9px}
+.kf-c .kf-more .kf-p{margin-top:10px}
+.kf-f{display:grid;grid-template-columns:84px 1fr;gap:10px;border-top:.5px dotted #5E5347;padding:8px 0 0;margin-top:9px}
+.kf-f span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.kf-f b{font-family:var(--font-serif);font-weight:400;font-size:14px;line-height:1.35}
+.kf-open,.kf-tog{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;border-bottom:1px solid currentColor;padding:0 0 2px;margin:0;font:inherit;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#231F20;cursor:pointer;white-space:nowrap}
+.kf-tog{border-bottom-color:transparent;font-weight:400}
+}
+.kf-hide,.kf-hide~.kf-card{opacity:0;pointer-events:none;transition:opacity .3s}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.kf-s{transition:none}.kf-s.on img{animation:none}}
 .lnk{background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .enq{position:fixed;inset:0;z-index:70;background:rgba(8,6,5,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:max(6vh,24px) 16px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;animation:fadein .3s ease both}
 .enq[hidden]{display:none}
@@ -348,6 +384,7 @@ fbq('track', 'PageView');
 </div>
 </div>
 
+<div class="kf kfv-c" aria-label="From the kitchen" aria-roledescription="slideshow"><div class="kf-s"><img src="kf-prawns.jpg" alt="Tiger prawns in a glossy bisque under fennel fronds" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-fish.jpg" alt="Charred fish with blistered tomatoes on a white plate" loading="eager" decoding="async"></div><div class="kf-s"><img src="kf-cabbage.jpg" alt="Charred cabbage on a pool of golden oil, with greens" loading="lazy" decoding="async"></div><div class="kf-s"><img src="kf-cup.jpg" alt="A dark clay cup of ice cream with a spoon of crumble across it" loading="lazy" decoding="async"></div></div><div class="label kf-card kf-c"><div class="kf-row"><h2 class="kf-h">Kitchen</h2><div class="kf-meta"><span class="kf-n"><b class="kf-i">01</b> / 04</span><span class="kf-bar" aria-hidden="true"><i></i></span></div></div><div class="kf-more" hidden><p class="kf-p">We make a fair bit from scratch. Breads, noodles, ferments, sauces. You&rsquo;ll recognise most of the menu, usually with a twist from our larder. It&rsquo;s best enjoyed with a few plates passed around the table, in no particular order.</p><div class="kf-f"><span>The cook</span><b>Chef Arjun Joseph Mathew</b></div><div class="kf-f"><span>The larder</span><b>Koji &middot; Black garlic &middot; Seaweed &middot; Kaffir lime &middot; Sencha</b></div></div><div class="kf-foot"><button type="button" class="ll kf-tog" aria-expanded="false">About the kitchen <span aria-hidden="true">+</span></button><button type="button" class="ll kf-open">Open the menu</button></div></div>
 <div class="layer" id="menuLayer" role="dialog" aria-label="The menu" hidden>
 <button type="button" class="x-btn lab" data-close aria-label="Close the menu">Close <span aria-hidden="true">&#10005;</span></button>
 <button type="button" class="closehit" data-close aria-label="Close the menu"></button>
@@ -655,7 +692,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v14-2026-12-07';
+  var VERSION = 'v15-2026-12-08';
   var ORDER = ['brine', 'kitchen', 'bar', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -766,6 +803,39 @@ fbq('track', 'PageView');
       setTimeout(function () { var o = document.getElementById('openMenu'); if (o) o.click(); }, 80);
     });
   });
+})();</script>
+<script>(function () {
+  var k = document.getElementById('kitchen'), g = k && k.querySelector('.kf');
+  if (!g) return;
+  var ss = [].slice.call(g.querySelectorAll('.kf-s')), n = ss.length, cur = 0, timer = null, T = 4500, seen = false, open = false, held = false;
+  var nums = k.querySelectorAll('.kf-i'), bars = k.querySelectorAll('.kf-bar i'), metas = k.querySelectorAll('.kf-meta');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  k.style.setProperty('--kf-t', T + 'ms');
+  function show(i) {
+    var prev = cur; cur = (i + n) % n;
+    ss.forEach(function (s, j) { s.classList.toggle('on', j === cur); s.classList.toggle('was', j === prev && prev !== cur); s.setAttribute('aria-hidden', j === cur ? 'false' : 'true'); });
+    nums.forEach(function (x) { x.textContent = (cur < 9 ? '0' : '') + (cur + 1); });
+  }
+  function bar(on) { metas.forEach(function (m) { m.classList.remove('kf-run'); void m.offsetWidth; if (on) m.classList.add('kf-run'); }); }
+  function stop() { clearInterval(timer); timer = null; bar(false); }
+  function play() { if (calm || timer || open || held || !seen || document.hidden) return; timer = setInterval(function () { show(cur + 1); bar(true); }, T); bar(true); }
+  function nudge(d) { stop(); show(cur + d); play(); }
+  var x0 = null, y0 = 0;
+  g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  g.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) nudge(dx < 0 ? 1 : -1); }, { passive: true });
+  g.addEventListener('click', function (e) { nudge(e.clientX < window.innerWidth / 3 ? -1 : 1); });
+  k.querySelectorAll('.kf-open').forEach(function (b) { b.addEventListener('click', function () { var o = document.getElementById('openMenu'); if (o) o.click(); }); });
+  k.querySelectorAll('.kf-tog').forEach(function (b) { b.addEventListener('click', function () {
+    var more = k.querySelector('.kf-more'), on = more.hidden; more.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    b.lastElementChild.textContent = on ? '\u2212' : '+'; held = on; if (on) stop(); else play(); }); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { if (!seen) { seen = true; show(0); } play(); } else { seen = false; stop(); }
+  }, { threshold: 0.6 }).observe(k); else { seen = true; play(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
+  var layer = document.getElementById('menuLayer');
+  if (layer) new MutationObserver(function () { open = !layer.hidden; g.classList.toggle('kf-hide', open); if (open) stop(); else play(); }).observe(layer, { attributes: true, attributeFilter: ['hidden'] });
+  show(0);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('kf-go'); }); });
 })();</script>
 <script>(function () {
   var box = document.getElementById('enq'), form = document.getElementById('enqForm');
