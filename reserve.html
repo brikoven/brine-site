@@ -699,6 +699,9 @@ const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-D
 const bookable=(d,t,p,pref)=>!slotFull(d,t)&&!!fitSec(d,t,p,pref);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
 const fitSec=(d,t,p,pref)=>{if(past(d,t))return null;let best=null,room=-1;for(const k of(pref==='any'?SECS.map(s=>s[0]):[pref])){const left=cap(k)-used(d,k,t);if(left>=p&&left>room){best=k;room=left}}return best};
+const metaSt=y=>y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
+const mStat=m=>m.blocked?'not sent: '+String(m.blocked).toLowerCase():m.skipped?'not sent: '+String(m.skipped).toLowerCase():m.st==='failed'?'not sent: '+String(m.error||'failed').toLowerCase():m.st==='read'?'read on WhatsApp':m.st==='delivered'?'delivered on WhatsApp':m.st==='sent'?'sent on WhatsApp':m.st==='sending'?'sending on WhatsApp':(m.st==='waiting'||m.pending)?(m.note?String(m.note).toLowerCase():'waiting to send on WhatsApp'):m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team';
+async function waCall(a){const {data}=await sb.auth.getSession();const t=data&&data.session&&data.session.access_token;if(!t)return {error:'Sign in again.'};try{const r=await fetch(SB_URL+'/functions/v1/whatsapp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(a)});return await r.json()}catch(e){return {error:'Could not reach WhatsApp.'}}}
 const tplOf=k=>{const t=S.tpl[k]||{};return{...DEF_TPL[k],...Object.fromEntries(Object.entries(t).filter(([,v])=>v!=null)),updatedAt:t.updatedAt||t.updated_at}};
 const vars=r=>({seating:rng(r.time),name:String(r.name||'').trim().split(/\s+/)[0],party:`${r.party} ${Number(r.party)===1?'guest':'guests'}`,date:fd(r.date),time:ft(r.time),section:secName(r.section),occasion:occ(r)?occ(r).toLowerCase():'evening'});
 const fill=(body,r)=>String(body).replace(/\{\{(\w+)\}\}/g,(m,k)=>vars(r)[k]??m);
@@ -934,7 +937,7 @@ ${S.ai?`<div class="aibox"><div class="row"><button type="button" class="btn pat
 <h3>Touch points</h3>
 ${tpHTML(r,null)}
 <h3>WhatsApp</h3>
-<div class="thread">${(r.messages||[]).map(m=>`<div class="bubble">${esc(m.t||(DEF_TPL[m.k]?fill(tplOf(m.k).body,r):''))}<small>${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')} · ${when(m.at)} · ${m.blocked?'not sent: '+esc(String(m.blocked).toLowerCase()):m.pending?'waiting to send on WhatsApp':m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team'}</small></div>`).join('')||'<p class="sm">No messages yet.</p>'}</div>
+<div class="thread">${(r.messages||[]).map(m=>`<div class="bubble">${esc(m.t||(DEF_TPL[m.k]?fill(tplOf(m.k).body,r):''))}<small>${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')} · ${when(m.at)} · ${esc(mStat(m))}</small></div>`).join('')||'<p class="sm">No messages yet.</p>'}</div>
 ${r.phone&&gOf(r).messages_off?'<p class="sm" style="margin-top:10px"><b>No WhatsApp.</b> This guest asked us not to message them. If they ask again, change it on their profile.</p>':''}${r.phone&&!gOf(r).messages_off?`<p class="sm" style="margin-top:10px">These buttons open WhatsApp on your phone with the message filled in, for testing. In production the system sends them itself.</p>
 <div class="sendrow">${['confirm','remind','thanks'].map(k=>`<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(waLink(r,fill(tplOf(k).body,r)))}" data-send="${k}">${esc(tplOf(k).label)}</a>`).join('')}</div>
 ${S.ai?`<div class="aibox"><div class="f2" style="align-items:end"><label for="e-purpose" style="margin:0">Personal message<select id="e-purpose"><option value="confirm">Booking confirmed</option><option value="remind">Reminder</option><option value="thanks">Thank you</option>${gOf(r).marketing?'<option value="comeback">Come back</option>':''}</select></label><button type="button" class="btn pat small" data-act="draft" style="min-height:44px">Draft with AI</button></div><p class="aihint">The AI reads this guest's visits, dietary needs and notes, and drafts into the box below for you to check before sending.</p></div>`:''}
@@ -1038,16 +1041,17 @@ function exportText(d){const g=d.guest||{},L=[];const line=(a,b)=>L.push(a+': '+
 
 function rMsgs(){
   const k=S.tk,t=tplOf(k),busy=document.activeElement===$('#tbody');
-  $('#tlist').innerHTML=TK.map(x=>{const y=tplOf(x);return `<button type="button" class="item${x===k?' on':''}" data-tpl="${x}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(y.label)}</b><small>${esc(y.cat)} · ${esc(x==='remind'?`Sent ${S.set.remind} hours before the table`:y.when)}</small></span><span class="pill ${y.status==='pending'?'st-pending':'st-ok'}">${y.status==='pending'?'Awaiting Meta':'Approved'}</span></button>`}).join('');
+  $('#tlist').innerHTML=TK.map(x=>{const y=tplOf(x);return `<button type="button" class="item${x===k?' on':''}" data-tpl="${x}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(y.label)}</b><small>${esc(y.cat)} · ${esc(x==='remind'?`Sent ${S.set.remind} hours before the table`:y.when)}</small></span><span class="pill ${metaSt(y)[0]}">${metaSt(y)[1]}</span></button>`}).join('');
   if(!busy){$('#tname').textContent=t.label;$('#tmeta').textContent=`${t.cat} template · ${k==='remind'?`Sent ${S.set.remind} hours before the table`:t.when}`;$('#tbody').value=t.body;
-    $('#tstat').innerHTML=`<span class="pill ${t.status==='pending'?'st-pending':'st-ok'}">${t.status==='pending'?'Awaiting Meta':'Approved'}</span>`;
+    $('#tstat').innerHTML=`<span class="pill ${metaSt(t)[0]}">${metaSt(t)[1]}</span>`;
     $('#tvars').innerHTML=['name','party','date','seating','time','section','occasion'].map(v=>`<button type="button" class="var" data-var="${v}">{{${v}}}</button>`).join('');
-    $('#tapprove').hidden=t.status!=='pending';
+    $('#tapprove').hidden=true;
     $('#tedit').textContent=S.canEdit?(t.updatedAt?`Last edited ${when(t.updatedAt)}.`:'Original wording.'):'Only editors of this page can change templates.';
+    if(t.meta_status==='REJECTED'&&t.meta_reason)$('#tedit').textContent+=' Meta said: '+t.meta_reason+'.';
     $('#tsave').disabled=$('#treset').disabled=!S.canEdit}
   prev();
   const log=S.res.flatMap(r=>(r.messages||[]).map(m=>({...m,who:r.name}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30);
-  $('#mlog').innerHTML=log.length?log.map(m=>`<tr><td data-l="When" class="nw">${when(m.at)}</td><td data-l="Guest">${esc(m.who)}</td><td data-l="Message">${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')}</td><td data-l="Sent">${m.by==='auto'?'Automatic':m.by==='ai'?'AI draft, by the team':'By the team'}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">No messages yet.</td></tr>'}
+  $('#mlog').innerHTML=log.length?log.map(m=>`<tr><td data-l="When" class="nw">${when(m.at)}</td><td data-l="Guest">${esc(m.who)}</td><td data-l="Message">${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')}</td><td data-l="Sent">${esc(mStat(m).replace(/^./,c=>c.toUpperCase()))}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">No messages yet.</td></tr>'}
 function prev(){
   const body=$('#tbody').value,r=[...S.res].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0]||{name:'Ananya Rao',party:4,date:today(),time:'20:00',section:'lounge',occasion:'Birthday'};
   $('#tprev').textContent=fill(body,r);
@@ -1171,7 +1175,11 @@ async function saveTpl(body,status){
   if(!body)return toast('The wording cannot be empty.');
   const doc={label:tplOf(S.tk).label,cat:tplOf(S.tk).cat,when:DEF_TPL[S.tk].when,body,status,updatedAt:new Date().toISOString()};
   const {error}=await sb.from('templates').upsert({key:S.tk,label:doc.label,cat:doc.cat,when:doc.when,body:doc.body,status:doc.status,updated_at:doc.updatedAt});if(error)return toast('Only admins can change message wording.');S.tpl[S.tk]=doc;
-  settle();rMsgs();toast(status==='pending'?'Saved. In production this goes to Meta; the approved version keeps sending until it is approved.':'Marked approved. New bookings now use this wording.')}
+  settle();rMsgs();
+  if(status!=='pending')return toast('Saved.');
+  toast('Saved. Sending it to Meta for review…');
+  const r=await waCall({action:'templates',key:S.tk});const x=(r.results||[])[0]||{};
+  toast(r.error?'Saved, but not sent to Meta: '+r.error:x.error?'Saved, but Meta refused it: '+x.error:'Sent to Meta for review. Messages of this kind wait until Meta approves it, usually within minutes.')}
 
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){S.q=e.target.value;rList(dayRes(S.date).sort((a,b)=>mins(a.time)-mins(b.time)))}
@@ -1304,7 +1312,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-07-f';
+const APPV='brine-2026-12-12-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
