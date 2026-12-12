@@ -394,7 +394,7 @@ td.nw{white-space:nowrap}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:.5px dotted rgba(246,239,237,.22)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--dim);flex:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding-top:3px}}
 </style>
 <section id="v-messages" class="view" hidden>
-<div class="ghead"><span class="lab dim">WhatsApp</span><h1 style="margin-top:8px">Guest messages</h1><p>Each message a guest gets is a template with blanks filled from the booking. Edit the wording here; in production the new version goes to Meta for approval, and the approved one keeps sending until then.</p></div>
+<div class="ghead"><span class="lab dim">WhatsApp</span><h1 style="margin-top:8px">Guest messages</h1><p>Each message a guest gets is a template with blanks filled from the booking. Edit the wording here and it goes to Meta for approval. Until Meta approves the new version, messages of that kind wait, usually only a few minutes.</p></div>
 <div class="mgrid">
 <div id="tlist"></div>
 <div class="paper">
@@ -1312,7 +1312,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-12-a';
+const APPV='brine-2026-12-12-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
