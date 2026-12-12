@@ -1342,6 +1342,7 @@ async function onSession(session){
   if(!data||!data.staff){S.staff=false;document.body.classList.remove('staff');al.hidden=false;al.textContent=`Signed in as ${email}, which is not on the team list · Sign out`;await loadPublic();route();return}
   S.staff=true;S.canEdit=!!data.admin;S.email=String(email).toLowerCase();S.role=data.role||'host';S.foh=['host','manager','admin'].includes(S.role);document.body.classList.add('staff');setNav();
   al.hidden=!TEAM;al.textContent=`Signed in as ${email} · Sign out`;
+  if(TEAM&&!views().includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#'+views()[0]);route();
   S.ai=async(prompt,opts)=>{const {data:out,error}=await sb.functions.invoke('ai',{body:{prompt}});if(error||!out||out.error)throw new Error((out&&out.error)||'The AI is not switched on yet.');opts&&opts.onText&&opts.onText({text:out.text});return{text:out.text}};
   await loadStaff();loadWA();if(S.foh&&!S.wachan)S.wachan=sb.channel('brine-wa').on('postgres_changes',{event:'*',schema:'public',table:'wa_messages'},p=>waUpsert(p.new)).subscribe();sb.rpc('audit',{a:'sign_in'}).then(()=>{},()=>{});
   if(!S.chan)S.chan=sb.channel('brine').on('postgres_changes',{event:'*',schema:'public',table:'reservations'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guests'},reload).on('postgres_changes',{event:'*',schema:'public',table:'templates'},reload).on('postgres_changes',{event:'*',schema:'public',table:'settings'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guest_notes'},reload).on('postgres_changes',{event:'*',schema:'public',table:'touchpoints'},reload).subscribe();
@@ -1355,7 +1356,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-12-c';
+const APPV='brine-2026-12-12-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
