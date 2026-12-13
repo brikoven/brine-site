@@ -426,6 +426,46 @@ td.nw{white-space:nowrap}
 <div class="tbl"><table class="stack"><thead><tr><th>When</th><th>Guest</th><th>Message</th><th>Sent</th></tr></thead><tbody id="mlog"></tbody></table></div>
 </section>
 
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:28px;align-items:start;margin-top:8px}
+.cgrid .paper h2{font-size:26px;margin:0}
+.paper h3.ch{margin:18px 0 8px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding-top:14px;border-top:.5px dashed #231F20}
+.ccount{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0;border-top:.5px solid rgba(35,31,32,.35);border-bottom:.5px solid rgba(35,31,32,.35);margin:6px 0 4px}
+.ccount div{padding:10px 10px 10px 0}
+.ccount b{display:block;font-weight:400;font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ccount span{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pmute)}
+.cnote{font-size:14px;color:var(--pmute);margin:6px 0 0}
+.cchk{flex-direction:row!important;align-items:center;gap:10px!important;text-transform:none!important;letter-spacing:0!important;font-family:var(--serif)!important;font-size:15px!important;font-weight:400!important}
+.cchk input{width:20px!important;min-height:20px!important;height:20px;flex:none;-webkit-appearance:checkbox!important;appearance:auto!important;accent-color:#16130F;padding:0!important}
+@media(min-width:901px){body.team.staff .top{grid-template-columns:minmax(0,1fr) auto auto}body.team .top nav{gap:8px}body.team .conn{width:10px}}
+.cres{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cres th,.cres td{padding:8px 6px;border-bottom:.5px dotted rgba(35,31,32,.35);text-align:right;color:#16130F}
+.cres th:first-child,.cres td:first-child{text-align:left}
+.cres th{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--pmute)}
+.ctpl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:.5px dotted rgba(246,239,237,.22)}
+.ctpl p{margin:6px 0 0;white-space:pre-wrap;color:var(--dim);font-size:15px;line-height:1.45}
+.cwrite{max-width:860px;margin-top:16px}
+.crules{max-width:860px;margin-top:16px}
+#v-campaigns .bubble small{display:block;color:#5a6b55;font-size:12px;margin-top:6px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-campaigns" class="view" hidden>
+<div class="ghead"><span class="lab dim">WhatsApp · +91 99015 79587</span><h1 style="margin-top:8px">News</h1><p>Guests who asked for Brine's news on WhatsApp. Write a message, choose who gets it, and a second person approves it before anything goes out. Nobody gets more than the monthly limit, nothing is sent outside 10am to 9pm, and a guest who replies STOP is taken off at once.</p></div>
+<div class="figs" id="cfigs"></div>
+<div class="cgrid">
+<div><div class="lhead"><h2>Campaigns</h2><button class="btn small" type="button" data-c="new">New campaign</button></div><div id="clist"></div></div>
+<div class="paper" id="cedit"></div>
+</div>
+<h2 style="font-size:28px;margin-top:44px">Messages</h2>
+<p class="dim" style="max-width:70ch;margin:0">Every news message is a template that Meta approves first, usually within an hour. Only approved messages can go out. Use {{name}} for the guest's first name.</p>
+<div id="ctpls"></div>
+<form class="paper cwrite" id="cwrite" autocomplete="off"></form>
+<h2 style="font-size:28px;margin-top:44px">The list</h2>
+<p class="dim" style="max-width:70ch;margin:0" id="clisthead"></p>
+<div class="tbl"><table class="stack"><thead><tr><th>Guest</th><th>Number</th><th>Joined</th><th>How</th><th>Visits</th><th>Last visit</th><th>News, last 30 days</th></tr></thead><tbody id="cpeople"></tbody></table></div>
+<form class="paper crules" id="crules" autocomplete="off"></form>
+</section>
+
 <section id="v-guests" class="view" hidden>
 <div class="ghead"><span class="lab dim">Guests</span><h1 style="margin-top:8px">Who comes to Brine</h1><p>Every guest is remembered by their WhatsApp number: visits, occasions, dietary needs and the team's notes. Tap a name to open the profile: correct the name, number or email, record consent, or handle a request to see or erase their data.</p></div>
 <div class="lhead" style="margin-top:24px"><input id="gq" type="search" placeholder="Search name or number" aria-label="Search guests"></div>
@@ -732,9 +772,9 @@ async function putRes(r){
   const i=S.res.findIndex(x=>x.id===r.id);if(i<0)S.res.push(r);else S.res[i]=r;render();return true}
 
 function render(){
-  const BV=S.route==='kitchen'||S.route==='bar';for(const v of['book','login','dashboard','inbox','guests','messages','settings','brief','reports','privacy','data'])$('#v-'+v).hidden=v==='brief'?!BV:v!==S.route;
+  const BV=S.route==='kitchen'||S.route==='bar';for(const v of['book','login','dashboard','inbox','guests','messages','campaigns','settings','brief','reports','privacy','data'])$('#v-'+v).hidden=v==='brief'?!BV:v!==S.route;
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'));
-  if(S.route==='book')rBook();else if(S.route==='dashboard')rDash();else if(S.route==='messages')rMsgs();else if(S.route==='inbox')rInbox();else if(S.route==='guests')rGuests();else if(BV)rBrief(S.route);else if(S.route==='reports')rReports();else if(S.route==='privacy')rNotice();else if(S.route==='data')rData();else rSet()}
+  if(S.route==='book')rBook();else if(S.route==='dashboard')rDash();else if(S.route==='messages')rMsgs();else if(S.route==='campaigns')rCamp();else if(S.route==='inbox')rInbox();else if(S.route==='guests')rGuests();else if(BV)rBrief(S.route);else if(S.route==='reports')rReports();else if(S.route==='privacy')rNotice();else if(S.route==='data')rData();else rSet()}
 
 
 const TEAMS={research:'Research',foh:'Front of house',kitchen:'Kitchen',bar:'Bar'};
@@ -1306,9 +1346,135 @@ document.addEventListener('submit',async e=>{
     settle();S.set={...DEF_SET,...doc};rSet();toast('Settings saved. Guest booking now uses them.')}
 });
 
-const STAFF_V=['dashboard','inbox','guests','kitchen','bar','reports','messages','data','settings'];
+// ---------- News: the opt-in list, campaigns, two-person approval, results ----------
+const C={list:[],tpls:[],people:[],cfg:null,res:{},sel:null,form:null,aud:null,audT:null,loaded:0,busy:false,timer:null};
+const CST={draft:['','Draft'],submitted:['st-pending','Waiting for approval'],approved:['st-ok','Approved, sending soon'],sending:['st-ok','Sending'],sent:['st-completed','Sent'],rejected:['st-pending','Sent back'],cancelled:['st-cancelled','Cancelled']};
+const CSRC=[['','Anyone on the list'],['website link','Joined from the website link'],['Booking page','Ticked the box when booking online'],['Told the team','Told the team']];
+const DAYS=[['','Any time'],['30','Last 30 days'],['60','Last 60 days'],['90','Last 90 days'],['180','Last 6 months']];
+const AWAY=[['','Don’t filter'],['30','More than 30 days ago'],['60','More than 60 days ago'],['90','More than 90 days ago'],['180','More than 6 months ago']];
+async function cpCall(a){const {data}=await sb.auth.getSession();const t=data&&data.session&&data.session.access_token;if(!t)return {error:'Sign in again.'};try{const r=await fetch(SB_URL+'/functions/v1/campaigns',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(a)});return await r.json()}catch(e){return {error:'Could not reach the server.'}}}
+const cErr=e=>String((e&&e.message)||e||'Something went wrong').replace(/^.*?exception:\s*/i,'');
+async function loadCamp(){
+  const [a,b,c,d]=await Promise.all([sb.from('campaigns').select('*').order('created_at',{ascending:false}),sb.from('campaign_templates').select('*').order('created_at',{ascending:false}),sb.rpc('news_list'),sb.from('campaign_config').select('*').eq('id',1).maybeSingle()]);
+  if(a.error){$('#clist').innerHTML=`<p class="empty">${esc(a.error.message)}</p>`;return}
+  C.list=a.data||[];C.tpls=b.data||[];C.people=c.data||[];C.cfg=d.data||{cap:2,cap_days:30,rate:null};C.loaded=Date.now();
+  await Promise.all(C.list.filter(x=>['approved','sending','sent','cancelled'].includes(x.status)&&x.decided_at).slice(0,12).map(async x=>{const {data}=await sb.rpc('campaign_results',{cid:x.id});C.res[x.id]=data||{}}));
+  if(C.sel&&!C.list.find(x=>x.id===C.sel))C.sel=null;
+  if(!C.sel&&!C.form&&C.list.length)C.sel=C.list[0].id;
+  rCamp()}
+const tplBy=k=>C.tpls.find(t=>t.key===k);
+const tplSt=t=>!t?['st-pending','No message']:t.meta_status==='APPROVED'?['st-ok','Approved by Meta']:t.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:['st-pending','Awaiting Meta'];
+const firstName=()=>'Asha';
+const fillName=b=>String(b||'').replace(/\{\{\s*name\s*\}\}/g,firstName());
+const money=n=>'₹'+(n<100?Number(n).toFixed(2):Math.round(n).toLocaleString('en-IN'));
+function campForm(x){x=x||{};const a=x.audience||{};return{id:x.id||null,name:x.name||'',tpl:x.tpl||'',min_visits:a.min_visits??'',visited_within:a.visited_within??'',not_since:a.not_since??'',min_spend:a.min_spend??'',source:a.source??'',skip_upcoming:a.skip_upcoming??true,holdout:x.holdout??10,send_at:x.send_at?new Date(x.send_at):null}}
+const audOf=f=>({min_visits:f.min_visits===''?null:Number(f.min_visits),visited_within:f.visited_within||null,not_since:f.not_since||null,min_spend:f.min_spend===''?null:Number(f.min_spend),source:f.source||'',skip_upcoming:!!f.skip_upcoming});
+function audDesc(a){const p=[];if(a.min_visits)p.push(`${a.min_visits}+ visits`);if(a.visited_within)p.push(`visited in the last ${a.visited_within} days`);if(a.not_since)p.push(`not back for ${a.not_since}+ days`);if(a.min_spend)p.push(`spent ${money(a.min_spend)}+`);if(a.source){const s=CSRC.find(x=>x[0]===a.source);p.push(s?s[1].toLowerCase():a.source)}if(a.skip_upcoming!==false)p.push('no booking coming up');return p.length?'Everyone on the list who has '+p.join(', '):'Everyone on the list'}
+function countAud(){clearTimeout(C.audT);C.audT=setTimeout(async()=>{if(!C.form)return;const {data,error}=await sb.rpc('campaign_audience',{f:audOf(C.form)});C.aud=error?{error:cErr(error)}:data;rCount()},250)}
+function rCount(){const el=$('#ccount');if(!el||!C.form)return;const a=C.aud;if(!a){el.innerHTML='<p class="cnote">Counting…</p>';return}if(a.error){el.innerHTML=`<p class="warnp">${esc(a.error)}</p>`;return}
+  const h=Math.max(0,Math.min(50,Number(C.form.holdout)||0)),send=Math.round(a.eligible*(100-h)/100),held=a.eligible-send,rate=Number(C.cfg&&C.cfg.rate);
+  el.innerHTML=`<div class="ccount"><div><b>${a.eligible}</b><span>Will be picked</span></div><div><b>${send}</b><span>Get the message</span></div><div><b>${held}</b><span>Held back</span></div><div><b>${rate?money(send*rate):'—'}</b><span>Meta's charge</span></div></div>
+  <p class="cnote">${a.matching} of ${a.opted_in} on the list match.${a.upcoming&&C.form.skip_upcoming?` ${a.upcoming} skipped because they have a booking coming up.`:''}${a.capped?` ${a.capped} skipped because they already had ${a.cap} in ${a.cap_days} days.`:''}${rate?'':' Set Meta’s rate below the list to see the cost.'} The held-back group gets nothing, so you can see how many of them book anyway.</p>`}
+function rCampList(){
+  $('#clist').innerHTML=C.list.length?C.list.map(x=>{const s=CST[x.status]||['',x.status];const sub=x.status==='sent'?`Sent ${when(x.finished_at||x.send_at)}`:x.status==='approved'||x.status==='sending'?`From ${when(x.send_at)}`:x.status==='submitted'?`Sent for approval by ${esc((x.submitted_by||'').split('@')[0])}`:`Started ${when(x.created_at)}`;
+    return `<button type="button" class="item${x.id===C.sel&&!C.form?' on':''}" data-csel="${x.id}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(x.name)}</b><small>${sub}</small></span><span class="pill ${s[0]}">${s[1]}</span></button>`}).join(''):'<p class="empty">No campaigns yet. Start with New campaign.</p>'}
+function resTable(x){const r=C.res[x.id]||{},s=r.send||{},h=r.holdout||{};const pc=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+  const rows=[['Picked',s.n||0,h.n||0],['Sent',s.sent||0,'—'],['Delivered',s.delivered||0,'—'],['Read',s.read||0,'—'],['Replied',s.replied||0,h.replied||0],['Booked within 14 days',`${s.booked||0} · ${pc(s.booked||0,s.sent||0)}`,`${h.booked||0} · ${pc(h.booked||0,h.n||0)}`],['Replied STOP',s.stopped||0,'—'],['Not sent',(s.failed||0)+(s.skipped||0),'—']];
+  const lift=(s.sent&&h.n)?(100*(s.booked||0)/s.sent)-(100*(h.booked||0)/h.n):null;
+  return `<table class="cres"><thead><tr><th></th><th>Got it</th><th>Held back</th></tr></thead><tbody>${rows.map(([l,a,b])=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+  <p class="cnote">${lift==null?'Booking results build up over the 14 days after sending.':lift>0?`${Math.round(lift)} more bookings per 100 guests than the held-back group. That gap is what the message caused.`:'No more bookings than the held-back group so far. The message didn’t change behaviour yet.'}${s.waiting?` ${s.waiting} still waiting to send.`:''}${s.failed?' Open the message log in the Inbox for why some failed.':''}</p>`}
+function rCampEdit(){
+  const el=$('#cedit');if(el.contains(document.activeElement)&&C.form)return;
+  if(C.form){const f=C.form,ok=C.tpls.filter(t=>t.meta_status!=='REJECTED'),t=tplBy(f.tpl),cur=C.list.find(x=>x.id===f.id),dt=f.send_at?new Date(f.send_at.getTime()-f.send_at.getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
+    el.innerHTML=`<div class="dt-h"><h2>${f.id?'Edit campaign':'New campaign'}</h2>${cur&&cur.status==='rejected'?'<span class="pill st-pending">Sent back</span>':''}</div>
+    ${cur&&cur.status==='rejected'&&cur.decision_note?`<p class="warnp">Sent back by ${esc(cur.decided_by.split('@')[0])}: ${esc(cur.decision_note)}</p>`:''}
+    <form id="cform" autocomplete="off">
+    <label for="cf-name" style="margin-top:14px">Campaign name<input id="cf-name" name="name" value="${esc(f.name)}" placeholder="e.g. Christmas lunch, regulars" maxlength="120"></label>
+    <label for="cf-tpl">Message<select id="cf-tpl" name="tpl"><option value="">Pick a message</option>${ok.map(t=>`<option value="${esc(t.key)}"${t.key===f.tpl?' selected':''}>${esc(t.label)}${t.meta_status==='APPROVED'?'':' (awaiting Meta)'}</option>`).join('')}</select></label>
+    ${t?`<div class="phone"><div class="bubble">${esc(fillName(t.body))}<small>Reply STOP to stop news from Brine</small></div></div>`:`<p class="cnote">${C.tpls.length?'Pick one of the messages written below.':'Write a message under Messages below first; Meta approves it before it can be sent.'}</p>`}
+    <h3 class="ch">Who gets it</h3>
+    <div class="f2"><label for="cf-mv">Visits at least<input id="cf-mv" name="min_visits" type="number" min="0" max="50" value="${esc(f.min_visits)}" placeholder="0"></label>
+    <label for="cf-ms">Spent at least (₹)<input id="cf-ms" name="min_spend" type="number" min="0" step="500" value="${esc(f.min_spend)}" placeholder="0"></label>
+    <label for="cf-vw">Last visit<select id="cf-vw" name="visited_within">${opts(DAYS,f.visited_within)}</select></label>
+    <label for="cf-ns">Last visit was<select id="cf-ns" name="not_since">${opts(AWAY,f.not_since)}</select></label></div>
+    <label for="cf-src">How they joined<select id="cf-src" name="source">${opts(CSRC,f.source)}</select></label>
+    <label class="cchk" for="cf-up"><input id="cf-up" name="skip_upcoming" type="checkbox"${f.skip_upcoming?' checked':''}>Skip guests who already have a booking coming up</label>
+    <div id="ccount"></div>
+    <h3 class="ch">Sending</h3>
+    <div class="f2"><label for="cf-ho">Hold back, to measure (%)<input id="cf-ho" name="holdout" type="number" min="0" max="50" value="${esc(f.holdout)}"></label>
+    <label for="cf-at">Send from<input id="cf-at" name="send_at" type="datetime-local" value="${dt}"></label></div>
+    <p class="cnote">Leave Send from empty to start as soon as it's approved. Messages only go out between 10am and 9pm; anything left waits for the next morning.</p>
+    <div class="row"><button class="btn" type="button" data-c="submit">Send for approval</button><button class="btn ghost" type="button" data-c="save">Save draft</button><button class="btn ghost" type="button" data-c="close">Close</button>${f.id?'<button class="btn ghost" type="button" data-c="cancel">Delete draft</button>':''}</div>
+    </form>`;rCount();countAud();return}
+  const x=C.list.find(y=>y.id===C.sel);
+  if(!x){el.innerHTML=`<h2>Start a campaign</h2><p class="sm" style="margin-top:10px">${C.people.length} guests are on the news list. A campaign picks some of them, sends one approved message, and keeps back a small group so you can see whether the message brought anyone in.</p><div class="row"><button class="btn" type="button" data-c="new">New campaign</button></div>`;return}
+  const t=tplBy(x.tpl),s=CST[x.status]||['',x.status],me=S.email,canDecide=x.status==='submitted'&&S.canEdit&&me!==x.submitted_by;
+  el.innerHTML=`<div class="dt-h"><h2>${esc(x.name)}</h2><span class="pill ${s[0]}">${s[1]}</span></div>
+  <p class="sm">${esc(audDesc(x.audience||{}))}. ${x.holdout}% held back.${x.size_at_submit!=null?` ${x.size_at_submit} picked when it was sent for approval.`:''}</p>
+  ${t?`<div class="phone"><div class="bubble">${esc(fillName(t.body))}<small>Reply STOP to stop news from Brine</small></div></div>`:''}
+  ${x.status==='submitted'?`<h3 class="ch">Approval</h3><p class="sm">Sent for approval by ${esc(x.submitted_by)} ${when(x.submitted_at)}. ${t&&t.meta_status!=='APPROVED'?'Meta hasn’t approved the message yet, so it can’t be approved here yet. ':''}${canDecide?'':(me===x.submitted_by?'A manager or admin with a different login has to approve it.':S.canEdit?'':'A manager or admin approves it.')}</p>
+    ${canDecide?`<label for="cd-note" style="margin-top:12px">Note (needed to send it back)<textarea id="cd-note" rows="2" maxlength="500"></textarea></label><div class="row"><button class="btn" type="button" data-c="approve"${t&&t.meta_status==='APPROVED'?'':' disabled'}>Approve and send</button><button class="btn ghost" type="button" data-c="reject">Send back</button></div>`:''}
+    <div class="row"><button class="btn ghost" type="button" data-c="edit">Change it</button><button class="btn ghost" type="button" data-c="cancel">Cancel campaign</button></div>`:''}
+  ${['draft','rejected'].includes(x.status)?`${x.status==='rejected'&&x.decision_note?`<p class="warnp">Sent back by ${esc(x.decided_by.split('@')[0])}: ${esc(x.decision_note)}</p>`:''}<div class="row"><button class="btn" type="button" data-c="edit">Open draft</button><button class="btn ghost" type="button" data-c="cancel">Delete draft</button></div>`:''}
+  ${['approved','sending','sent'].includes(x.status)?`<h3 class="ch">Results</h3><p class="sm">Approved by ${esc(x.decided_by)} ${when(x.decided_at)}${x.status==='sent'?`, finished ${when(x.finished_at)}`:''}.</p>${resTable(x)}${x.status!=='sent'?'<div class="row"><button class="btn ghost" type="button" data-c="cancel">Stop sending</button></div>':''}`:''}
+  ${x.status==='cancelled'?`<p class="sm">Cancelled ${when(x.finished_at)}.</p>${C.res[x.id]&&C.res[x.id].send?resTable(x):''}`:''}`}
+function rTpls(){
+  $('#ctpls').innerHTML=C.tpls.length?C.tpls.map(t=>{const s=tplSt(t);return `<div class="ctpl"><div><b style="font-weight:400;font-size:18px">${esc(t.label)}</b><p>${esc(t.body)}</p>${t.meta_reason?`<p class="warnp">${esc(t.meta_reason)}</p>`:''}</div><div style="text-align:right"><span class="pill ${s[0]}">${s[1]}</span>${t.meta_status!=='APPROVED'&&t.meta_status!=='REJECTED'?`<div><button class="btn ghost small" type="button" data-c="refresh" data-k="${esc(t.key)}" style="margin-top:10px;color:var(--ink);border-color:var(--rule)">Check now</button></div>`:''}</div></div>`}).join(''):'<p class="empty">No news messages yet.</p>';
+  const w=$('#cwrite');if(w.contains(document.activeElement))return;
+  w.innerHTML=`<h2 style="font-size:24px;margin:0">Write a new message</h2>
+  <label for="cw-l" style="margin-top:14px">Name it, for the team<input id="cw-l" name="label" maxlength="80" placeholder="e.g. AYA night"></label>
+  <label for="cw-b">Message<textarea id="cw-b" name="body" rows="6" maxlength="900" placeholder="Hi {{name}}, ..."></textarea></label>
+  <div class="vars"><button type="button" class="var" data-c="ins">{{name}}</button></div>
+  <div class="phone"><div class="bubble" id="cw-p">Hi Asha, …<small>Reply STOP to stop news from Brine</small></div></div>
+  <p class="cnote">Keep it to one clear reason to come: an event, a new dish, a date. Meta adds the STOP line. It reviews every message and can refuse ones that read like spam.</p>
+  <div class="row"><button class="btn" type="button" data-c="tpl">Submit to Meta</button></div>`}
+function rPeople(){
+  const n=C.people.length,wk=C.people.filter(p=>p.joined&&Date.now()-Date.parse(p.joined)<7*864e5).length,web=C.people.filter(p=>/website link/i.test(p.src||'')).length;
+  $('#clisthead').textContent=`${n} ${n===1?'guest':'guests'} can get news. Numbers are partly hidden here; the full record is in Guests.`;
+  $('#cpeople').innerHTML=n?C.people.map(p=>`<tr><td data-l="Guest">${esc(p.name||'(no name)')}</td><td data-l="Number" class="nw">${esc(p.phone)}</td><td data-l="Joined" class="nw">${p.joined?when(p.joined):''}</td><td data-l="How">${esc(p.src||'')}</td><td data-l="Visits">${p.visits||0}</td><td data-l="Last visit" class="nw">${p.last_visit?fd(p.last_visit):''}</td><td data-l="News, last 30 days">${p.recent||0}${p.upcoming?' · booked':''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Nobody yet. Guests join from the website’s Events on WhatsApp link, or by ticking the news box when they book.</td></tr>';
+  const monthSent=C.list.filter(x=>x.decided_at&&Date.now()-Date.parse(x.decided_at)<30*864e5).reduce((a,x)=>a+((C.res[x.id]&&C.res[x.id].send&&C.res[x.id].send.sent)||0),0);
+  $('#cfigs').innerHTML=[[n,'On the list'],[wk,'Joined this week'],[web,'From the website'],[C.list.filter(x=>x.status==='submitted').length,'Waiting for approval'],[monthSent,'Sent, last 30 days']].map(([v,l])=>`<div class="fig1"><b>${v}</b><span>${l}</span></div>`).join('')}
+function rRules(){
+  const r=$('#crules');if(r.contains(document.activeElement))return;const c=C.cfg||{};
+  r.innerHTML=`<h2 style="font-size:24px;margin:0">Rules</h2><p class="sm" style="margin:6px 0 14px">${S.canEdit?'Managers and admins can change these.':'Only a manager or admin can change these.'}</p>
+  <div class="f3"><label for="cr-cap">Most news per guest<input id="cr-cap" name="cap" type="number" min="1" max="8" value="${esc(c.cap??2)}"${S.canEdit?'':' disabled'}></label>
+  <label for="cr-days">In this many days<input id="cr-days" name="cap_days" type="number" min="7" max="90" value="${esc(c.cap_days??30)}"${S.canEdit?'':' disabled'}></label>
+  <label for="cr-rate">Meta's rate per message (₹)<input id="cr-rate" name="rate" type="number" min="0" step="0.01" value="${esc(c.rate??'')}" placeholder="See WhatsApp Manager"${S.canEdit?'':' disabled'}></label></div>
+  <p class="cnote">Meta charges for each marketing message delivered; the current rate for India is in WhatsApp Manager under pricing. Messages go out between ${c.quiet_from??10}am and ${(c.quiet_to??21)-12}pm, India time. The WhatsApp kill switch stops campaigns too.</p>
+  ${S.canEdit?'<div class="row"><button class="btn ghost" type="button" data-c="rules">Save rules</button></div>':''}`}
+function rCamp(){
+  if(!C.loaded){$('#clist').innerHTML='<p class="empty">Loading…</p>';$('#cedit').innerHTML='';loadCamp();return}
+  rCampList();rCampEdit();rTpls();rPeople();rRules();
+  clearTimeout(C.timer);C.timer=setTimeout(()=>{if(S.route==='campaigns'&&!document.hidden&&!$('#v-campaigns').contains(document.activeElement))loadCamp()},30000)}
+function readForm(){const f=$('#cform');if(!f||!C.form)return;const v=n=>f.elements[n]?f.elements[n].value:'';
+  Object.assign(C.form,{name:v('name'),tpl:v('tpl'),min_visits:v('min_visits'),min_spend:v('min_spend'),visited_within:v('visited_within'),not_since:v('not_since'),source:v('source'),skip_upcoming:f.elements.skip_upcoming.checked,holdout:v('holdout'),send_at:v('send_at')?new Date(v('send_at')):null})}
+async function saveCamp(){readForm();const f=C.form;
+  const {data,error}=await sb.rpc('campaign_save',{c:{id:f.id,name:f.name,tpl:f.tpl,audience:audOf(f),holdout:Number(f.holdout)||0,send_at:f.send_at?f.send_at.toISOString():null}});
+  if(error){toast(cErr(error));return null}f.id=data.id;return data}
+document.addEventListener('input',e=>{if(e.target.closest('#cform')){readForm();if(['tpl'].includes(e.target.name)){settle();rCampEdit()}else{rCount();countAud()}}
+  if(e.target.id==='cw-b')$('#cw-p').innerHTML=esc(fillName(e.target.value)||'Hi Asha, …')+'<small>Reply STOP to stop news from Brine</small>'});
+document.addEventListener('change',e=>{if(e.target.closest('#cform')){readForm();if(e.target.name==='tpl'){settle();rCampEdit()}else{rCount();countAud()}}});
+document.addEventListener('click',async e=>{
+  const s=e.target.closest('[data-csel]');if(s){C.form=null;C.aud=null;C.sel=Number(s.dataset.csel);rCampList();rCampEdit();return}
+  const b=e.target.closest('#v-campaigns [data-c]');if(!b||C.busy)return;const c=b.dataset.c,x=C.list.find(y=>y.id===C.sel);
+  const run=async fn=>{C.busy=true;b.disabled=true;try{await fn()}finally{C.busy=false;b.disabled=false}};
+  if(c==='new'){C.form=campForm();C.aud=null;settle();rCampList();rCampEdit();$('#cedit').scrollIntoView({block:'nearest'});return}
+  if(c==='close'){C.form=null;settle();rCampList();rCampEdit();return}
+  if(c==='edit'&&x){C.form=campForm(x);C.aud=null;settle();rCampList();rCampEdit();return}
+  if(c==='ins'){const t=$('#cw-b');const p=t.selectionStart??t.value.length;t.value=t.value.slice(0,p)+'{{name}}'+t.value.slice(t.selectionEnd??p);t.focus();t.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(c==='save')return run(async()=>{const d=await saveCamp();if(d){toast('Draft saved.');C.sel=d.id;C.form=null;settle();await loadCamp()}});
+  if(c==='submit')return run(async()=>{const d=await saveCamp();if(!d)return;const {error}=await sb.rpc('campaign_submit',{cid:d.id});if(error){toast(cErr(error));return}toast('Sent for approval. A manager or admin with a different login approves it.');C.sel=d.id;C.form=null;settle();await loadCamp()});
+  if(c==='cancel'){const id=(C.form&&C.form.id)||(x&&x.id);if(!id){C.form=null;rCampEdit();return}return run(async()=>{const {error}=await sb.rpc('campaign_cancel',{cid:id});if(error){toast(cErr(error));return}toast('Cancelled. Nothing more will be sent.');C.form=null;settle();await loadCamp()})}
+  if(c==='approve'&&x)return run(async()=>{const note=($('#cd-note')||{}).value||'';const {error}=await sb.rpc('campaign_decide',{cid:x.id,ok:true,note});if(error){toast(cErr(error));return}toast('Approved. Sending starts within a minute, between 10am and 9pm.');await loadCamp()});
+  if(c==='reject'&&x)return run(async()=>{const note=($('#cd-note')||{}).value||'';const {error}=await sb.rpc('campaign_decide',{cid:x.id,ok:false,note});if(error){toast(cErr(error));return}toast('Sent back with your note.');await loadCamp()});
+  if(c==='tpl')return run(async()=>{const f=$('#cwrite');const r=await cpCall({action:'tpl_create',label:f.elements.label.value,body:f.elements.body.value});if(!r||r.error){toast((r&&r.error)||'Not sent.');return}toast('Sent to Meta. It usually approves within an hour; this page checks every few minutes.');settle();f.innerHTML='';await loadCamp()});
+  if(c==='refresh')return run(async()=>{const r=await cpCall({action:'tpl_refresh',key:b.dataset.k});if(r&&r.error)toast(r.error);await loadCamp()});
+  if(c==='rules')return run(async()=>{const f=$('#crules');const {data,error}=await sb.rpc('campaign_config_save',{c:{cap:f.elements.cap.value,cap_days:f.elements.cap_days.value,rate:f.elements.rate.value}});if(error){toast(cErr(error));return}C.cfg=data;settle();toast('Rules saved.');rRules();rCount()});
+});
+
+const STAFF_V=['dashboard','inbox','guests','kitchen','bar','reports','messages','campaigns','data','settings'];
 const views=()=>S.foh?STAFF_V:[S.role,'reports'];
-const NAVN={dashboard:'Team',inbox:'Inbox',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',data:'Privacy',settings:'Settings'};
+const NAVN={dashboard:'Team',inbox:'Inbox',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',campaigns:'News',data:'Privacy',settings:'Settings'};
 function setNav(){const sn=document.querySelector('.staffnav');const u=unreadAll();if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}${v==='inbox'&&u?`<b class="ubadge navn" aria-label="${u} unread">${u}</b>`:''}</a>`).join('');document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'))}
 const TEAM=/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search);
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
@@ -1356,7 +1522,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-12-d';
+const APPV='brine-2026-12-13-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
