@@ -635,8 +635,23 @@ body.team .conn{width:10px}
 <label for="lemail">Email<input id="lemail" name="lemail" type="email" autocomplete="username" required></label>
 <label for="lpass">Password<span class="pwrap"><input id="lpass" name="lpass" type="password" autocomplete="current-password" required><button type="button" class="pwtog" id="pwtog" aria-pressed="false" aria-label="Show password">Show</button></span></label>
 <button class="res wide" id="lsend">Sign in</button>
+<p class="sm" style="margin:14px 0 0"><button type="button" id="lforgot" class="pwlink">New to the team, or forgot your password?</button></p>
 </form>
 </section>
+<style>
+.pwlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pwset{position:fixed;inset:0;z-index:70;background:rgba(12,10,9,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.pwset[hidden]{display:none}
+.pwset form{width:min(460px,100%)}
+</style>
+<div class="pwset" id="pwset" hidden><form id="pwform" class="paper" novalidate>
+<div class="ptop lab"><span>Brine</span><span>Team</span></div>
+<h2>Choose your password</h2>
+<p class="sm" id="pwmsg" style="margin:0 0 16px">You'll use it with your email to sign in to the team app. At least 8 characters.</p>
+<label for="pw1">New password<input id="pw1" name="pw1" type="password" autocomplete="new-password" minlength="8" required></label>
+<label for="pw2">Type it again<input id="pw2" name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="res wide" id="pwsend">Save password</button>
+</form></div>
 
 <section id="v-settings" class="view" hidden>
 <div class="ghead"><span class="lab dim">Settings</span><h1 style="margin-top:8px">Seats and seatings</h1><p>Seats per section decide which seatings guests can book. Each seating is two hours, so a booking counts against its section for that seating.</p></div>
@@ -1514,15 +1529,35 @@ async function onSession(session){
   if(!S.chan)S.chan=sb.channel('brine').on('postgres_changes',{event:'*',schema:'public',table:'reservations'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guests'},reload).on('postgres_changes',{event:'*',schema:'public',table:'templates'},reload).on('postgres_changes',{event:'*',schema:'public',table:'settings'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guest_notes'},reload).on('postgres_changes',{event:'*',schema:'public',table:'touchpoints'},reload).subscribe();
   if(TEAM&&!views().includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#'+views()[0]);route()}
 document.addEventListener('click',async e=>{const a=e.target.closest('#authlink');if(a&&a.getAttribute('href')==='#signout'){e.preventDefault();await sb.auth.signOut();location.hash=''}});
+// Invite and password-reset links arrive with the session in the address. Take it, then ask for a password.
+const PW={need:false};
+async function takeLinkTokens(){
+  const raw=location.hash.slice(1);if(!/access_token=|error_description=/.test(raw))return;
+  if(!TEAM){location.replace('https://reservations.brine.kitchen/#'+raw);return new Promise(()=>{})}
+  const h=new URLSearchParams(raw);history.replaceState(null,'',location.pathname+location.search);
+  if(h.get('error_description')){setTimeout(()=>toast('That link has expired or was already used. Ask for a new one below.'),800);return}
+  const {error}=await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});
+  if(error){setTimeout(()=>toast('That link has expired. Ask for a new one below.'),800);return}
+  if(['invite','recovery','signup','magiclink'].includes(h.get('type')))PW.need=true}
+function showPw(){if(PW.need&&S.staff){$('#pwset').hidden=false;setTimeout(()=>$('#pw1').focus(),60)}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='pwform')return;e.preventDefault();e.stopImmediatePropagation();
+  const a=$('#pw1').value,b=$('#pw2').value;if(a.length<8)return toast('Use at least 8 characters.');if(a!==b)return toast('The two passwords don\u2019t match.');
+  const btn=$('#pwsend');btn.disabled=true;btn.textContent='Saving\u2026';const {error}=await sb.auth.updateUser({password:a});btn.disabled=false;btn.textContent='Save password';
+  if(error)return toast('Not saved: '+error.message);PW.need=false;$('#pwset').hidden=true;$('#pwform').reset();toast('Password saved. Use it with your email to sign in next time.')},true);
+document.addEventListener('click',async e=>{if(!e.target.closest('#lforgot'))return;const em=$('#lemail').value.trim();if(!em){toast('Type your team email above first.');$('#lemail').focus();return}
+  const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'brine-reset'}});
+  const {error}=await c.auth.resetPasswordForEmail(em,{redirectTo:'https://www.brine.kitchen/reserve.html?team'});
+  toast(error?(/rate|seconds/i.test(error.message)?'Too many emails just now. Try again in a little while.':'Not sent: '+error.message):'If that email is on the team, a link to set the password is on its way.')});
 async function boot(){
+  await takeLinkTokens();
   prefill();route();
   const {data}=TEAM?await sb.auth.getSession():{data:{session:null}};
   if(location.search.includes('code='))history.replaceState(null,'',location.pathname+location.hash);
-  await onSession(data.session);
-  if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
+  await onSession(data.session);showPw();
+  if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-13-a';
+const APPV='brine-2026-12-13-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
