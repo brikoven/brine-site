@@ -322,6 +322,7 @@ html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
 .ev-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#16130F 0 38%,transparent 42%);background-size:2.1cqw 2.1cqw;
   -webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%);mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%)}
 .ev-tbr>*:not(.ev-dots){position:relative}
+.ev-wide{grid-column:1 / span 2;min-height:22cqw}
 .ev-band{font-weight:700;font-size:23.6cqw;letter-spacing:-.08em;line-height:.78;margin:3.4cqw 0 2.6cqw -1cqw;white-space:nowrap}
 .ev-list{border-top:2px solid #16130F;padding-top:1.8cqw}
 .ev-lh{font-size:max(10px,2.5cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:1cqw !important}
@@ -600,22 +601,16 @@ fbq('track', 'PageView');
 <article class="ev" id="whats-on" aria-label="Events at Brine">
 <header class="ev-top"><span>What&rsquo;s on</span><span>December 2026</span></header>
 <div class="ev-grid">
-<figure class="ev-box ev-img" data-end="2026-12-13"><img src="ev-aya.png" alt="Aya, the DJ, printed in halftone" loading="lazy"></figure>
-<div class="ev-box ev-feat" data-end="2026-12-13">
-<div class="ev-date"><b>13</b><span>Dec<br>Sun</span></div>
-<div class="ev-pill">AYA</div>
-<p class="ev-k">On vinyl</p>
-<p class="ev-t">Japanese hip-hop / funk</p>
-<p class="ev-s">Noodles&nbsp;&middot; karaage&nbsp;&middot; shochu&nbsp;&middot; warm&nbsp;sake</p>
-<p class="ev-k ev-time">7 PM onwards</p>
+<figure class="ev-box ev-img" data-end="2026-12-20"><img src="ev-xmas.png" alt="Brine&rsquo;s house on 80 Feet Road, printed in halftone" loading="lazy"></figure>
+<div class="ev-box ev-feat" data-end="2026-12-20">
+<div class="ev-date"><b>20</b><span>Dec<br>Sun</span></div>
+<div class="ev-pill">Brunch</div>
+<p class="ev-t">Christmas in the Big Old&nbsp;House</p>
+<p class="ev-s">&Agrave; la carte family brunch&nbsp;&middot; disco &amp; house by Sujoy aka Database&nbsp;&middot; cakes by Anna&nbsp;Joseph</p>
+<p class="ev-k ev-time">12 to 4 PM</p>
 </div>
 <div class="ev-brine" aria-hidden="true"><img src="wordmark-ink-v.svg" alt=""></div>
-<div class="ev-box ev-tbr" data-end="2026-12-20">
-<div class="ev-dots" aria-hidden="true"></div>
-<div class="ev-date ev-date-s"><b>20</b><span>Dec<br>Sun</span></div>
-<p class="ev-t">Christmas lunch</p>
-</div>
-<div class="ev-box ev-tbr" data-end="2026-12-31">
+<div class="ev-box ev-tbr ev-wide" data-end="2026-12-31">
 <div class="ev-dots" aria-hidden="true"></div>
 <div class="ev-date ev-date-s"><b>31</b><span>Dec<br>Thu</span></div>
 <p class="ev-t">New Year&rsquo;s Eve</p>
@@ -904,7 +899,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v24-2026-12-14';
+  var VERSION = 'v25-2026-12-15';
   var ORDER = ['brine', 'kitchen', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
