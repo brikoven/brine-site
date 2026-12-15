@@ -318,7 +318,12 @@ html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
 .ev-k{font-size:max(10px,2.4cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .ev-t{font-family:var(--font-serif);font-size:max(13px,3.6cqw);line-height:1.2}
 .ev-s{font-size:max(10px,2.3cqw);letter-spacing:.06em;text-transform:uppercase;line-height:1.45}
-.ev-time{margin-top:auto !important}
+.ev-time{margin-top:auto !important;display:flex;justify-content:space-between;align-items:baseline;gap:1cqw;flex-wrap:wrap}
+.ev-go{display:block;color:#16130F;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ev-feat.ev-go{display:flex}
+.ev-more{border-bottom:1.5px solid #16130F;padding-bottom:.3cqw;white-space:nowrap}
+.ev-go:focus-visible{outline:2px solid #16130F;outline-offset:2px}
+@media (hover:hover){.ev-go{transition:transform .15s}.ev-go:hover{transform:translateY(-.4cqw)}}
 .ev-dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#16130F 0 38%,transparent 42%);background-size:2.1cqw 2.1cqw;
   -webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%);mask-image:linear-gradient(200deg,rgba(0,0,0,.55),transparent 62%)}
 .ev-tbr>*:not(.ev-dots){position:relative}
@@ -601,14 +606,14 @@ fbq('track', 'PageView');
 <article class="ev" id="whats-on" aria-label="Events at Brine">
 <header class="ev-top"><span>What&rsquo;s on</span><span>December 2026</span></header>
 <div class="ev-grid">
-<figure class="ev-box ev-img" data-end="2026-12-20"><img src="ev-xmas.png" alt="Brine&rsquo;s house on 80 Feet Road, printed in halftone" loading="lazy"></figure>
-<div class="ev-box ev-feat" data-end="2026-12-20">
+<a class="ev-box ev-img ev-go" href="/whats-on/" data-end="2026-12-20" aria-label="Christmas in the Big Old House: details"><img src="ev-xmas.png" alt="Brine&rsquo;s house on 80 Feet Road, printed in halftone" loading="lazy"></a>
+<a class="ev-box ev-feat ev-go" href="/whats-on/" data-end="2026-12-20">
 <div class="ev-date"><b>20</b><span>Dec<br>Sun</span></div>
 <div class="ev-pill">Brunch</div>
 <p class="ev-t">Christmas in the Big Old&nbsp;House</p>
 <p class="ev-s">&Agrave; la carte family brunch&nbsp;&middot; disco &amp; house by Sujoy aka Database&nbsp;&middot; cakes by Anna&nbsp;Joseph</p>
-<p class="ev-k ev-time">12 to 4 PM</p>
-</div>
+<p class="ev-k ev-time"><span>12 to 4 PM</span><span class="ev-more">Details&nbsp;&rsaquo;</span></p>
+</a>
 <div class="ev-brine" aria-hidden="true"><img src="wordmark-ink-v.svg" alt=""></div>
 <div class="ev-box ev-tbr ev-wide" data-end="2026-12-31">
 <div class="ev-dots" aria-hidden="true"></div>
@@ -899,7 +904,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v25-2026-12-15';
+  var VERSION = 'v26-2026-12-15';
   var ORDER = ['brine', 'kitchen', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
