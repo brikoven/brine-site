@@ -199,7 +199,7 @@ footer.foot a{color:var(--bone)}
 <div class="c-side">
 <span class="lab">Apply</span>
 <h2 style="font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:8px 0 16px">Tell us about you</h2>
-<p>Four short steps, about ten minutes. We ask for a few lines in your own words, because that&rsquo;s how we get to know you before we meet.</p>
+<p>Four short steps. We&rsquo;d love a few lines in your own words too: they&rsquo;re optional, but they&rsquo;re how we get to know you before we meet, so we read those applications first.</p>
 <p>Write in whichever language you&rsquo;re most comfortable in.</p>
 <p>Have your résumé ready: a PDF, a Word file or a clear photo of it.</p>
 </div>
@@ -229,10 +229,9 @@ footer.foot a{color:var(--bone)}
 
 <fieldset data-step="3" hidden>
 <legend>In your words</legend>
-<p class="hint">There are no right answers. We want to hear how you think.</p>
-<div class="q" data-q="why"><label for="f-why">Why do you want to work at Brine?</label><small>What draws you here, and what would you bring?</small><textarea id="f-why" name="why"></textarea><p class="wc" data-wc="why"></p><p class="err">A little more, please: at least 40 words.</p></div>
-<div class="q" data-q="curious"><label for="f-curious">What have you been curious about lately?</label><small>Something you went and found out about on your own: a drink, a dish, a technique, a place, anything. What did you learn?</small><textarea id="f-curious" name="curious" style="min-height:120px"></textarea><p class="wc" data-wc="curious"></p><p class="err">A little more, please: at least 20 words.</p></div>
-<div class="q" data-q="about"><label for="f-about">A little about you <span class="opt">(optional)</span></label><small>Where you&rsquo;re from, what you love doing outside work, anything you&rsquo;d like us to know. We read the applications that include this first.</small><textarea id="f-about" name="about" style="min-height:110px"></textarea></div>
+<p class="hint">Both questions are optional, but we read the applications that answer them first. There are no right answers; we want to hear how you think.</p>
+<div class="q" data-q="why"><label for="f-why">Why do you want to work at Brine? <span class="opt">(optional)</span></label><small>What draws you here, and what would you bring?</small><textarea id="f-why" name="why"></textarea></div>
+<div class="q" data-q="curious"><label for="f-curious">What have you been curious about lately? <span class="opt">(optional)</span></label><small>Something you went and found out about on your own: a drink, a dish, a technique, a place, anything. What did you learn?</small><textarea id="f-curious" name="curious" style="min-height:120px"></textarea></div>
 <div class="q" data-q="link"><label for="f-link">A link to your work <span class="opt">(optional)</span></label><small>Instagram, photos of your drinks or plates, anything you&rsquo;ve made. For creative roles, please share your work here.</small><input type="url" id="f-link" name="link" inputmode="url" placeholder="instagram.com/&hellip;"></div>
 </fieldset>
 
@@ -283,17 +282,10 @@ footer.foot a{color:var(--bone)}
       ok = flag('email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) & ok;
       ok = flag('start_when', !val('start_when')) & ok;
     }
-    if (i === 2) { ok = flag('why', words(val('why')) < 40) & ok; ok = flag('curious', words(val('curious')) < 20) & ok; }
     if (i === 3) { ok = flag('resume', !file) & ok; ok = flag('ticks', !(val('adult') && val('consent'))) & ok; }
     if (!ok) { var b = form.querySelector('fieldset:not([hidden]) .bad'); if (b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     return !!ok;
   }
-  // live word counts
-  [['why', 40], ['curious', 20]].forEach(function (p) {
-    var t = form.elements[p[0]], c = form.querySelector('[data-wc="' + p[0] + '"]');
-    function upd() { var n = words(t.value); c.textContent = n + ' of ' + p[1] + ' words' + (n >= p[1] ? ' \u2713' : ''); c.classList.toggle('ok', n >= p[1]); if (n >= p[1]) flag(p[0], false); }
-    t.addEventListener('input', upd); upd();
-  });
   form.addEventListener('change', function (e) { var q = e.target.closest('[data-q]'); if (q && q.classList.contains('bad')) check(cur); });
   // résumé
   var EXT = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp' };
@@ -336,7 +328,7 @@ footer.foot a{color:var(--bone)}
       .then(function (r) { if (!r.ok) throw new Error('upload'); })
       .then(function () {
         var a = { role: val('role'), experience: val('experience'), name: val('name'), phone: val('phone'), email: val('email'),
-          current_place: val('current_place'), start_when: val('start_when'), why: val('why'), curious: val('curious'), about: val('about'),
+          current_place: val('current_place'), start_when: val('start_when'), why: val('why'), curious: val('curious'),
           link: val('link'), resume_path: path, resume_name: file.name, adult: !!val('adult'), consent: !!val('consent'), website: val('website'), src: src() };
         return fetch(SB + '/rest/v1/rpc/apply_job', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, h), body: JSON.stringify({ a: a }) });
       })
