@@ -9,6 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="ESDokument-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="AugerMono-Medium.otf" as="font" type="font/otf" crossorigin>
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 <style>
 /* VOICE the Brine website's own: quiet, dark, printed
    IDEA the house's paper labels and menu sheets, laid on a near-black table
@@ -31,6 +32,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mute,.dim{color:var(--dim)}
 .view{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,44px) var(--i) 72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* embedded in www.brine.kitchen: just the booking card */
+html.embed,html.embed body{background:#F5F2EB}
+html.embed body::after{display:none}
+html.embed header.top,html.embed .hero,html.embed .facts,html.embed footer.note{display:none!important}
+html.embed .view{padding:0!important;margin:0!important;max-width:none!important}
+html.embed .rsv{display:block!important}
+html.embed #gpaper{box-shadow:none!important;background:transparent!important;padding:14px 16px 16px!important;max-width:none!important}
+html.embed .ctitle{display:none}
 </style>
 </head>
 <body>
@@ -1494,7 +1503,8 @@ const STAFF_V=['dashboard','inbox','guests','kitchen','bar','reports','messages'
 const views=()=>S.foh?STAFF_V:[S.role,'reports'];
 const NAVN={dashboard:'Team',inbox:'Inbox',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',campaigns:'News',data:'Privacy',settings:'Settings'};
 function setNav(){const sn=document.querySelector('.staffnav');const u=unreadAll();if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}${v==='inbox'&&u?`<b class="ubadge navn" aria-label="${u} unread">${u}</b>`:''}</a>`).join('');document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'))}
-const TEAM=/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search);
+const EMBED=/[?&]embed\b/.test(location.search);
+const TEAM=!EMBED&&(/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search));
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
 const route=()=>{const h=location.hash.slice(1);if(h==='privacy'){S.route='privacy'}else if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -1562,7 +1572,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-17-a';
+const APPV='brine-2026-12-17-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
