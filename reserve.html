@@ -761,10 +761,11 @@ function bookWindow(){const n=new Date(),day=n.getDay(),mon=new Date(n.getFullYe
   const next=new Date(rel);if(n>=rel)next.setDate(rel.getDate()+7);
   const e=S.winEnd&&S.winEnd<ds(end)?S.winEnd:ds(end);return{end:e,next,opens:addDays(e,1)}}
 const until=d=>{let m=Math.max(0,Math.round((d-new Date())/6e4));const dd=Math.floor(m/1440);m-=dd*1440;const h=Math.floor(m/60);m-=h*60;return dd?`${dd} day${dd>1?'s':''} ${h} hr`:h?`${h} hr ${m} min`:`${m} min`};
-const dayFull=d=>{const live=slots().filter(t=>!past(d,t));return live.length>0&&live.every(t=>slotFull(d,t)||!SECS.some(([k])=>cap(k)-used(d,k,t)>0))};
+const dayFull=d=>{const live=slots().filter(t=>!past(d,t));return live.length>0&&live.every(t=>slotFull(d,t)||rgLeft(d,t)<1||!SECS.some(([k])=>cap(k)-used(d,k,t)>0))};
 const dayFill=d=>{const caps=slots().reduce((a,t)=>a+(slotCap(t)||0),0);if(!caps)return 0;return slots().reduce((a,t)=>a+inSlot(d,t,ACTIVE).length,0)/caps};
 const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-Date.parse(x.createdAt||0)<864e5).length;
-const bookable=(d,t,p,pref)=>!slotFull(d,t)&&!!fitSec(d,t,p,pref);
+const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=S.rgInv[d][String(t).slice(0,5)];return v==null?0:Number(v)};
+const bookable=(d,t,p,pref)=>!slotFull(d,t)&&rgLeft(d,t)>=p&&!!fitSec(d,t,p,pref);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
 const fitSec=(d,t,p,pref)=>{if(past(d,t))return null;let best=null,room=-1;for(const k of(pref==='any'?SECS.map(s=>s[0]):[pref])){const left=cap(k)-used(d,k,t);if(left>=p&&left>room){best=k;room=left}}return best};
 const metaSt=y=>y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
@@ -1298,6 +1299,7 @@ document.addEventListener('submit',async e=>{
     if(!name)return toast('Add the name for the booking.'),f.gname.focus();
     if(waNum(phone).length<11)return toast('Add a WhatsApp number we can reach.'),f.gphone.focus();
     const email=f.gemail.value.trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast(BOOKERR.email),f.gemail.focus();
+    {const fresh=await rgInv(g.date,1);if(fresh)S.rgInv={...(S.rgInv||{}),...fresh}}
     if(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time)){toast('That seating and its waiting list have just filled. Pick another.');g.time=null;return rBook()}
     const btn=$('#gsubmit');btn.disabled=true;btn.textContent='Booking…';settle();
     const {data,error}=await sb.rpc('public_book',{p:{name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet,marketing:!!f.gnews.checked,nv:priv().noticeV||NOTICE_V}});
@@ -1502,8 +1504,10 @@ const SB_URL='https://zswkxtfrqyhbyjkeqjfr.supabase.co',SB_KEY='eyJhbGciOiJIUzI1
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
 const BOOKERR={name:'Add the name for the booking.',phone:'Add a WhatsApp number we can reach.',party:'Online booking takes up to 12 guests. For more, please call us.',seating:'That seating is not available. Pick another.',window:'That date is not open for booking yet.',closed:'Brine is closed on Mondays.',passed:'That seating has already started. Pick a later one.',full:'That seating and its waiting list have just filled. Pick another.',email:'Check the email address, or leave it blank.'};
 const setSet=v=>{S.set={...DEF_SET,...v,caps:{...DEF_SET.caps,...(v.caps||{})},perSlot:{...(v.perSlot||DEF_SET.perSlot)}}};
+async function rgInv(from,days){try{const r=await fetch(SB_URL+'/functions/v1/reservego',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'inventory',from,days})});const j=await r.json();if(!j||!j.inventory)return null;return j.inventory}catch(e){return null}}
 async function loadPublic(){
-  const {data,error}=await sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)});
+  const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
+  if(inv)S.rgInv={...(S.rgInv||{}),...inv};else if(!S.rgInv)S.rgInv=null;
   if(error){$('#mode').textContent='Bookings cannot be reached just now. Please call us on +91 733 853 7171.';return}
   if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;
   if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}))}
@@ -1558,7 +1562,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-13-b';
+const APPV='brine-2026-12-17-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
