@@ -66,6 +66,15 @@ dl.facts dd{margin:0}
 .ev .d b{display:block;font-weight:400;font-size:56px;line-height:.9}
 .ev h2{font-weight:400;font-size:28px;margin:0 0 6px}
 .ev p{margin:0;color:var(--dim)}
+.hev{position:relative;margin:0 calc(-1*var(--g)) 10px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100vh - 60px);background:#0C0A09}
+.hev-img{width:100%;height:auto;aspect-ratio:636/496;object-fit:cover;object-position:50% 45%;display:block;align-self:start;position:sticky;top:60px}
+.hev-in{padding:clamp(28px,4.5vw,64px) var(--g) 40px clamp(24px,3.5vw,56px);align-self:center}
+.hev-in h1{font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:1.02;margin:12px 0 18px}
+.hev-in p{color:var(--dim);font-size:18.5px;margin:0 0 12px;max-width:52ch}
+.hev-in .hev-come{color:var(--bone);font-size:22px;margin-top:16px}
+.hev-facts{margin-top:28px;padding-top:18px;border-top:.5px solid rgba(246,239,237,.18)}
+.hev-note{font-size:14.5px!important;margin-top:18px!important}
+@media(max-width:860px){.hev{grid-template-columns:1fr;min-height:0}.hev-img{position:static;aspect-ratio:3/2}.hev-in{padding:26px var(--g) 34px}}
 .photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.03)}
 footer.foot{border-top:.5px solid rgba(246,239,237,.14);padding:34px var(--g) calc(34px + env(safe-area-inset-bottom));color:var(--dim)}
 footer.foot .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
@@ -91,7 +100,88 @@ footer.foot a{color:var(--bone)}
 <div><span class="lab">Brine</span><p>872/B, 80 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038</p><p><a href="https://maps.google.com/?q=Brine, 872/B, 80 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038" rel="noopener">Directions</a></p></div>
 <div><span class="lab">Hours</span><p>Tuesday to Sunday, 5pm to 1am. Closed on Mondays.</p><p>Guests 21 and over.</p></div>
 <div><span class="lab">Contact</span><p><a href="tel:+917338537171">+91 733 853 7171</a></p><p><a href="https://www.instagram.com/brine_blr/" rel="noopener">@brine_blr on Instagram</a></p><p><a href="https://wa.me/919901579587?text=Hi%20Brine%2C%20please%20send%20me%20news%20of%20events%20and%20new%20menus%20on%20WhatsApp." rel="noopener">Events and new menus on WhatsApp</a></p></div>
-<div><span class="lab">Pages</span><p><a href="/">Home</a> &middot; <a href="/menu/">Menu</a> &middot; <a href="/celebrations/">Celebrations</a> &middot; <a href="/whats-on/">What&rsquo;s on</a> &middot; <a href="/about/">About and questions</a></p><p>By Brik Oven</p></div>
+<div><span class="lab">Pages</span><p><a href="/">Home</a> &middot; <a href="/menu/">Menu</a> &middot; <a href="/celebrations/">Celebrations</a> &middot; <a href="/whats-on/">What&rsquo;s on</a> &middot; <a href="/about/">About and questions</a> &middot; <a href="/careers/">Careers</a></p><p>By Brik Oven</p></div>
 </div></footer>
+<script>(function () {
+  // Anonymous page log for the text pages (menu, celebrations, what's on, about, careers): one summary per page per visit.
+  // Same anonymous ids as the homepage log, so the dashboard can follow a visit from page to page. No names, numbers or cookies.
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxHIHzzq2jpzgh4C5A8U5erIeTiV_bBbVF66TORdd6zC9-QYXLhVEBjVHl1nRxGbFdL/exec';
+  var VERSION = 'v29-2026-12-19';
+  if (!window.fetch) return;
+  function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+  function store(kind, key, make) {
+    try { var s = window[kind], v = s.getItem(key); if (!v) { v = make(); s.setItem(key, v); } return v; } catch (e) { return make(); }
+  }
+  var t0 = Date.now(), d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), returning = false;
+  try { var lastDay = localStorage.getItem('brine_d'); returning = !!lastDay && lastDay !== today; localStorage.setItem('brine_d', today); } catch (e) {}
+  var visitor = store('localStorage', 'brine_v', rid), session = store('sessionStorage', 'brine_s', rid);
+  var page = location.pathname.replace(/index\.html$/, '') || '/';
+  var code = page.replace(/[^a-z]/g, '').slice(0, 6) || 'home';
+  var ua = navigator.userAgent || '', ref = document.referrer || '', refHost = '', from = '';
+  try { var r = ref ? new URL(ref) : null; if (r) { refHost = r.hostname.replace(/^www\./, ''); if (/brine\.kitchen$/.test(refHost)) { from = r.pathname.replace(/index\.html$/, '') || '/'; refHost = ''; } } } catch (e) {}
+  var q = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+  function source() {
+    if (from) return 'site';
+    var u = (q.utm_source || '').toLowerCase();
+    if (u) return u.indexOf('insta') > -1 || u === 'ig' ? 'instagram' : u.indexOf('face') > -1 || u === 'fb' ? 'facebook' : u.indexOf('google') > -1 ? 'google' : u.indexOf('whatsapp') > -1 || u === 'wa' ? 'whatsapp' : u;
+    if (/Instagram/i.test(ua) || /instagram\.com$/.test(refHost)) return 'instagram';
+    if (/FBAN|FBAV/i.test(ua) || /facebook\.com$|fb\.com$/.test(refHost) || q.fbclid) return 'facebook';
+    if (q.gclid || /(^|\.)google\./.test(refHost)) return 'google';
+    if (/(^|\.)(bing|duckduckgo|yahoo)\./.test(refHost)) return 'search';
+    if (/chatgpt|openai|perplexity|claude\.ai|gemini/.test(refHost)) return 'ai assistant';
+    if (/whatsapp/i.test(ua) || /whatsapp/.test(refHost)) return 'whatsapp';
+    if (/linkedin/.test(refHost)) return 'linkedin';
+    return refHost ? 'other' : 'direct';
+  }
+  var v = {
+    t: 'page', session: session + 'x' + code, visitor: visitor, returning: returning ? 1 : 0,
+    date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), hour: d.getHours(),
+    page: page, from: from, source: source(), referrer: refHost,
+    device: /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'phone' : 'desktop',
+    browser: /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : /CriOS|Chrome/i.test(ua) && !/Edg/i.test(ua) ? 'chrome' : /Safari/i.test(ua) ? 'safari' : /Firefox|FxiOS/i.test(ua) ? 'firefox' : /Edg/i.test(ua) ? 'edge' : 'other',
+    version: VERSION, duration_s: 0, scroll_pct: 0,
+    book_clicks: 0, calls: 0, whatsapp: 0, instagram: 0, page_links: 0,
+    career_step: 0, career_applied: 0, career_role: '', campaign: (q.utm_campaign || '').slice(0, 80)
+  };
+  // how far down the page they read
+  function depth() {
+    var h = document.documentElement, max = Math.max(1, h.scrollHeight - window.innerHeight);
+    var p = Math.round(100 * Math.min(1, (window.scrollY || h.scrollTop) / max));
+    if (h.scrollHeight <= window.innerHeight + 10) p = 100;
+    if (p > v.scroll_pct) v.scroll_pct = p;
+  }
+  window.addEventListener('scroll', depth, { passive: true }); setTimeout(depth, 800);
+  // what they tap
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) v.calls++;
+    else if (/wa\.me|whatsapp/.test(href)) v.whatsapp++;
+    else if (href.indexOf('instagram') > -1) v.instagram++;
+    else if (/#reserve|reservego/.test(href)) v.book_clicks++;
+    else if (/^\/(menu|celebrations|whats-on|about|careers)\//.test(href) || href === '/' || /^\/#/.test(href)) v.page_links++;
+  }, true);
+  // the careers form says which step it is on, and when an application is saved
+  document.addEventListener('brine:career', function (e) {
+    var x = e.detail || {};
+    if (x.step > v.career_step) v.career_step = x.step;
+    if (x.role) v.career_role = String(x.role).slice(0, 40);
+    if (x.applied) { v.career_applied = 1; v.career_step = 5; send(); }
+  });
+  var lastSent = '';
+  function send() {
+    v.duration_s = Math.round((Date.now() - t0) / 1000); depth();
+    var body = JSON.stringify(v);
+    if (body === lastSent || v.duration_s < 2) return;
+    lastSent = body;
+    try { if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    try { fetch(URL_, { method: 'POST', mode: 'no-cors', keepalive: true, body: body, headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) send(); });
+  window.addEventListener('pagehide', send);
+  setTimeout(send, 30000); setInterval(send, 120000);
+})();
+</script>
 </body>
 </html>
