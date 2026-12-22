@@ -472,6 +472,76 @@ fbq('init', '1519536616177580');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-943VCMRJ9V"></script>
+<script>(function () {
+  // Google tag G-943VCMRJ9V ("Brine | Bangalore"): GA4 property 533601671, the same one the ReserveGo widget reports to,
+  // and the source of the Google Ads conversions for Brine | Bangalore (561-009-7339).
+  // 1. Keeps the ad click id (gclid, gbraid, wbraid) and utm tags from the landing address for the rest of the visit,
+  //    and passes them into the ReserveGo booking box and its "open in a new tab" link, so a booking made there
+  //    is credited to the Google ad that brought the guest.
+  // 2. Sends events for the actions that matter: call_tap, whatsapp_tap, booking_start, generate_lead, job_application.
+  var ID = 'G-943VCMRJ9V';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ID);
+
+  var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var ad = {};
+  try { ad = JSON.parse(sessionStorage.getItem('brine_ad') || '{}') || {}; } catch (e) { ad = {}; }
+  try {
+    var q = new URLSearchParams(location.search), fresh = {};
+    KEYS.forEach(function (k) { var v = q.get(k); if (v) fresh[k] = v.slice(0, 200); });
+    if (Object.keys(fresh).length) { ad = fresh; sessionStorage.setItem('brine_ad', JSON.stringify(ad)); }   // a new ad click replaces the old one
+  } catch (e) {}
+  function withAd(url) {
+    try {
+      var u = new URL(url, location.href);
+      Object.keys(ad).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, ad[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  function decorate() {
+    if (!Object.keys(ad).length) return;
+    document.querySelectorAll('iframe.rg').forEach(function (f) {
+      var src = f.getAttribute('src') || '';
+      if (/reservego\.co|reservations\.brine\.kitchen/.test(src) && src.indexOf('gclid=') < 0 && src.indexOf('gbraid=') < 0 && src.indexOf('wbraid=') < 0 && src.indexOf('utm_') < 0) f.setAttribute('src', withAd(src));
+    });
+    document.querySelectorAll('a[href*="widget.reservego.co"], a[href*="reservations.brine.kitchen"]').forEach(function (a) { a.href = withAd(a.getAttribute('href')); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
+
+  var sent = {};
+  function ev(name, params, once) {
+    if (once) { if (sent[name]) return; sent[name] = 1; }
+    try { gtag('event', name, Object.assign({ page_path: location.pathname }, params || {})); } catch (e) {}
+  }
+  // taps
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) ev('call_tap', { method: 'phone' });
+    else if (/wa\.me|whatsapp/.test(href)) ev('whatsapp_tap', { method: 'whatsapp' });
+    else if (/widget\.reservego\.co|reservations\.brine\.kitchen/.test(href)) ev('booking_start', { method: 'booking page' }, true);
+  }, true);
+  // using the booking box: focus moves into its iframe
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var f = document.activeElement;
+      if (f && f.tagName === 'IFRAME' && f.classList.contains('rg')) ev('booking_start', { method: 'booking box' }, true);
+    }, 0);
+  });
+  // celebration enquiries (enquiry.js says when one is sent) and job applications (the careers form says when one is saved)
+  document.addEventListener('brine:lead', function (e) {
+    var p = e.detail || {};
+    ev('generate_lead', { lead_type: 'celebration enquiry', occasion: p.occasion || '', guests: p.guests || 0 });
+  });
+  document.addEventListener('brine:career', function (e) {
+    var p = e.detail || {};
+    if (p.applied) ev('job_application', { role: p.role || '' }, true);
+  });
+})();
+</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1519536616177580&ev=PageView&noscript=1"></noscript>
@@ -911,7 +981,7 @@ fbq('track', 'PageView');
   var form = document.getElementById('enqForm');
   var URL_ = form && form.getAttribute('data-endpoint');
   if (!URL_ || !window.fetch) return;
-  var VERSION = 'v29-2026-12-19';
+  var VERSION = 'v30-2026-12-22';
   var ORDER = ['brine', 'kitchen', 'gather', 'reserve'];
   var NAMES = { kitchen: 'kitchen', brine: 'larder', bar: 'bar', gather: 'gather', reserve: 'reserve' };
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -1177,6 +1247,7 @@ fbq('track', 'PageView');
         if (!j || !j.ok) return fail();
         if (done) return; done = true; clearTimeout(timer);
         try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Celebration enquiry', content_category: who.occasion || 'Celebration', num_guests: Number(who.guests) || 0, time_of_day: data.get('time') || 'Any time' }); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent('brine:lead', { detail: { occasion: who.occasion || 'Celebration', guests: Number(who.guests) || 0 } })); } catch (e) {}
         var d = who.date ? new Date(who.date + 'T00:00:00') : null;
         var when = d && !isNaN(d) ? d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
         var first = String(who.name || '').trim().split(/\s+/)[0];
