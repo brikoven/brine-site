@@ -762,7 +762,9 @@ const slotCap=t=>Number((S.set.perSlot||{})[t]||0);
 const inSlot=(d,t,st)=>S.res.filter(x=>x.date===d&&x.time===t&&st.includes(x.status));
 const slotFull=(d,t)=>{const c=slotCap(t);return !!c&&inSlot(d,t,ACTIVE).length>=c};
 const waitMax=(d,t)=>Math.ceil((slotCap(t)||inSlot(d,t,ACTIVE).length)*Number(S.set.waitPct??40)/100);
-const waitOpen=(d,t)=>!past(d,t)&&inSlot(d,t,['waitlist']).length<waitMax(d,t);
+// a seating that ReserveGo leaves out of a day's inventory is blocked there (a book-out): closed for guests, no waiting list
+const rgBlocked=(d,t)=>!S.staff&&!!S.rgInv&&!!S.rgInv[d]&&S.rgInv[d][String(t).slice(0,5)]==null;
+const waitOpen=(d,t)=>!past(d,t)&&!rgBlocked(d,t)&&inSlot(d,t,['waitlist']).length<waitMax(d,t);
 function bookWindow(){const n=new Date(),day=n.getDay(),mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((day+6)%7));
   const rd=Number(S.set.relDay??5),[rh,rm]=String(S.set.relTime||'17:00').split(':').map(Number),wk=Math.max(1,Number(S.set.weeks)||1);
   const rel=new Date(mon);rel.setDate(mon.getDate()+((rd+6)%7));rel.setHours(rh,rm||0,0,0);
@@ -942,7 +944,7 @@ function rBook(){
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
   const tot=SECS.reduce((a,[k])=>a+cap(k),0)||1,busy=t=>Math.min(1,SECS.reduce((a,[k])=>a+used(g.date,k,t),0)/tot);
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots().map(t=>{const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t),b=busy(t),sc=slotCap(t),left=sc?sc-inSlot(g.date,t,ACTIVE).length:null,frac=sc?1-left/sc:b;
-    const lb=ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':wl?'Sold out · waiting list':'Sold out';
+    const lb=ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available';return `<button type="button" class="slot${urg||wl?' few':''}${wl?' wl':''}${!ok&&!wl?' so':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t)}, ${kind(t)}, ${lb}"><b class="rg">${rng(t)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   rCard()}
 
@@ -1581,7 +1583,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-22-b';
+const APPV='brine-2026-12-22-c';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
