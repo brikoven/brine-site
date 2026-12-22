@@ -379,6 +379,16 @@ html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
 #reserve .rv-foot a,#reserve .rv-foot button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0 0 2px;font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#16130F;font-weight:700;text-decoration:none;border-bottom:1px solid #16130F;cursor:pointer}
 #reserve .rv-wa{display:block;margin-top:8px;text-align:center;font-family:var(--font-serif);font-size:13px;color:#3a332c;text-decoration:underline;text-underline-offset:3px}
 #reserve .rv-facts{display:none}
+#reserve .rv-open{display:none;width:100%;margin:12px 0 0;padding:16px 12px;border:0;border-radius:2px;background:#B3312B;color:#F6EFED;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer}
+/* phones: the booking box fills the screen, so the guest books without scrolling the page */
+#rvSheet{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#F5F2EB;height:100vh;height:100dvh}
+#rvSheet.on{display:flex}
+#rvSheet .rvs-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#0c0a09;color:#F6EFED}
+#rvSheet .rvs-bar b{font-family:var(--font-serif);font-weight:400;font-size:19px}
+#rvSheet .rvs-x{-webkit-appearance:none;appearance:none;background:none;border:1px solid rgba(246,239,237,.5);color:#F6EFED;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+#rvSheet .rg{display:block;width:100%;height:100%;border:0}
+#rvSheet .rv-frame{display:block !important;flex:1 1 auto;width:100%;max-width:none;height:auto;min-height:0;margin:0;border-radius:0;clip-path:none;background:#F5F2EB;padding-bottom:env(safe-area-inset-bottom)}
+html.rv-lock,html.rv-lock body{overflow:hidden !important;overscroll-behavior:none}
 #reserve .rv-addr{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--i) - 8px);display:flex;justify-content:center;gap:22px;font-size:10px;letter-spacing:.1em;color:rgba(246,239,237,.55)}
 #reserve .rv-addr a{color:inherit;text-decoration:none}
 #reserve .corner{display:none}
@@ -391,7 +401,8 @@ html[data-sec="gather"] .ml-b{background-size:calc(100% - 4px) 1px !important}
   #reserve .rv-cap .rv-eve,#reserve .rv-cap .rv-hours{display:none}
   #reserve .rv-card{padding:12px 12px 10px;box-shadow:none}
   #reserve .rv-head h3{font-size:20px}
-  #reserve .rv-frame{flex:0 0 auto;height:min(600px,calc(var(--ph,100vh) - 150px));min-height:460px;margin-top:10px}
+  #reserve .rv-frame{display:none}
+  #reserve .rv-open{display:block}
   #reserve .rv-note{font-size:12px;margin-top:8px}
   #reserve .rv-facts{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px 14px;margin:0;padding:22px 18px 0;color:#F6EFED}
   #reserve .rv-facts dt{font-size:10px;letter-spacing:.1em;color:rgba(246,239,237,.6);padding-top:2px}
@@ -721,6 +732,7 @@ fbq('track', 'PageView');
 <div class="rv-card">
 <div class="rv-head"><h3>Reserve a table</h3><span class="lab">Two-hour seatings</span></div>
 <div class="rv-frame"><iframe class="rg" src="https://reservations.brine.kitchen/?embed" title="Book a table at Brine" loading="lazy"></iframe></div>
+<button type="button" class="rv-open">Choose a date and time</button>
 <p class="rv-note">Your table is yours for two hours, and a little longer if there&rsquo;s room. We hold it for 15 minutes, so let us know if you&rsquo;re running late. Walk-ins are always welcome.</p>
 <div class="rv-foot lab"><a href="https://reservations.brine.kitchen/" target="_blank" rel="noopener">Open in a new tab</a><button type="button" data-enquire>Planning something big?</button></div>
 <a class="rv-wa" href="https://wa.me/919901579587?text=Hi%20Brine%2C%20please%20send%20me%20news%20of%20events%20and%20new%20menus%20on%20WhatsApp." target="_blank" rel="noopener">Not booking yet? Get events and new menus on WhatsApp &rsaquo;</a>
@@ -1309,5 +1321,33 @@ fbq('track', 'PageView');
     setTimeout(track, 60);
   })();
 </script>
+<script>(function () {
+  // Phones: every Reserve button opens the booking box full screen (same iframe, so tracking is unchanged). Back or Close returns to the page.
+  var mq = window.matchMedia('(max-width:760px)'), sheet = null, frame = document.querySelector('#reserve .rv-frame');
+  if (!frame) return;
+  function build() {
+    sheet = document.createElement('div'); sheet.id = 'rvSheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Reserve a table');
+    sheet.innerHTML = '<div class="rvs-bar"><b>Reserve a table</b><button type="button" class="rvs-x">Close</button></div>';
+    sheet.appendChild(frame);   // moved before it ever loads on phones, so nothing reloads
+    document.body.appendChild(sheet);
+    sheet.querySelector('.rvs-x').addEventListener('click', function () { if (history.state && history.state.rv) history.back(); else close(); });
+  }
+  function open() {
+    if (!sheet) build();
+    var f = frame.querySelector('iframe'); if (f && f.loading === 'lazy') f.loading = 'eager';
+    if (sheet.classList.contains('on')) return;
+    sheet.classList.add('on'); document.documentElement.classList.add('rv-lock');
+    try { history.pushState({ rv: 1 }, ''); } catch (e) {}
+  }
+  function close() { if (!sheet) return; sheet.classList.remove('on'); document.documentElement.classList.remove('rv-lock'); }
+  window.addEventListener('popstate', function () { if (sheet && sheet.classList.contains('on')) close(); });
+  document.addEventListener('click', function (e) {
+    if (!mq.matches) return;
+    var el = e.target.closest && e.target.closest('a,button'); if (!el) return;
+    var href = el.getAttribute('href') || '';
+    if (href === '#reserve' || el.classList.contains('res') || el.classList.contains('mb-r') || el.classList.contains('ev-book') || el.classList.contains('rv-open')) { e.preventDefault(); open(); }
+  });
+  if (location.hash === '#book' && mq.matches) open();
+})();</script>
 </body>
 </html>
