@@ -922,7 +922,7 @@ function rReports(){
   $('#rlog').innerHTML=tps.length?tps.slice().sort((x,y)=>String(y.date+y.created_at).localeCompare(String(x.date+x.created_at))).map(t=>`<tr><td data-l="Date" class="nw">${fd(t.date)}</td><td data-l="Guest">${esc(rn(t.res_id))}</td><td data-l="Touch point">${esc(t.kind)}${t.detail?' · '+esc(t.detail):''}</td><td data-l="By">${esc(t.owner)} · ${DEPT[t.team]}</td><td data-l="Reaction"><span class="rx ${t.reaction}">${RX[t.reaction]}</span></td></tr>`).join(''):'<tr><td colspan="5" class="mute">No touch points logged in this period.</td></tr>'}
 
 function rBook(){
-  const g=S.g,W=bookWindow(),days=[];let d=today();while(days.length<14&&d<=addDays(W.end,7)){if(isOpen(d)&&slots().some(t=>!past(d,t)))days.push(d);d=addDays(d,1)}
+  const g=S.g,W=bookWindow(),days=[];let d=today();while(days.length<21&&d<=addDays(W.end,7)){if(isOpen(d)&&slots().some(t=>!past(d,t)))days.push(d);d=addDays(d,1)}
   const openDays=days.filter(x=>x<=W.end);
   if(!openDays.includes(g.date))g.date=openDays[0];
   const big=g.party>Number(S.set.maxParty||12);
@@ -1520,8 +1520,10 @@ const setSet=v=>{S.set={...DEF_SET,...v,caps:{...DEF_SET.caps,...(v.caps||{})},p
 async function rgInv(from,days){try{const r=await fetch(SB_URL+'/functions/v1/reservego',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'inventory',from,days})});const j=await r.json();if(!j||!j.inventory)return null;return j.inventory}catch(e){return null}}
 // Meta pixel (same pixel and event names as the ReserveGo widget, so Brine's ads keep their signals). Guests only, never the team app; no names or numbers sent.
 const PIX_ID='1519536616177580';let pixOn=false;
-const pixInit=()=>{if(pixOn||S.staff)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}};
-const pix=(name,params)=>{try{if(pixOn&&!S.staff&&window.fbq)fbq('trackCustom',name,Object.assign({source:'Brine booking page'},params||{}))}catch(e){}};
+const pixInit=()=>{if(pixOn||S.staff)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}
+  // Google tag G-943VCMRJ9V (GA4 + Google Ads), the same tag the ReserveGo widget reported to. The home page passes the ad click id into this page's address.
+  try{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-943VCMRJ9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-943VCMRJ9V')}catch(e){}};
+const pix=(name,params)=>{if(!pixOn||S.staff)return;const p=Object.assign({source:'Brine booking page'},params||{});try{if(window.fbq)fbq('trackCustom',name,p)}catch(e){}try{if(window.gtag)gtag('event',name,p)}catch(e){}};
 async function loadPublic(){pixInit();
   const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
   if(inv)S.rgInv={...(S.rgInv||{}),...inv};else if(!S.rgInv)S.rgInv=null;
@@ -1579,7 +1581,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-22-a';
+const APPV='brine-2026-12-22-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
