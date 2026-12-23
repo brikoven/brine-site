@@ -2,3 +2,8 @@ https://reservations.brine.kitchen/ /reserve.html 200!
 https://reservations.brine.kitchen/index.html /reserve.html 200!
 https://reservations.brine.kitchen/privacy https://reservations.brine.kitchen/#privacy 301!
 https://reservations.brine.kitchen/api/* https://zswkxtfrqyhbyjkeqjfr.supabase.co/functions/v1/channel-api/api/:splat 200!
+# Clean section links (Instagram turns "#" into %23, which loses the section)
+/reserve  /?s=reserve  302!
+/book     /?s=reserve  302!
+/kitchen  /?s=kitchen  302!
+/gather   /?s=gather   302!
