@@ -1310,7 +1310,7 @@ async function saveTpl(body,status){
   if(status!=='pending')return toast('Saved.');
   toast('Saved. Sending it to Meta for review…');
   const r=await waCall({action:'templates',key:S.tk});const x=(r.results||[])[0]||{};
-  toast(r.error?'Saved, but not sent to Meta: '+r.error:x.error?'Saved, but Meta refused it: '+x.error:'Sent to Meta for review. Messages of this kind wait until Meta approves it, usually within minutes.')}
+  toast(r.error?'Saved, but not sent to Meta: '+r.error:x.error?'Saved, but Meta refused it: '+x.error:x.next?'New wording sent to Meta. Guests get the last approved wording until Meta approves it, usually within minutes.':'Sent to Meta for review. Messages of this kind wait until Meta approves it, usually within minutes.')}
 
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){S.q=e.target.value;rList(dayRes(S.date).sort((a,b)=>mins(a.time)-mins(b.time)))}
@@ -1630,7 +1630,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-f';
+const APPV='brine-2026-12-23-g';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
