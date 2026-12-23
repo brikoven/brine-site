@@ -269,7 +269,7 @@ body:not(.staff) .top nav{display:none}
 <details class="more" id="gmore"><summary class="lab" id="gmoresum">Add an occasion, dietary needs or a note</summary>
 <div class="lab sub">Celebrating something?</div><div id="occs" class="chips"></div><p class="occline" id="occline" hidden></p>
 <div class="lab sub">Dietary needs</div><div id="diets" class="chips"></div><p class="fine" style="text-align:left;margin:6px 0 10px">We remember these for your next visit.</p>
-<div class="f2"><label for="gsec">Seating<select id="gsec" name="gsec"></select></label></div>
+<select id="gsec" name="gsec" hidden></select>
 <label for="gnotes">Anything we should know<input id="gnotes" name="gnotes" placeholder="Allergies, a cake, a quiet corner"></label></details>
 <label class="optin" for="gnews"><input type="checkbox" id="gnews" name="gnews"><span>Send me Brine's news on WhatsApp now and then. Optional. Reply STOP to end it.</span></label>
 <button class="res wide" id="gsubmit" disabled>Choose a time</button>
@@ -683,16 +683,16 @@ body.team .conn{width:10px}
 <script>
 {
 const SECS=[['bar','Bar Seating'],['barside','Bar Side'],['community','Community'],['lounge','Lounge'],['outdoors','Outdoors']];
-const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{'17:00':12,'19:00':20,'21:00':20,'23:00':10},waitPct:40,relDay:5,relTime:'17:00',weeks:1};
+const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{},maxCovers:111,waitPct:40,relDay:5,relTime:'17:00',weeks:1};
 const DEF_TPL={
-confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}, in the {{section}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. Reply here if anything changes.\n872/B, 80 Feet Road, Indiranagar'},
-paid:{label:'Paid booking confirmed',cat:'Utility',when:'Sent when a paid booking, like New Year\'s Eve, is confirmed',body:'Hi {{name}}, you\'re booked for {{event}} at Brine: {{party}} on {{date}}, {{seating}}, in the {{section}}. We\'ve received your payment of {{paid}}, which comes off your food and drink bill on the night. {{refund}} Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar.'},
+confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. Reply here if anything changes.\n872/B, 80 Feet Road, Indiranagar'},
+paid:{label:'Paid booking confirmed',cat:'Utility',when:'Sent when a paid booking, like New Year\'s Eve, is confirmed',body:'Hi {{name}}, you\'re booked for {{event}} at Brine: {{party}} on {{date}}, {{seating}}. We\'ve received your payment of {{paid}}, which comes off your food and drink bill on the night. {{refund}} Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar.'},
 remind:{label:'Reminder',cat:'Utility',when:'Sent before the table',body:'Hi {{name}}, we will see you today at {{time}}, table for {{party}}. We hold tables for 15 minutes, so if you are running late, just reply here and we will do what we can.'},
-change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes time, guests or section',body:'Hi {{name}}, your booking at Brine is now {{date}}, {{seating}}, for {{party}} in the {{section}}. Reply here if this does not suit.'},
+change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes the date, time or guests',body:'Hi {{name}}, your booking at Brine is now {{date}}, {{seating}}, for {{party}}. Reply here if this does not suit.'},
 cancel:{label:'Booking cancelled',cat:'Utility',when:'Sent when a booking is cancelled',body:'Hi {{name}}, your booking for {{date}}, {{seating}}, has been cancelled. We hope to host you another evening.'},
 thanks:{label:'Thank you',cat:'Utility',when:'Sent after the visit',body:'Thank you for gathering with us, {{name}}. If you have a minute, reply with a word on how the {{occasion}} went. It reaches the kitchen and the bar.'},
 waitlist:{label:'Waiting list',cat:'Utility',when:'Sent when a guest joins the waiting list',body:'Hi {{name}}, you are on the waiting list for {{date}}, {{seating}}, for {{party}}. Tables often open up, and we will message you here the moment one does.'},
-promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}, in the {{section}}. It is yours, held for 15 minutes past {{time}}. Reply here if you can no longer make it.'},
+promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}. It is yours, held for 15 minutes past {{time}}. Reply here if you can no longer make it.'},
 comeback:{label:'Come back',cat:'Marketing',when:'A week after a first visit, only to guests who opted in',body:'Hi {{name}}, it was good to have you at Brine. The kitchen and bar change with what is in the larder, so the next table will not be the same as the last. Book your next evening at brine.kitchen'}};
 const TK=Object.keys(DEF_TPL);
 const OCC=['None','Birthday','Anniversary','Date night','Get-together','Office party','Other'];
@@ -747,7 +747,7 @@ const ft=t=>{let[h,m]=String(t).split(':').map(Number);const ap=h>=12?'pm':'am';
 const hs=t=>{let[h,m]=String(t).split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return{h:m?`${h}:${pad(m)}`:`${h}`,ap}};
 const rng=(t,d)=>{const e=evOn(d,t);if(e&&e.label)return e.label;const a=hs(t),b=hs(hm(mins(t)+DUR()));return a.ap===b.ap?`${a.h}–${b.h} ${b.ap}`:`${a.h} ${a.ap}–${b.h} ${b.ap}`};
 const kind=(t,d)=>{const e=evOn(d,t);if(e)return e.title;const m=mins(t);return m<19*60?'Small plates and drinks':m<23*60?'Dinner and drinks':'Late plates and drinks'};
-const secName=k=>(SECS.find(s=>s[0]===k)||['','first available section'])[1];
+const secName=k=>(SECS.find(s=>s[0]===k)||['','Not seated yet'])[1];
 const isOpen=s=>pd(s).getDay()!==1;
 const nid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const stc=s=>STL[s]?s:'confirmed';
@@ -769,12 +769,17 @@ const cap=k=>Number((S.set.caps||{})[k]??0);
 const used=(d,k,t,skip)=>{const tm=mins(t);return dayRes(d).filter(r=>r.id!==skip&&r.section===k&&ACTIVE.includes(r.status)&&Math.abs(mins(r.time)-tm)<DUR()).reduce((a,r)=>a+Number(r.party||0),0)};
 const slotCap=t=>Number((S.set.perSlot||{})[t]||0);
 const inSlot=(d,t,st)=>S.res.filter(x=>x.date===d&&x.time===t&&st.includes(x.status));
-const slotFull=(d,t)=>{const c=slotCap(t);return !!c&&inSlot(d,t,ACTIVE).length>=c};
-const waitMax=(d,t)=>Math.ceil((slotCap(t)||inSlot(d,t,ACTIVE).length)*Number(S.set.waitPct??40)/100);
+// Capacity is guests per seating (settings maxCovers, 111). Sections are the hostess's call: nothing here picks one.
+const maxCov=()=>Number(S.set.maxCovers)||111;
+const covers=(d,t,skip)=>{const tm=mins(t);return dayRes(d).filter(r=>r.id!==skip&&ACTIVE.includes(r.status)&&Math.abs(mins(r.time)-tm)<DUR()).reduce((a,r)=>a+Number(r.party||0),0)};
+const covLeft=(d,t,skip)=>maxCov()-covers(d,t,skip);
+const waitCov=(d,t)=>inSlot(d,t,['waitlist']).reduce((a,r)=>a+Number(r.party||0),0);
+const slotFull=(d,t)=>covLeft(d,t)<=0;
+const waitMax=()=>Math.ceil(maxCov()*Number(S.set.waitPct??40)/100);
 // a seating that ReserveGo leaves out of a day's inventory is blocked there (a book-out): closed for guests, no waiting list
 const rgVal=(d,t)=>{const inv=S.rgInv[d],e=evOn(d,t);if(!e)return inv[String(t).slice(0,5)];const st=Number(S.set.step)||120;const v=slots().filter(x=>mins(x)+st>mins(e.time)).map(x=>inv[x]).filter(x=>x!=null).map(Number);return v.length?Math.min(...v):null};
 const rgBlocked=(d,t)=>!S.staff&&!!S.rgInv&&!!S.rgInv[d]&&rgVal(d,t)==null;
-const waitOpen=(d,t)=>!past(d,t)&&!rgBlocked(d,t)&&!evPaid(d,t)&&inSlot(d,t,['waitlist']).length<waitMax(d,t);
+const waitOpen=(d,t,p=1)=>!past(d,t)&&!rgBlocked(d,t)&&!evPaid(d,t)&&waitCov(d,t)+Number(p)<=waitMax();
 function bookWindow(){const n=new Date(),day=n.getDay(),mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((day+6)%7));
   const rd=Number(S.set.relDay??5),[rh,rm]=String(S.set.relTime||'17:00').split(':').map(Number),wk=Math.max(1,Number(S.set.weeks)||1);
   const rel=new Date(mon);rel.setDate(mon.getDate()+((rd+6)%7));rel.setHours(rh,rm||0,0,0);
@@ -782,14 +787,13 @@ function bookWindow(){const n=new Date(),day=n.getDay(),mon=new Date(n.getFullYe
   const next=new Date(rel);if(n>=rel)next.setDate(rel.getDate()+7);
   const e=S.winEnd&&S.winEnd<ds(end)?S.winEnd:ds(end);return{end:e,next,opens:addDays(e,1)}}
 const until=d=>{let m=Math.max(0,Math.round((d-new Date())/6e4));const dd=Math.floor(m/1440);m-=dd*1440;const h=Math.floor(m/60);m-=h*60;return dd?`${dd} day${dd>1?'s':''} ${h} hr`:h?`${h} hr ${m} min`:`${m} min`};
-const dayFull=d=>{const live=slots(d).filter(t=>!past(d,t));return live.length>0&&live.every(t=>slotFull(d,t)||rgLeft(d,t)<1||!SECS.some(([k])=>cap(k)-used(d,k,t)>0))};
-const dayFill=d=>{const caps=slots(d).reduce((a,t)=>a+(slotCap(t)||0),0);if(!caps)return 0;return slots(d).reduce((a,t)=>a+inSlot(d,t,ACTIVE).length,0)/caps};
+const dayFull=d=>{const live=slots(d).filter(t=>!past(d,t));return live.length>0&&live.every(t=>slotFull(d,t)||rgLeft(d,t)<1)};
+const dayFill=d=>{const ss=slots(d);if(!ss.length)return 0;return ss.reduce((a,t)=>a+Math.min(maxCov(),covers(d,t)),0)/(maxCov()*ss.length)};
 const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-Date.parse(x.createdAt||0)<864e5).length;
 const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=rgVal(d,t);return v==null?0:Number(v)};
 const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
-const bookableBase=(d,t,p,pref)=>!slotFull(d,t)&&rgLeft(d,t)>=p&&!!fitSec(d,t,p,pref);
+const bookableBase=(d,t,p)=>!past(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
-const fitSec=(d,t,p,pref)=>{if(past(d,t))return null;let best=null,room=-1;for(const k of(pref==='any'?SECS.map(s=>s[0]):[pref])){const left=cap(k)-used(d,k,t);if(left>=p&&left>room){best=k;room=left}}return best};
 const metaSt=y=>y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
 const mStat=m=>m.blocked?'not sent: '+String(m.blocked).toLowerCase():m.skipped?'not sent: '+String(m.skipped).toLowerCase():m.st==='failed'?'not sent: '+String(m.error||'failed').toLowerCase():m.st==='read'?'read on WhatsApp':m.st==='delivered'?'delivered on WhatsApp':m.st==='sent'?'sent on WhatsApp':m.st==='sending'?'sending on WhatsApp':(m.st==='waiting'||m.pending)?(m.note?String(m.note).toLowerCase():'waiting to send on WhatsApp'):m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team';
 async function waCall(a){const {data}=await sb.auth.getSession();const t=data&&data.session&&data.session.access_token;if(!t)return {error:'Sign in again.'};try{const r=await fetch(SB_URL+'/functions/v1/whatsapp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(a)});return await r.json()}catch(e){return {error:'Could not reach WhatsApp.'}}}
@@ -940,7 +944,7 @@ function rBook(){
   const openDays=days.filter(x=>x<=W.end);
   if(!openDays.includes(g.date))g.date=openDays[0];
   const big=g.party>Number(S.set.maxParty||12);
-  if(g.time&&(big||(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time))))g.time=null;
+  if(g.time&&(big||(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time,g.party))))g.time=null;
   $('#days').innerHTML=days.map(x=>{const dd=pd(x),lock=x>W.end,full=!lock&&dayFull(x),fill=!lock&&!full&&dayFill(x)>=.7;return `<button type="button" class="chip day${lock?' lock':''}" ${lock?'disabled':''} data-day="${x}" aria-pressed="${x===g.date}" aria-label="${fd(x)}${lock?', opens soon':full?', sold out':fill?', filling up':''}"><small>${DN[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${MN[dd.getMonth()]}</small><i class="dm${full?' so':fill?' fl':''}">${lock?'Soon':full?'Sold out':fill?'Filling':''}</i></button>`}).join('');
   let op=W.opens;while(!isOpen(op))op=addDays(op,1);
   $('#relnote').textContent=`Next week opens ${DN[W.next.getDay()]} ${ft(pad(W.next.getHours())+':'+pad(W.next.getMinutes())).replace(':00','')}`;$('#relnote').title=`${fd(addDays(W.end,1))} onwards opens ${DN[W.next.getDay()]} ${W.next.getDate()} ${MN[W.next.getMonth()]}, in ${until(W.next)}`;
@@ -954,8 +958,8 @@ function rBook(){
   $('#occs').innerHTML=OCC_G.map(o=>`<button type="button" class="chip" data-occ="${o}" aria-pressed="${o===g.occ}">${o}</button>`).join('');
   $('#occline').hidden=!OCC_LINE[g.occ];$('#occline').textContent=OCC_LINE[g.occ]||'';
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
-  const tot=SECS.reduce((a,[k])=>a+cap(k),0)||1,busy=t=>Math.min(1,SECS.reduce((a,[k])=>a+used(g.date,k,t),0)/tot);
-  $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t),b=busy(t),sc=slotCap(t),left=sc?sc-inSlot(g.date,t,ACTIVE).length:null,frac=sc?1-left/sc:b;
+  const busy=t=>Math.min(1,covers(g.date,t)/maxCov());
+  $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t,g.party),b=busy(t),left=null,frac=b;
     const lb=ev&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&ev?`${inr(ev.per_guest)} a guest`:ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const e=g.time&&evPaid(g.date,g.time),n=$('#evnote');n.hidden=!e;if(e){const cut=new Date(pd(g.date).getTime()+mins(g.time)*6e4-Number(e.refund_hours||48)*36e5);
@@ -967,7 +971,7 @@ function rCard(){
   if(g.done){const r=g.done,dd=Math.round((pd(r.date)-pd(today()))/864e5),wl=dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`;
     const inv=`Table booked at Brine: ${fd(r.date)}, ${rng(r.time,r.date)}, ${r.party} of us. 872/B, 80 Feet Road, Indiranagar. See you there.`;
     const W=r.status==='waitlist',fn=esc(String(r.name).trim().split(/\s+/)[0]);
-    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true"><span>${W?'Waiting list':'Confirmed'}</span><b>No. ${pad(g.no||1)}</b></div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`${esc(secName(r.section))}, held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div><div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
+    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true"><span>${W?'Waiting list':'Confirmed'}</span><b>No. ${pad(g.no||1)}</b></div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`Held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div><div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
   c.innerHTML='';
   const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);const pe=g.time&&evPaid(g.date,g.time);b.textContent=g.time?(pe?`Pay ${inr(pe.per_guest*g.party)} and book · ${fd(g.date)}`:`${wt?`Join waiting list for ${g.party}`:`Book for ${g.party}`} · ${fd(g.date)} · ${rng(g.time,g.date)}`):'Choose a seating'}
 
@@ -983,10 +987,11 @@ function rLedger(all){
   const T0=17*60,SPAN=480,p=t=>{let m=mins(t);if(m<T0-120)m+=1440;return Math.max(0,Math.min(100,(m-T0)/SPAN*100))};
   const hs=[0,1,2,3,4,5,6,7,8],grid=hs.map(h=>`<i style="left:${h/8*100}%"></i>`).join('');
   let h=`<div class="lrow axis"><div class="sl"></div><div class="trk">${hs.map(x=>`<span style="left:${x/8*100}%">${ft(hm((17+x)*60)).replace(':00','')}</span>`).join('')}</div></div>`;
-  for(const[k,n]of SECS){
+  for(const[k,n]of[['','To seat'],...SECS]){
     const lanes=[],placed=all.filter(r=>r.section===k&&!['cancelled','waitlist'].includes(r.status)).map(r=>{const s=mins(r.time);let i=lanes.findIndex(e=>e<=s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=s+DUR();return[r,i]});
     const peak=Math.max(0,...slots(S.date).map(t=>used(S.date,k,t)));
-    h+=`<div class="lrow" style="--n:${Math.max(1,lanes.length)}"><div class="sl"><b>${n}</b><small>${cap(k)} seats · peak ${peak}</small></div><div class="trk">${grid}${placed.map(([r,i])=>`<button type="button" class="bar st-${stc(r.status)}${r.id===S.sel?' on':''}" data-id="${esc(r.id)}" style="left:min(${p(r.time)}%,${100-DUR()/4.8}%);width:${DUR()/4.8}%;top:${6+i*34}px" title="${esc(r.name)}, ${esc(r.party)} at ${ft(r.time)}${hasAllergy(r)?', allergy noted':''}">${hasAllergy(r)?'<i class="adot"></i>':''}<b>${esc(r.name)}</b> · ${esc(r.party)} · ${ft(r.time)}${occ(r)?' · '+esc(occ(r)):''}</button>`).join('')}</div></div>`}
+    if(!k&&!placed.length)continue;
+    h+=`<div class="lrow" style="--n:${Math.max(1,lanes.length)}"><div class="sl"><b>${n}</b><small>${k?`${cap(k)} seats · peak ${peak}`:`no section yet · peak ${peak} guests`}</small></div><div class="trk">${grid}${placed.map(([r,i])=>`<button type="button" class="bar st-${stc(r.status)}${r.id===S.sel?' on':''}" data-id="${esc(r.id)}" style="left:min(${p(r.time)}%,${100-DUR()/4.8}%);width:${DUR()/4.8}%;top:${6+i*34}px" title="${esc(r.name)}, ${esc(r.party)} at ${ft(r.time)}${hasAllergy(r)?', allergy noted':''}">${hasAllergy(r)?'<i class="adot"></i>':''}<b>${esc(r.name)}</b> · ${esc(r.party)} · ${ft(r.time)}${occ(r)?' · '+esc(occ(r)):''}</button>`).join('')}</div></div>`}
   if(S.date===today()){const n=new Date();let m=n.getHours()*60+n.getMinutes();if(m<T0-120)m+=1440;if(m>=T0&&m<=T0+SPAN)h+=`<div class="now" style="left:calc(150px + (100% - 162px) * ${(m-T0)/SPAN})"></div>`}
   $('#ledger').innerHTML=h}
 
@@ -1001,7 +1006,7 @@ function rDetail(){
   if(S.adding){el.innerHTML=`<h2>New booking</h2><p class="sm">For phone calls, DMs and walk-ins on ${fd(S.date)}.</p><form id="aform" style="margin-top:14px">
 <label for="a-name">Name<input id="a-name" name="name" required autocomplete="off"></label>
 <div class="f2"><label for="a-phone">WhatsApp number<input id="a-phone" name="phone" inputmode="tel" placeholder="98450 12345"></label><label for="a-email">Email · optional<input id="a-email" name="email" type="email" inputmode="email"></label></div>
-<div class="f3"><label for="a-time">Seating<select id="a-time" name="time">${opts(slotsAll().map(t=>[t,(S.events||[]).some(e=>e.time===t)&&!slots().includes(t)?((S.events||[]).find(e=>e.time===t).label+' (event)'):rng(t)]))}</select></label><label for="a-party">Guests<input id="a-party" name="party" type="number" min="1" max="250" value="2"></label><label for="a-sec">Section<select id="a-sec" name="section">${opts(SECS)}</select></label></div>
+<div class="f3"><label for="a-time">Seating<select id="a-time" name="time">${opts(slotsAll().map(t=>[t,(S.events||[]).some(e=>e.time===t)&&!slots().includes(t)?((S.events||[]).find(e=>e.time===t).label+' (event)'):rng(t)]))}</select></label><label for="a-party">Guests<input id="a-party" name="party" type="number" min="1" max="250" value="2"></label><label for="a-sec">Section<select id="a-sec" name="section">${opts([['','Not seated yet'],...SECS],'')}</select></label></div>
 <div class="f2"><label for="a-occ">Occasion<select id="a-occ" name="occ">${opts(OCC.map(o=>[o,o]))}</select></label><label for="a-src">Came via<select id="a-src" name="src">${opts(['Phone','Walk-in','Instagram','Google'].map(o=>[o,o]))}</select></label></div>
 <label for="a-notes">Notes<textarea id="a-notes" name="notes" rows="2"></textarea></label>
 <label class="optin" for="a-news"><input type="checkbox" id="a-news" name="news"><span>Guest agreed to Brine's news on WhatsApp. Only tick if they said yes.</span></label>
@@ -1025,7 +1030,7 @@ ${gkey(r.phone)?`<div class="chips dchips" id="e-diet">${DIET.map(d=>`<button ty
 ${notesHTML(gkey(r.phone),Object.keys(TEAMS),null)}
 ${S.ai?`<div class="aibox"><div class="row"><button type="button" class="btn pat small" data-act="brief">Write a guest brief with AI</button></div><div class="brief" id="brief"></div></div>`:''}`:''}
 <h3>This booking</h3>
-<div class="f3"><label for="e-time">Seating<select id="e-time">${opts([...new Set(slots(r.date).concat([r.time]))].map(t=>[t,rng(t,r.date)]),r.time)}</select></label><label for="e-party">Guests<input id="e-party" type="number" min="1" max="250" value="${esc(r.party)}"></label><label for="e-sec">Section<select id="e-sec">${opts(SECS,r.section)}</select></label></div>
+<div class="f3"><label for="e-time">Seating<select id="e-time">${opts([...new Set(slots(r.date).concat([r.time]))].map(t=>[t,rng(t,r.date)]),r.time)}</select></label><label for="e-party">Guests<input id="e-party" type="number" min="1" max="250" value="${esc(r.party)}"></label><label for="e-sec">Section<select id="e-sec">${opts([['','Not seated yet'],...SECS],r.section||'')}</select></label></div>
 <div class="f2"><label for="e-occ">Occasion<select id="e-occ">${opts(OCC.map(o=>[o,o]),r.occasion||'None')}</select></label><label for="e-notes">Notes<input id="e-notes" value="${esc(r.notes||'')}"></label></div>
 <button type="button" class="btn ghost small" data-act="save">Save changes</button>
 <h3>Touch points</h3>
@@ -1169,7 +1174,7 @@ function rMsgs(){
   $('#tlist').innerHTML=TK.map(x=>{const y=tplOf(x);return `<button type="button" class="item${x===k?' on':''}" data-tpl="${x}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(y.label)}</b><small>${esc(y.cat)} · ${esc(x==='remind'?`Sent ${S.set.remind} hours before the table`:y.when)}</small></span><span class="pill ${metaSt(y)[0]}">${metaSt(y)[1]}</span></button>`}).join('');
   if(!busy){$('#tname').textContent=t.label;$('#tmeta').textContent=`${t.cat} template · ${k==='remind'?`Sent ${S.set.remind} hours before the table`:t.when}`;$('#tbody').value=t.body;
     $('#tstat').innerHTML=`<span class="pill ${metaSt(t)[0]}">${metaSt(t)[1]}</span>`;
-    $('#tvars').innerHTML=['name','party','date','seating','time','section','occasion',...(k==='paid'?['event','paid','refund']:[])].map(v=>`<button type="button" class="var" data-var="${v}">{{${v}}}</button>`).join('');
+    $('#tvars').innerHTML=['name','party','date','seating','time','occasion',...(k==='paid'?['event','paid','refund']:[])].map(v=>`<button type="button" class="var" data-var="${v}">{{${v}}}</button>`).join('');
     $('#tapprove').hidden=true;
     $('#tedit').textContent=S.canEdit?(t.updatedAt?`Last edited ${when(t.updatedAt)}.`:'Original wording.'):'Only editors of this page can change templates.';
     if(t.meta_status==='REJECTED'&&t.meta_reason)$('#tedit').textContent+=' Meta said: '+t.meta_reason+'.';
@@ -1213,11 +1218,10 @@ function rSet(){
   if($('#sform').contains(document.activeElement))return;
   const st=S.set,times=[];for(let t=16*60;t<=23*60;t+=30)times.push(hm(t));
   const total=SECS.reduce((a,[k])=>a+cap(k),0);
-  $('#sform').innerHTML=`<h2>Seats per section</h2><p class="sm" style="margin:6px 0 16px">${total} seats in all. Sample split across the five sections; set the real numbers.</p>
+  $('#sform').innerHTML=`<h2>Seats per section</h2><p class="sm" style="margin:6px 0 16px">${total} seats in all. For the hostess's floor view only: bookings don't use these numbers.</p>
 <div class="sgrid">${SECS.map(([k,n])=>`<label for="cap-${k}">${n}<input id="cap-${k}" name="cap-${k}" type="number" min="0" max="250" value="${cap(k)}"></label>`).join('')}</div>
-<h2 style="margin-top:20px">Bookings per seating</h2><p class="sm" style="margin:6px 0 14px">How many reservations each seating takes, on top of the seat limits above. Leave at 0 for no limit. When a seating is full, guests can join a waiting list, and a cancellation moves the first guest who fits into the freed table.</p>
-<div class="sgrid">${slots().map(t=>`<label for="ps-${t.replace(':','')}">${rng(t)}<input id="ps-${t.replace(':','')}" name="ps-${t.replace(':','')}" type="number" min="0" max="200" value="${slotCap(t)}"></label>`).join('')}</div>
-<p class="sm" style="margin:-4px 0 0">Waiting list per seating: ${slots().map(t=>`${rng(t)} up to ${Math.ceil(slotCap(t)*Number(st.waitPct??40)/100)}`).join(', ')}.</p>
+<h2 style="margin-top:20px">Guests per seating</h2><p class="sm" style="margin:6px 0 14px">The most guests the website books into one seating. After that, guests join the waiting list (up to ${Math.ceil(maxCov()*Number(st.waitPct??40)/100)} more guests per seating), and a cancellation moves the first who fits up. Nobody is given a section: the hostess seats them.</p>
+<div class="sgrid"><label for="s-maxcov">Guests per seating<input id="s-maxcov" name="maxcov" type="number" min="1" max="500" value="${maxCov()}"></label></div>
 <h2 style="margin-top:20px">Booking window</h2><p class="sm" style="margin:6px 0 14px">Guests can book ${Math.max(1,Number(st.weeks)||1)===1?'one week':`${st.weeks} weeks`} at a time. The next week opens automatically at the release time. Right now guests can book up to ${fd(bookWindow().end)}.</p>
 <div class="sgrid"><label for="s-rd">Release day<select id="s-rd" name="reld">${opts([1,2,3,4,5,6,0].map(i=>[i,['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]]),Number(st.relDay??5))}</select></label><label for="s-rt">Release time<select id="s-rt" name="relt">${opts(Array.from({length:24},(_,h)=>[hm(h*60),ft(hm(h*60))]),st.relTime||'17:00')}</select></label><label for="s-wk">Weeks open at a time<select id="s-wk" name="weeks">${opts([[1,'1 week'],[2,'2 weeks'],[3,'3 weeks'],[4,'4 weeks']],Number(st.weeks)||1)}</select></label></div>
 <h2 style="margin-top:20px">Seatings</h2><p class="sm" style="margin:6px 0 14px">Now: ${slots().map(rng).join(', ')}.</p>
@@ -1269,15 +1273,15 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.act==='add'){S.adding=true;S.sel=null;settle();rDash();if(innerWidth<900)$('#detail').scrollIntoView({block:'start'})}
   else if(t.dataset.act==='canceladd'){S.adding=false;settle();rDetail()}
   else if(t.dataset.st){const r=S.res.find(x=>x.id===S.sel);if(!r)return;let n={...r,status:t.dataset.st};const fromWait=r.status==='waitlist';
-    if(fromWait&&n.status==='confirmed'){n.section=fitSec(n.date,n.time,Number(n.party),n.pref&&n.pref!=='any'?n.pref:'any')||fitSec(n.date,n.time,Number(n.party),'any')||n.section||SECS[0][0];n=withMsg(n,'promoted','auto')}
+    if(fromWait&&n.status==='confirmed'){n=withMsg(n,'promoted','auto')}
     else if(n.status==='cancelled'&&!fromWait)n=withMsg(n,'cancel','auto');
     if(n.status==='completed')n=withMsg(n,'thanks','auto');
     settle();if(!(await putRes(n)))return;
-    rDash();toast(fromWait&&n.status==='confirmed'?`${r.name} has a table in ${secName(n.section)}. They are told on WhatsApp.`:fromWait?'Removed from the waiting list.':n.status==='cancelled'?'Cancelled. The guest is told on WhatsApp, and anyone on the waiting list who fits moves up.':n.status==='completed'?'Completed. A thank-you is queued.':`Marked ${STL[n.status].toLowerCase()}.`)}
+    rDash();toast(fromWait&&n.status==='confirmed'?`${r.name} has a table${covLeft(n.date,n.time)<0?` (the seating is now ${-covLeft(n.date,n.time)} over ${maxCov()} guests)`:''}. They are told on WhatsApp.`:fromWait?'Removed from the waiting list.':n.status==='cancelled'?'Cancelled. The guest is told on WhatsApp, and anyone on the waiting list who fits moves up.':n.status==='completed'?'Completed. A thank-you is queued.':`Marked ${STL[n.status].toLowerCase()}.`)}
   else if(t.dataset.act==='save'){const r=S.res.find(x=>x.id===S.sel);if(!r)return;
     let n={...r,time:$('#e-time').value,party:Math.max(1,Number($('#e-party').value)||r.party),section:$('#e-sec').value,occasion:$('#e-occ').value,notes:$('#e-notes').value.trim()};
-    const changed=['time','party','section','date'].some(k=>String(n[k])!==String(r[k]));if(changed)n=withMsg(n,'change','auto');
-    const over=used(n.date,n.section,n.time,n.id)+n.party>cap(n.section);
+    const changed=['time','party','date'].some(k=>String(n[k])!==String(r[k]));if(changed)n=withMsg(n,'change','auto');
+    const over=!!n.section&&used(n.date,n.section,n.time,n.id)+n.party>cap(n.section);
     settle();if(await putRes(n)){rDash();toast((changed?'Saved. The guest is told the new details.':'Saved.')+(over?` ${secName(n.section)} is now over its seats at that time.`:''))}}
   else if(t.dataset.send){const r=S.res.find(x=>x.id===S.sel);if(r)putRes(withMsg(r,t.dataset.send,'team'))}
   else if(t.id==='e-send'){const r=S.res.find(x=>x.id===S.sel),txt=$('#e-msg').value.trim();if(!r||!txt){e.preventDefault();toast('Write a message first.');return}
@@ -1292,8 +1296,8 @@ document.addEventListener('click',async e=>{
 async function promote(c){
   S.res=S.res.map(x=>x.id===c.id?c:x);const d=c.date,t=c.time,out=[];
   const q=inSlot(d,t,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
-  for(const w of q){if(slotFull(d,t))break;const p=Number(w.party)||1,sec=fitSec(d,t,p,w.pref&&w.pref!=='any'?w.pref:'any')||fitSec(d,t,p,'any');if(!sec)continue;
-    let n=withMsg({...w,status:'confirmed',section:sec,promotedAt:new Date().toISOString()},'promoted','auto');
+  for(const w of q){if(slotFull(d,t))break;const p=Number(w.party)||1;if(covLeft(d,t)<p)continue;
+    let n=withMsg({...w,status:'confirmed',promotedAt:new Date().toISOString()},'promoted','auto');
     if(await putRes(n)){S.res=S.res.map(x=>x.id===n.id?n:x);out.push(n)}}
   return out}
 
@@ -1327,7 +1331,7 @@ document.addEventListener('submit',async e=>{
     if(waNum(phone).length<11)return toast('Add a WhatsApp number we can reach.'),f.gphone.focus();
     const email=f.gemail.value.trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast(BOOKERR.email),f.gemail.focus();
     {const fresh=await rgInv(g.date,1);if(fresh)S.rgInv={...(S.rgInv||{}),...fresh}}
-    if(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time)){toast('That seating and its waiting list have just filled. Pick another.');g.time=null;return rBook()}
+    if(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time,g.party)){toast('That seating and its waiting list have just filled. Pick another.');g.time=null;return rBook()}
     const btn=$('#gsubmit');btn.disabled=true;settle();
     const bk={name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet,marketing:!!f.gnews.checked,nv:priv().noticeV||NOTICE_V};
     const pe=evPaid(g.date,g.time);let data,error,paid=null;
@@ -1386,11 +1390,11 @@ document.addEventListener('submit',async e=>{
     let r={id:nid(),name,phone:f.phone.value.trim(),email:f.email.value.trim(),date:S.date,time:f.time.value,party:Math.max(1,Number(f.party.value)||1),section:f.section.value,occasion:f.occ.value,notes:f.notes.value.trim(),status:walk?'seated':'confirmed',source:f.src.value,createdAt:new Date().toISOString(),messages:[]};
     if(!walk&&r.phone)r=withMsg(r,'confirm','auto');
     if(r.email&&gkey(r.phone)&&!(S.guests[gkey(r.phone)]||{}).email)putGuest(gkey(r.phone),{name:r.name,phone:r.phone,email:r.email});
-    const over=used(r.date,r.section,r.time)+r.party>cap(r.section);settle();
+    const over=!!r.section&&used(r.date,r.section,r.time)+r.party>cap(r.section);settle();
     const news=!!(f.news&&f.news.checked);if(await putRes(r)){if(news&&gkey(r.phone)){const k=gkey(r.phone);if(!S.guests[k])await putGuest(k,{name:r.name,phone:r.phone});const {data:gd,error:ge}=await sb.rpc('guest_consent',{k,kind:'marketing_on',src:'Told the team ('+r.source+')'});if(ge)toast('Booked, but the opt-in was not saved: '+ge.message);else S.guests[k]=gd}S.adding=false;S.sel=r.id;rDash();toast((walk?'Walk-in seated.':r.phone?'Booked. Confirmation sent on WhatsApp.':'Booked.')+(over?` ${secName(r.section)} is over its seats at that time.`:''))}}
   else if(f.id==='sform'){const caps={};SECS.forEach(([k])=>caps[k]=Math.max(0,Number(f['cap-'+k].value)||0));
     if(mins(f.last.value)<mins(f.first.value))return toast('Last seating must come after the first.');
-    const dv=Number(f.dur.value)||120,perSlot={};slots().forEach(t=>{const el=f['ps-'+t.replace(':','')];if(el)perSlot[t]=Math.max(0,Number(el.value)||0)});const doc={caps,perSlot,relDay:Number(f.reld.value),relTime:f.relt.value,weeks:Number(f.weeks.value)||1,waitPct:Math.min(100,Math.max(0,Number(f.waitpct.value)||0)),first:f.first.value,last:f.last.value,step:dv,dur:dv,remind:Math.max(1,Number(f.remind.value)||3),maxParty:Math.max(1,Number(f.maxp.value)||12)};
+    const dv=Number(f.dur.value)||120;const doc={caps,perSlot:{},maxCovers:Math.max(1,Number(f.maxcov.value)||111),relDay:Number(f.reld.value),relTime:f.relt.value,weeks:Number(f.weeks.value)||1,waitPct:Math.min(100,Math.max(0,Number(f.waitpct.value)||0)),first:f.first.value,last:f.last.value,step:dv,dur:dv,remind:Math.max(1,Number(f.remind.value)||3),maxParty:Math.max(1,Number(f.maxp.value)||12)};
     if(S.set.privacy)doc.privacy=S.set.privacy;const {error}=await sb.from('settings').update({data:doc,updated_at:new Date().toISOString()}).eq('id',1);if(error)return toast('Only admins can change settings.');
     settle();S.set={...DEF_SET,...doc};rSet();toast('Settings saved. Guest booking now uses them.')}
 });
@@ -1625,7 +1629,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-d';
+const APPV='brine-2026-12-23-e';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
