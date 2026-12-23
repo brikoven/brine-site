@@ -84,7 +84,7 @@ body:not(.staff) .staffnav{display:none}
 .slot{min-height:46px;border:.5px solid rgba(35,31,32,.55);background:rgba(255,255,255,.45);cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:#16130F;display:grid;place-content:center;line-height:1.25;white-space:nowrap;border-radius:0}
 .slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
 .slot small{font-size:9px;letter-spacing:.08em;text-transform:uppercase}
-.slot.ev:disabled{text-decoration:none}.slot.ev{border-color:#B3312B;background:rgba(179,49,43,.06)}.slot.ev[aria-pressed=true]{background:#B3312B;color:#F6EFED;border-color:#B3312B}
+.slot.ev:disabled{text-decoration:none}.slot.ev.soon{opacity:.7}.slot.ev{border-color:#B3312B;background:rgba(179,49,43,.06)}.slot.ev[aria-pressed=true]{background:#B3312B;color:#F6EFED;border-color:#B3312B}
 .evnote{margin:12px 0 0;padding:12px 14px;border:.5px solid rgba(179,49,43,.5);background:rgba(179,49,43,.05);font-size:14px;line-height:1.45}.evnote b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}.evnote .tot{display:block;margin-top:6px;font-weight:600}
 .stepper{display:inline-flex;align-items:center;border:.5px solid rgba(35,31,32,.55);background:rgba(255,255,255,.45)}
 .stepper button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:#16130F}
@@ -956,7 +956,7 @@ function rBook(){
   const tot=SECS.reduce((a,[k])=>a+cap(k),0)||1,busy=t=>Math.min(1,SECS.reduce((a,[k])=>a+used(g.date,k,t),0)/tot);
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t),b=busy(t),sc=slotCap(t),left=sc?sc-inSlot(g.date,t,ACTIVE).length:null,frac=sc?1-left/sc:b;
     const lb=ev&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&ev?`${inr(ev.per_guest)} a guest`:ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
-    const urg=ok&&lb!=='Available';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl?' so':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
+    const urg=ok&&lb!=='Available';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const e=g.time&&evPaid(g.date,g.time),n=$('#evnote');n.hidden=!e;if(e){const cut=new Date(pd(g.date).getTime()+mins(g.time)*6e4-Number(e.refund_hours||48)*36e5);
     n.innerHTML=`<b>${esc(e.title)}</b>${esc(e.blurb||'')}<span class="tot">${inr(e.per_guest)} × ${g.party} = ${inr(e.per_guest*g.party)}, paid now${e.redeemable?', adjusted against your bill':''}.</span><span>Full refund if you cancel by ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}. UPI, cards and netbanking.</span>`}}
   rCard()}
@@ -1624,7 +1624,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-a';
+const APPV='brine-2026-12-23-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
