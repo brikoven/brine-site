@@ -684,7 +684,7 @@ body.team .conn{width:10px}
 <script>
 {
 const SECS=[['bar','Bar Seating'],['barside','Bar Side'],['community','Community'],['lounge','Lounge'],['outdoors','Outdoors']];
-const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{},maxCovers:111,waitPct:40,relDay:5,relTime:'17:00',weeks:1};
+const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{},maxCovers:111,waitPct:40,relDay:5,relTime:'17:00',weeks:2};
 const DEF_TPL={
 confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. Reply here if anything changes.\n872/B, 80 Feet Road, Indiranagar'},
 paid:{label:'Paid booking confirmed',cat:'Utility',when:'Sent when a paid booking, like New Year\'s Eve, is confirmed',body:'Hi {{name}}, you\'re booked for {{event}} at Brine: {{party}} on {{date}}, {{seating}}. We\'ve received your payment of {{paid}}, which comes off your food and drink bill on the night. {{refund}} Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar.'},
@@ -1582,7 +1582,7 @@ async function loadPublic(){pixInit();
   const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
   if(inv)S.rgInv={...(S.rgInv||{}),...inv};else if(!S.rgInv)S.rgInv=null;
   if(error){$('#mode').textContent='Bookings cannot be reached just now. Please call us on +91 733 853 7171.';return}
-  if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;S.events=data.events||[];
+  if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;S.events=data.events||[];S.ready=true;
   if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}))}
   $('#mode').textContent='';render()}
 async function loadStaff(){
@@ -1590,7 +1590,7 @@ async function loadStaff(){
   if(a.error){toast('Could not load bookings: '+a.error.message);return}
   S.res=(a.data||[]).map(fromRow);const go={};(b.data||[]).forEach(x=>{go[x.key]=x});S.guests=go;
   const to={};(c.data||[]).forEach(x=>{to[x.key]={...x,updatedAt:x.updated_at}});S.tpl=to;
-  if(d.data&&d.data.data)setSet(d.data.data);
+  if(d.data&&d.data.data)setSet(d.data.data);S.ready=true;
   try{const ev=await sb.from('events').select('*').eq('active',true);S.events=ev.data||[]}catch(e){}
   const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];const st={};((gs&&gs.data)||[]).forEach(x=>{st[x.key]=x});S.gstats=st;await loadPriv();if(S.older&&S.older.length){const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(S.older.filter(x=>!ids.has(x.id)))}
   render()}
@@ -1636,7 +1636,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-m';
+const APPV='brine-2026-12-23-n';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
