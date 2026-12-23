@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<script>/* Links without "#" (Instagram encodes it): /?s=reserve or brine.kitchen/reserve opens that section */(function(){try{var q=new URLSearchParams(location.search),s=q.get('s');if(s&&/^[a-z-]+$/.test(s)&&!location.hash){q.delete('s');var r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+'#'+s)}}catch(e){}})();</script>
+<script>/* Links without "#" (Instagram encodes it as %23): brine.kitchen/reserve, /book, /kitchen, /gather or /?s=reserve open that section; other query params (utm, gclid) are kept */(function(){try{var q=new URLSearchParams(location.search),m=location.pathname.match(/^\/(reserve|book|kitchen|gather)\/?$/),s=m?(m[1]==='book'?'reserve':m[1]):q.get('s');if(s&&/^[a-z-]+$/.test(s)&&!location.hash){q.delete('s');var r=q.toString();history.replaceState(null,'','/'+(r?'?'+r:'')+'#'+s)}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brine · Restaurant and bar in Indiranagar, Bengaluru</title>
 <meta name="description" content="Restaurant and bar in a big old house on 80 Feet Road, Indiranagar. Plates to share, cocktails, and room for 250 for celebrations. Tue to Sun, 5pm to 1am.">
