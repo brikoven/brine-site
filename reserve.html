@@ -85,8 +85,8 @@ body:not(.staff) .staffnav{display:none}
 .slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
 .slot small{font-size:9px;letter-spacing:.08em;text-transform:uppercase}
 .slot.ev:disabled{text-decoration:none}.slot.ev.soon{opacity:.7}.slot.ev{border-color:#B3312B;background:rgba(179,49,43,.06)}.slot.ev[aria-pressed=true]{background:#B3312B;color:#F6EFED;border-color:#B3312B}
-.evday{margin:0 0 14px;padding:16px 16px 10px;border:.5px solid rgba(179,49,43,.55);background:rgba(179,49,43,.05)}.evday .evk{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#B3312B}.evday h4{font-size:22px;line-height:1.15;margin:6px 0 8px;font-weight:500}.evday p{margin:0 0 10px;font-size:14px;line-height:1.5}.evday .evp{list-style:none;margin:0 0 4px;padding:0}.evday .evp li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:.5px dashed rgba(0,0,0,.2);font-size:14px}.evday .evp b{font-weight:600;text-align:right}.evday details{margin-top:4px;font-size:13px;line-height:1.5}.evday summary{cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px 0}.evday details ul{margin:2px 0 6px;padding-left:18px}.evday details li{margin:3px 0}.dm.evt{color:#B3312B}
-.evnote{margin:12px 0 0;padding:12px 14px;border:.5px solid rgba(179,49,43,.5);background:rgba(179,49,43,.05);font-size:14px;line-height:1.45}.evnote b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}.evnote .tot{display:block;margin-top:6px;font-weight:600}
+.evday{margin:0 0 10px;padding:10px 12px 4px;border:.5px solid rgba(179,49,43,.55);background:rgba(179,49,43,.05)}.evday .evk{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#B3312B;margin-bottom:2px}.evday h4{font-size:17px;line-height:1.2;margin:0 0 4px;font-weight:500}.evday p{margin:0 0 2px;font-size:13px;line-height:1.4}.evday .evp{list-style:none;margin:0 0 4px;padding:0}.evday .evp li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:.5px dashed rgba(0,0,0,.2);font-size:14px}.evday .evp b{font-weight:600;text-align:right}.evday details{margin-top:4px;font-size:13px;line-height:1.5}.evday summary{cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:4px 0 6px}.evday details ul{margin:2px 0 6px;padding-left:18px}.evday details li{margin:3px 0}.dm.evt{color:#B3312B}
+.evnote{margin:8px 0 0;padding:7px 12px;font-size:13px!important;border:.5px solid rgba(179,49,43,.5);background:rgba(179,49,43,.05);font-size:14px;line-height:1.45}.evnote b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}.evnote .tot{font-weight:600}.evnote .tot small{font-weight:400;font-size:12px}
 .stepper{display:inline-flex;align-items:center;border:.5px solid rgba(35,31,32,.55);background:rgba(255,255,255,.45)}
 .stepper button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:#16130F}
 .stepper output{min-width:40px;text-align:center;font-size:18px}
@@ -266,8 +266,8 @@ body:not(.staff) .top nav{display:none}
 <form id="gform" class="step" novalidate>
 <div class="f2"><label for="gname">Name<input id="gname" name="gname" autocomplete="name" required></label>
 <label for="gphone">WhatsApp number<input id="gphone" name="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98450 12345" required></label></div>
+<details class="more" id="gmore"><summary class="lab" id="gmoresum">Add email, occasion, dietary needs or a note</summary>
 <label for="gemail">Email · optional<input id="gemail" name="gemail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-<details class="more" id="gmore"><summary class="lab" id="gmoresum">Add an occasion, dietary needs or a note</summary>
 <div class="lab sub">Celebrating something?</div><div id="occs" class="chips"></div><p class="occline" id="occline" hidden></p>
 <div class="lab sub">Dietary needs</div><div id="diets" class="chips"></div><p class="fine" style="text-align:left;margin:6px 0 10px">We remember these for your next visit.</p>
 <select id="gsec" name="gsec" hidden></select>
@@ -958,7 +958,7 @@ function rBook(){
   $('#pstep').hidden=g.party<=7;$('#pn').textContent=g.party;$('#bigparty').hidden=!big;
   if(g.drawn!==g.party){$('#tbl').innerHTML=drawTable(g.party,Math.min(g.drawn,g.party));$('#tcap').textContent=tcap(g.party);g.drawn=g.party}
   $('#diets').innerHTML=DIET.map(d=>`<button type="button" class="chip${ALLERGY(d)?' al':''}" data-diet="${d}" aria-pressed="${g.diet.includes(d)}">${d}</button>`).join('');
-  const extra=[g.occ&&g.occ!=='None'?g.occ:'',...g.diet].filter(Boolean);$('#gmoresum').textContent=extra.length?extra.join(' · '):'Add an occasion, dietary needs or a note';
+  const extra=[g.occ&&g.occ!=='None'?g.occ:'',...g.diet].filter(Boolean);$('#gmoresum').textContent=extra.length?extra.join(' · '):'Add email, occasion, dietary needs or a note';
   $('#occs').innerHTML=OCC_G.map(o=>`<button type="button" class="chip" data-occ="${o}" aria-pressed="${o===g.occ}">${o}</button>`).join('');
   $('#occline').hidden=!OCC_LINE[g.occ];$('#occline').textContent=OCC_LINE[g.occ]||'';
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
@@ -967,9 +967,9 @@ function rBook(){
     const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available'&&lb!=='No cover';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const es=evsOn(g.date),bx=$('#evday');bx.hidden=!es.length;if(es.length){const e0=es[0],terms=String(e0.terms||'').split('\n').map(x=>x.trim()).filter(Boolean);
-    bx.innerHTML=`<span class="evk">${esc(fd(g.date))}</span><h4>${esc(e0.title)}</h4>${e0.blurb?`<p>${esc(e0.blurb)}</p>`:''}${es.length>1?`<ul class="evp">${es.map(e=>`<li><span>${esc(rng(e.time,g.date))}</span><b>${Number(e.per_guest)>0?`${inr(e.per_guest)} cover a guest`:'No cover charge'}</b></li>`).join('')}</ul>`:''}${terms.length?`<details><summary>Terms</summary><ul>${terms.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`}}
+    bx.innerHTML=`<h4>${esc(e0.title)}</h4>${e0.blurb?`<p>${esc(e0.blurb)}</p>`:''}${terms.length?`<details><summary>Terms</summary><ul>${terms.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`}}
   {const e=g.time&&evPaid(g.date,g.time),n=$('#evnote');n.hidden=!e;if(e){const cut=new Date(pd(g.date).getTime()+mins(g.time)*6e4-Number(e.refund_hours||48)*36e5);
-    n.innerHTML=`<b>Cover charge</b><span class="tot">${inr(e.per_guest)} × ${g.party} = ${inr(e.per_guest*g.party)}, paid now${e.redeemable?', adjusted against your bill':''}.</span><span>${Number(e.refund_hours)<0?'Non-refundable once paid.':cut>new Date()?`Full refund if you cancel by ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.`:`Within ${Number(e.refund_hours||48)} hours of the night, so not refundable.`} UPI, cards and netbanking.</span>`}}
+    n.innerHTML=`<span class="tot">${inr(e.per_guest*g.party)} cover <small>(${inr(e.per_guest)} × ${g.party})</small>, paid now${e.redeemable?' and off your bill':''}.</span> ${Number(e.refund_hours)<0?'Non-refundable.':cut>new Date()?`Full refund if you cancel by ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.`:`Within ${Number(e.refund_hours||48)} hours of the night, so not refundable.`}`}}
   rCard()}
 
 function rCard(){
@@ -1636,7 +1636,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-k';
+const APPV='brine-2026-12-23-m';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
