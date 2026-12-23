@@ -794,7 +794,7 @@ const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=r
 const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
 const bookableBase=(d,t,p)=>!past(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
-const metaSt=y=>y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
+const metaSt=y=>y.next_meta_id?['st-pending','New wording with Meta']:y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
 const mStat=m=>m.blocked?'not sent: '+String(m.blocked).toLowerCase():m.skipped?'not sent: '+String(m.skipped).toLowerCase():m.st==='failed'?'not sent: '+String(m.error||'failed').toLowerCase():m.st==='read'?'read on WhatsApp':m.st==='delivered'?'delivered on WhatsApp':m.st==='sent'?'sent on WhatsApp':m.st==='sending'?'sending on WhatsApp':(m.st==='waiting'||m.pending)?(m.note?String(m.note).toLowerCase():'waiting to send on WhatsApp'):m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team';
 async function waCall(a){const {data}=await sb.auth.getSession();const t=data&&data.session&&data.session.access_token;if(!t)return {error:'Sign in again.'};try{const r=await fetch(SB_URL+'/functions/v1/whatsapp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(a)});return await r.json()}catch(e){return {error:'Could not reach WhatsApp.'}}}
 const tplOf=k=>{const t=S.tpl[k]||{};return{...DEF_TPL[k],...Object.fromEntries(Object.entries(t).filter(([,v])=>v!=null)),updatedAt:t.updatedAt||t.updated_at}};
@@ -1178,6 +1178,7 @@ function rMsgs(){
     $('#tapprove').hidden=true;
     $('#tedit').textContent=S.canEdit?(t.updatedAt?`Last edited ${when(t.updatedAt)}.`:'Original wording.'):'Only editors of this page can change templates.';
     if(t.meta_status==='REJECTED'&&t.meta_reason)$('#tedit').textContent+=' Meta said: '+t.meta_reason+'.';
+    if(t.next_meta_id)$('#tedit').textContent+=' Guests get the last approved wording until Meta approves this one, usually within minutes.';else if(t.meta_reason&&/^New wording rejected/.test(t.meta_reason))$('#tedit').textContent+=' '+t.meta_reason+'.';
     $('#tsave').disabled=$('#treset').disabled=!S.canEdit}
   prev();
   const log=S.res.flatMap(r=>(r.messages||[]).map(m=>({...m,who:r.name}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30);
@@ -1629,7 +1630,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-e';
+const APPV='brine-2026-12-23-f';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
