@@ -686,6 +686,7 @@ const SECS=[['bar','Bar Seating'],['barside','Bar Side'],['community','Community
 const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{'17:00':12,'19:00':20,'21:00':20,'23:00':10},waitPct:40,relDay:5,relTime:'17:00',weeks:1};
 const DEF_TPL={
 confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}, in the {{section}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. Reply here if anything changes.\n872/B, 80 Feet Road, Indiranagar'},
+paid:{label:'Paid booking confirmed',cat:'Utility',when:'Sent when a paid booking, like New Year\'s Eve, is confirmed',body:'Hi {{name}}, you\'re booked for {{event}} at Brine: {{party}} on {{date}}, {{seating}}, in the {{section}}. We\'ve received your payment of {{paid}}, which comes off your food and drink bill on the night. {{refund}} Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar.'},
 remind:{label:'Reminder',cat:'Utility',when:'Sent before the table',body:'Hi {{name}}, we will see you today at {{time}}, table for {{party}}. We hold tables for 15 minutes, so if you are running late, just reply here and we will do what we can.'},
 change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes time, guests or section',body:'Hi {{name}}, your booking at Brine is now {{date}}, {{seating}}, for {{party}} in the {{section}}. Reply here if this does not suit.'},
 cancel:{label:'Booking cancelled',cat:'Utility',when:'Sent when a booking is cancelled',body:'Hi {{name}}, your booking for {{date}}, {{seating}}, has been cancelled. We hope to host you another evening.'},
@@ -793,7 +794,7 @@ const metaSt=y=>y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_s
 const mStat=m=>m.blocked?'not sent: '+String(m.blocked).toLowerCase():m.skipped?'not sent: '+String(m.skipped).toLowerCase():m.st==='failed'?'not sent: '+String(m.error||'failed').toLowerCase():m.st==='read'?'read on WhatsApp':m.st==='delivered'?'delivered on WhatsApp':m.st==='sent'?'sent on WhatsApp':m.st==='sending'?'sending on WhatsApp':(m.st==='waiting'||m.pending)?(m.note?String(m.note).toLowerCase():'waiting to send on WhatsApp'):m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team';
 async function waCall(a){const {data}=await sb.auth.getSession();const t=data&&data.session&&data.session.access_token;if(!t)return {error:'Sign in again.'};try{const r=await fetch(SB_URL+'/functions/v1/whatsapp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(a)});return await r.json()}catch(e){return {error:'Could not reach WhatsApp.'}}}
 const tplOf=k=>{const t=S.tpl[k]||{};return{...DEF_TPL[k],...Object.fromEntries(Object.entries(t).filter(([,v])=>v!=null)),updatedAt:t.updatedAt||t.updated_at}};
-const refundBy=(d,t,h)=>{const c=new Date(pd(d).getTime()+mins(t)*6e4-Number(h||48)*36e5);return `Cancel by ${c.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}, ${c.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','').toLowerCase()} for a full refund.`};
+const refundBy=(d,t,h)=>{const c=new Date(pd(d).getTime()+mins(t)*6e4-Number(h||48)*36e5);if(c<=new Date())return `As it's within ${Number(h||48)} hours of the night, this booking can't be refunded.`;return `Cancel by ${c.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}, ${c.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','').toLowerCase()} for a full refund.`};
 const vars=r=>{const e=evOn(r.date,r.time);return {event:e?e.title:'your evening',paid:inr(r.prepaid),refund:e?refundBy(r.date,r.time,e.refund_hours):'',seating:rng(r.time,r.date),name:String(r.name||'').trim().split(/\s+/)[0],party:`${r.party} ${Number(r.party)===1?'guest':'guests'}`,date:fd(r.date),time:ft(r.time),section:secName(r.section),occasion:occ(r)?occ(r).toLowerCase():'evening'}};
 const fill=(body,r)=>String(body).replace(/\{\{(\w+)\}\}/g,(m,k)=>vars(r)[k]??m);
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;return d};
@@ -958,7 +959,7 @@ function rBook(){
     const lb=ev&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&ev?`${inr(ev.per_guest)} a guest`:ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const e=g.time&&evPaid(g.date,g.time),n=$('#evnote');n.hidden=!e;if(e){const cut=new Date(pd(g.date).getTime()+mins(g.time)*6e4-Number(e.refund_hours||48)*36e5);
-    n.innerHTML=`<b>${esc(e.title)}</b>${esc(e.blurb||'')}<span class="tot">${inr(e.per_guest)} × ${g.party} = ${inr(e.per_guest*g.party)}, paid now${e.redeemable?', adjusted against your bill':''}.</span><span>Full refund if you cancel by ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}. UPI, cards and netbanking.</span>`}}
+    n.innerHTML=`<b>${esc(e.title)}</b>${esc(e.blurb||'')}<span class="tot">${inr(e.per_guest)} × ${g.party} = ${inr(e.per_guest*g.party)}, paid now${e.redeemable?', adjusted against your bill':''}.</span><span>${cut>new Date()?`Full refund if you cancel by ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.`:`Within ${Number(e.refund_hours||48)} hours of the night, so not refundable.`} UPI, cards and netbanking.</span>`}}
   rCard()}
 
 function rCard(){
@@ -1168,7 +1169,7 @@ function rMsgs(){
   $('#tlist').innerHTML=TK.map(x=>{const y=tplOf(x);return `<button type="button" class="item${x===k?' on':''}" data-tpl="${x}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(y.label)}</b><small>${esc(y.cat)} · ${esc(x==='remind'?`Sent ${S.set.remind} hours before the table`:y.when)}</small></span><span class="pill ${metaSt(y)[0]}">${metaSt(y)[1]}</span></button>`}).join('');
   if(!busy){$('#tname').textContent=t.label;$('#tmeta').textContent=`${t.cat} template · ${k==='remind'?`Sent ${S.set.remind} hours before the table`:t.when}`;$('#tbody').value=t.body;
     $('#tstat').innerHTML=`<span class="pill ${metaSt(t)[0]}">${metaSt(t)[1]}</span>`;
-    $('#tvars').innerHTML=['name','party','date','seating','time','section','occasion'].map(v=>`<button type="button" class="var" data-var="${v}">{{${v}}}</button>`).join('');
+    $('#tvars').innerHTML=['name','party','date','seating','time','section','occasion',...(k==='paid'?['event','paid','refund']:[])].map(v=>`<button type="button" class="var" data-var="${v}">{{${v}}}</button>`).join('');
     $('#tapprove').hidden=true;
     $('#tedit').textContent=S.canEdit?(t.updatedAt?`Last edited ${when(t.updatedAt)}.`:'Original wording.'):'Only editors of this page can change templates.';
     if(t.meta_status==='REJECTED'&&t.meta_reason)$('#tedit').textContent+=' Meta said: '+t.meta_reason+'.';
@@ -1177,7 +1178,7 @@ function rMsgs(){
   const log=S.res.flatMap(r=>(r.messages||[]).map(m=>({...m,who:r.name}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30);
   $('#mlog').innerHTML=log.length?log.map(m=>`<tr><td data-l="When" class="nw">${when(m.at)}</td><td data-l="Guest">${esc(m.who)}</td><td data-l="Message">${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')}</td><td data-l="Sent">${esc(mStat(m).replace(/^./,c=>c.toUpperCase()))}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">No messages yet.</td></tr>'}
 function prev(){
-  const body=$('#tbody').value,r=[...S.res].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0]||{name:'Ananya Rao',party:4,date:today(),time:'20:00',section:'lounge',occasion:'Birthday'};
+  const body=$('#tbody').value,ev0=S.tk==='paid'&&(S.events||[]).find(e=>Number(e.per_guest)>0),r=ev0?{name:'Ananya Rao',party:2,date:ev0.date,time:ev0.time,section:'lounge',prepaid:Number(ev0.per_guest)*2}:[...S.res].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0]||{name:'Ananya Rao',party:4,date:today(),time:'20:00',section:'lounge',occasion:'Birthday'};
   $('#tprev').textContent=fill(body,r);
   const bad=[...body.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]).filter(v=>!(v in vars(r)));
   $('#twarn').hidden=!bad.length;$('#twarn').textContent=bad.length?`Unknown blank: ${bad.map(b=>'{{'+b+'}}').join(', ')}. It would be sent as typed.`:''}
@@ -1624,7 +1625,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-23-b';
+const APPV='brine-2026-12-23-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
