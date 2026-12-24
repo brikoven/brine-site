@@ -1007,7 +1007,7 @@ function rLedger(all){
 
 function rList(all){
   const q=S.q.trim().toLowerCase(),rs=all.filter(r=>!q||String(r.name||'').toLowerCase().includes(q)||String(r.phone||'').replace(/\s/g,'').includes(q.replace(/\s/g,'')));
-  $('#list').innerHTML=rs.length?rs.map(r=>`<button type="button" class="item${r.id===S.sel?' on':''}${r.status==='cancelled'?' x':''}" data-id="${esc(r.id)}"><span class="tm">${ft(r.time)}</span><span class="who"><b>${esc(r.name)}${hasAllergy(r)?'<em class="alg">Allergy</em>':''}${prevVisits(r)?`<em class="rtn">Visit ${prevVisits(r)+1}</em>`:''}${tpsOf(r).length?`<em class="tpd">${tpsOf(r).length} touch point${tpsOf(r).length>1?'s':''}</em>`:''}</b><small>${esc(r.party)} guests · ${esc(secName(r.section))}${occ(r)?' · '+esc(occ(r)):''} · ${esc(r.source||'Website')}</small></span><span class="pill st-${stc(r.status)}">${STL[stc(r.status)]}</span></button>`).join('')
+  $('#list').innerHTML=rs.length?rs.map(r=>`<button type="button" class="item${r.id===S.sel?' on':''}${r.status==='cancelled'?' x':''}" data-id="${esc(r.id)}"><span class="tm">${ft(r.time)}</span><span class="who"><b>${esc(r.name)}${hasAllergy(r)?'<em class="alg">Allergy</em>':''}${prevVisits(r)?`<em class="rtn">Visit ${prevVisits(r)+1}</em>`:''}${r.ad?`<em class="rtn">${esc(r.ad)}</em>`:''}${tpsOf(r).length?`<em class="tpd">${tpsOf(r).length} touch point${tpsOf(r).length>1?'s':''}</em>`:''}</b><small>${esc(r.party)} guests · ${esc(secName(r.section))}${occ(r)?' · '+esc(occ(r)):''} · ${esc(r.source||'Website')}</small></span><span class="pill st-${stc(r.status)}">${STL[stc(r.status)]}</span></button>`).join('')
   :`<p class="empty">${!isOpen(S.date)?'Brine is closed on Mondays.':all.length?'No booking matches that search.':'No bookings for this day yet.'}</p>`}
 
 const opts=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
@@ -1026,7 +1026,7 @@ function rDetail(){
   if(!r){el.innerHTML=`<h2>Select a booking</h2><p class="mute">Tap a booking on the ledger or in the list to seat guests, change details or message them on WhatsApp.</p><button class="btn" type="button" data-act="add">Add a phone or walk-in booking</button>`;return}
   const st=stc(r.status),A={waitlist:[['confirmed','Give them a table','pat'],['cancelled','Remove from list','bad']],confirmed:[['seated','Seat now','pat'],['noshow','No-show','bad'],['cancelled','Cancel','bad']],seated:[['completed','Mark completed','pat']],completed:[['confirmed','Reopen','ghost']],noshow:[['confirmed','Restore','ghost']],cancelled:[['confirmed','Restore','ghost']]}[st];
   el.innerHTML=`<div class="dt-h"><h2>${esc(r.name)}</h2><span class="pill st-${st}">${STL[st]}</span></div>
-${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
+${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${r.ad?' · '+esc(r.ad):''}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
 <div class="acts">${A.map(([s,l,c])=>`<button type="button" class="btn small ${c}" data-st="${s}">${l}</button>`).join('')}</div>
 <h3>Guest memory</h3>
 <p class="memline">${esc(memLine(hist(r)))}</p>
@@ -1344,7 +1344,7 @@ async function sendBooking(f){
     {const fresh=await rgInv(g.date,1);if(fresh)S.rgInv={...(S.rgInv||{}),...fresh}}
     if(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time,g.party)){toast('That seating and its waiting list have just filled. Pick another.');g.time=null;return rBook()}
     settle();
-    const bk={name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet,marketing:!!f.gnews.checked,nv:priv().noticeV||NOTICE_V};
+    const bk={name,phone,email,date:g.date,time:g.time,party:g.party,pref:g.sec,occasion:g.occ||'None',notes:f.gnotes.value.trim(),diet:g.diet,marketing:!!f.gnews.checked,nv:priv().noticeV||NOTICE_V,...(AD?{ad:AD}:{})};
     const pe=evPaid(g.date,g.time);let data,error,paid=null;
     if(pe){btn.textContent='Opening payment…';const res=await payBook(bk,pe);if(!res)return rBook();({data,error}=res);paid=pe}
     else{btn.textContent='Booking…';({data,error}=await sb.rpc('public_book',{p:bk}))}
@@ -1352,7 +1352,7 @@ async function sendBooking(f){
     try{localStorage.setItem(KEY,JSON.stringify({name,phone,email,diet:g.diet}))}catch(e){}
     const r={id:data.id,name,phone,date:g.date,time:g.time,party:g.party,section:data.section||'',status:data.status,occasion:g.occ||'None',diet:g.diet.slice(),messages:[],prepaid:Number(data.prepaid)||0,redeemable:paid?!!paid.redeemable:false};
     const evk=(evOn(g.date,g.time)||{}).tpl,mk=data.status==='waitlist'?'waitlist':evk&&tplOf(evk).body?evk:paid&&tplOf('paid').body?'paid':'confirm';r.messages=[{k:mk,by:'auto',at:new Date().toISOString(),t:fill(tplOf(mk).body,r)}];
-    {const pp={date:g.date,time:g.time,num_guests:g.party};if(paid){pp.value=Number(data.prepaid)||0;pp.currency='INR';pp.content_name=paid.title;pix('PaymentSuccessful',pp)}if(data.status==='waitlist')pix('ReservationWaitlisted',pp);else{pix('ReservationConfirmation',pp);pix('ReservationSuccessful',pp)}}
+    {const pp={date:g.date,time:g.time,num_guests:g.party};if(paid){pp.value=Number(data.prepaid)||0;pp.currency='INR';pp.content_name=paid.title;pix('PaymentSuccessful',pp)}if(data.status==='waitlist')pix('ReservationWaitlisted',pp);else{pix('ReservationConfirmation',pp);pix('ReservationSuccessful',Object.assign({value:g.party*3000,currency:'INR'},pp,{transaction_id:String(data.id||'')}))}}
     g.no=data.no||1;g.done=r;g.time=null;g.sec='any';g.occ='None';f.reset();prefill();rBook();loadPublic();
     if(innerWidth<900)$('#gpaper').scrollIntoView({behavior:'smooth',block:'start'})}
 
@@ -1582,6 +1582,8 @@ async function payConfirm(resp,o,pp){
 async function rgInv(from,days){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);try{const r=await fetch(SB_URL+'/functions/v1/reservego',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'inventory',from,days})});const j=await r.json();if(!j||!j.inventory)return null;return j.inventory}catch(e){return null}finally{clearTimeout(tm)}}
 // Meta pixel (same pixel and event names as the ReserveGo widget, so Brine's ads keep their signals). Guests only, never the team app; no names or numbers sent.
 const PIX_ID='1519536616177580';let pixOn=false;
+// Ad source for the booking: Google Ads click id, or a Meta ad with paid utm tags. Saved with the booking as 'ad' and shown to the team.
+const AD=(()=>{try{const q=new URLSearchParams(location.search);if(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))return 'Google Ad';const s=(q.get('utm_source')||'').toLowerCase(),m=(q.get('utm_medium')||'').toLowerCase();if(/facebook|instagram|^fb$|^ig$|meta/.test(s)&&/paid|cpc|ad/.test(m))return 'Meta Ad'}catch(e){}return ''})();
 const pixInit=()=>{if(pixOn||S.staff)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}
   // Google tag G-943VCMRJ9V (GA4 + Google Ads), the same tag the ReserveGo widget reported to. The home page passes the ad click id into this page's address.
   try{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-943VCMRJ9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-943VCMRJ9V')}catch(e){}};
