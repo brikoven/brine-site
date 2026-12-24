@@ -705,7 +705,7 @@ const NUMW=['','one','two','three','four'];
 const DIET=['Vegetarian','Vegan','Jain','Eggless','No pork','No beef','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy'];
 const ALLERGY=t=>/allerg/i.test(t);
 const pageAll=async mk=>{let out=[],i=0;for(;;){const {data,error}=await mk().range(i,i+999);if(error)return {error,data:out};out=out.concat(data||[]);if(!data||data.length<1000)return {data:out};i+=1000}};
-const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id,pay';
+const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id,pay,ad';
 const gkey=p=>{const d=String(p||'').replace(/\D/g,'');if(d.length<10||/^(\d)\1{9}$/.test(d.slice(-10)))return '';return d.length===10?'91'+d:d};
 const gOf=r=>S.guests[gkey(r.phone)]||{};
 const NOTICE_V='2026-12-07';
