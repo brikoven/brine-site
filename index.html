@@ -448,6 +448,78 @@ html.enq-open,html.enq-open body{overflow:hidden}
 @media (max-width:560px){.enq{padding-top:64px}.enq-card{transform:none;padding:20px 18px}.enq-grid{grid-template-columns:minmax(0,1fr)}}
 
 .enq-sum{margin-top:10px;padding-top:12px;border-top:.5px dotted #5E5347;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#16130F}
+/* ===== Unslop polish, whole page: 12px floor, real tap targets, one red, no repeated labels ===== */
+.lab,.ml,.mb-r,.mb-m,.open-btn,.close-btn,.cue-here,.f .lab,.enq-foot,.enq-send,.enq-sum,.mnav a.mwwu small{font-size:12px;letter-spacing:.08em}
+.res,.res:visited{height:40px;padding:0 16px}
+html[data-sec="reserve"] .dbar .res{background:#B7312C}
+.dbar .res:hover,.dbar .res:focus-visible{background:#8E241F !important}
+#kitchen .corner.bot{display:none}
+#kitchen .label [style*="font-size: 10px"],#kitchen .label [style*="font-size: 11px"]{font-size:12px !important}
+#kitchen .label .fld span[style*="15px"]{font-size:16px !important}
+#kitchen .label .lbl-open{min-height:44px;padding:0 16px;background:#16130F;color:#F6EFED;font-size:12px}
+#kitchen .label #openBar{background:none;color:#16130F;box-shadow:inset 0 0 0 1px #16130F;order:2}
+#kitchen .label .lbl-open:hover{background:#3a332c;color:#F6EFED}
+#reserve .rv-cap>.lab:first-child{display:none}
+#reserve .rv-eve,#reserve .rv-cap .lab,#reserve .rv-head .lab,#reserve .rv-foot,#reserve .rv-addr,#reserve .seo-links,#reserve .rv-facts dt{font-size:12px;letter-spacing:.06em}
+#reserve .rv-eve{gap:4px 16px}
+#reserve .rv-eve small{font-size:14px}
+#reserve .rv-note,#reserve .rv-wa{font-size:14px}
+#reserve .rv-facts dt{color:rgba(246,239,237,.72)}
+#reserve .rv-addr{color:rgba(246,239,237,.72)}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:760px){
+  .mlinks{height:34px;box-sizing:border-box}.ml{line-height:1;padding:7px 2px}
+  .mb-r{height:36px;background:#B7312C !important;letter-spacing:.08em}.mb-r:active{background:#8E241F !important}
+  .mb-m{height:36px;letter-spacing:.08em}
+  .mb-r,.mb-m{position:relative}.mb-r::after,.mb-m::after{content:'';position:absolute;inset:-6px 0}
+  .kf-foot,.kf-meta,.kf-f span,.kf-open,.kf-cock,.kf-tog,.fld span:first-child{font-size:12px !important;letter-spacing:.06em}
+  .kf-foot{gap:8px}.kf-open,.kf-cock,.kf-tog{position:relative}.kf-open::after,.kf-cock::after,.kf-tog::after{content:'';position:absolute;inset:-14px -6px}
+  #reserve .rv-note{font-size:14px}#reserve .rv-facts dd{font-size:16px}
+  #reserve .seo-links{gap:4px 20px}#reserve .seo-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:374px){.ml,.mb-r,.mb-m{font-size:11px;letter-spacing:.04em}.mlinks{gap:8px}}
+/* Unslop polish pass on #gather: spacing, one clear action, 12px floor, no dead space in the poster. */
+#gather{background:#080605;color:#F6EFED;font-family:var(--font-serif)}
+#gather .bleed{object-position:50% 62%}
+#gather .brief{gap:0;max-width:440px;bottom:calc(var(--i) + 48px)}
+#gather .brief h2{margin:0;font-weight:400;font-size:clamp(36px,3.4vw,48px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+#gather .brief .sub{margin:16px 0 0;font-size:17px;line-height:1.5;color:rgba(246,239,237,.86)}
+.u-btn{align-self:flex-start;margin-top:28px;height:48px;padding:0 20px;border:0;border-radius:0;background:#F6EFED;color:#16130F;font:700 12px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease,transform .1s ease}
+.u-btn:hover{background:#E0DACF}.u-btn:active{transform:scale(.98)}
+.u-btn:focus-visible{outline:2px solid #F6EFED;outline-offset:4px}
+#gather .ev{padding:20px;box-shadow:0 24px 48px -20px rgba(0,0,0,.7)}
+#gather .ev-top,#gather .ev-foot,#gather .ev-wa b,#gather .ev-date span,#gather .ev-k{font-size:12px;letter-spacing:.06em}
+#gather .ev-top{padding-bottom:8px;margin-bottom:12px}
+#gather .ev-grid{gap:12px}
+#gather .ev-t{font-size:16px}
+/* the event that is next takes the space an ended one leaves */
+#gather .ev-grid:has(.ev-feat[hidden]) .ev-tbr{min-height:68cqw;padding:16px;justify-content:flex-end;gap:12px}
+#gather .ev-grid:has(.ev-feat[hidden]) .ev-date{gap:12px;align-items:flex-end}
+#gather .ev-grid:has(.ev-feat[hidden]) .ev-date b{font-size:40cqw;line-height:.74}
+#gather .ev-grid:has(.ev-feat[hidden]) .ev-date span{font-size:max(14px,4cqw);padding-bottom:0}
+#gather .ev-grid:has(.ev-feat[hidden]) .ev-t{font-size:max(20px,6.6cqw);line-height:1.1;padding-top:8px}
+#gather .ev-band{margin:16px 0 12px -1cqw}
+#gather .ev-wa{margin:0;padding:12px 0;border-bottom-width:1.5px}
+#gather .ev-wa span{font-size:14px}
+#gather .ev-foot{margin-top:0;padding-top:12px;border-top:0}
+#gather .ev-book,#gather .ev-wa{transition:opacity .2s ease}#gather .ev-book:hover,#gather .ev-wa:hover{opacity:.65}
+@media (max-width:760px){
+  #gather .film::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,6,5,.9) 0 34%,rgba(8,6,5,.25) 70%)}
+  #gather .brief{display:flex !important;top:calc(86px + env(safe-area-inset-top) + 24px);bottom:auto;left:24px;right:24px;max-width:none}
+  #gather .brief h2{font-size:34px}
+  #gather .brief .sub{font-size:16px !important;margin-top:8px}
+  #gather .u-btn{margin-top:16px}
+  #gather .g-events{top:calc(86px + env(safe-area-inset-top) + 24px + 214px)}
+  #gather .ev{padding:16px}
+  #gather .ev-foot{display:flex}
+  #gather .ev-grid:has(.ev-feat[hidden]) .ev-tbr{min-height:52cqw}
+  #gather .ev-grid:has(.ev-feat[hidden]) .ev-date b{font-size:32cqw}
+}
+@media (prefers-reduced-motion:reduce){.u-btn,#gather .ev-book,#gather .ev-wa{transition:none}}
+@media (min-width:761px){#gather .film::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(8,6,5,.6),rgba(8,6,5,0) 48%)}}
+@media (max-width:760px){.flow>#gather{height:max(100%,800px) !important}}
+/* no events left: a small card, not an empty month */
+#gather .ev:not(:has([data-end]:not([hidden]))) :is(.ev-grid,.ev-band,.ev-top span+span){display:none}
 </style>
 <!-- Meta Pixel -->
 <div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
@@ -676,13 +748,9 @@ fbq('track', 'PageView');
 <div class="fgrain"></div>
 </div>
 <div class="brief">
-<span class="lab" style="color: rgba(246,239,237,0.85);">Grand gatherings</span>
-<p style="margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.32;">A place for grand gatherings.</p>
-<p class="sub" style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,239,237,0.75);">If it&rsquo;s a big celebration, this is the place for it. Tell us a bit about it and we&rsquo;ll get back to you.</p>
-<button type="button" class="open-btn" data-enquire>Plan a celebration</button>
-</div>
-<div class="corner bot lab" style="z-index: 2;">
-<span style="line-height: 0.8; color: rgba(246,239,237,0.8);">Grand gatherings</span>
+<h2>A place for grand gatherings</h2>
+<p class="sub">Room for up to 250 people. Tell us a bit about it and we&rsquo;ll get back to you.</p>
+<button type="button" class="u-btn" data-enquire>Plan a celebration</button>
 </div>
 </div>
 <div class="g-events">
@@ -706,7 +774,6 @@ fbq('track', 'PageView');
 </div>
 <div class="ev-band" aria-hidden="true">DECEMBER</div>
 <a class="ev-wa" href="https://wa.me/919901579587?text=Hi%20Brine%2C%20please%20send%20me%20news%20of%20events%20and%20new%20menus%20on%20WhatsApp." target="_blank" rel="noopener"><span>Hear about the next one first</span><b>Events on WhatsApp &rsaquo;</b></a>
-<div class="ev-gather"><p class="ev-gl">Grand gatherings</p><p class="ev-gt">If it&rsquo;s a big celebration, this is the place for it. Room for up to 250 people.</p><div class="ev-gfoot"><button type="button" class="ev-book" data-enquire>Plan a celebration</button><a href="#reserve" class="ev-book">Book a table</a></div></div>
 <footer class="ev-foot"><a href="#reserve" class="ev-book">Book a table</a><span>Indiranagar &middot; Tue&ndash;Sun</span></footer>
 </article>
 </div>

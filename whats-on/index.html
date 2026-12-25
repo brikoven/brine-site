@@ -81,6 +81,28 @@ footer.foot .in{max-width:1100px;margin:0 auto;display:grid;grid-template-column
 footer.foot p{margin:6px 0 0}
 footer.foot a{color:var(--bone)}
 @media(max-width:600px){dl.facts{grid-template-columns:1fr;gap:4px}dl.facts dd{margin-bottom:12px}.ev{grid-template-columns:72px minmax(0,1fr)}.ev .d b{font-size:40px}header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;padding:12px var(--g)}header.top .book{padding:9px 12px}header.top nav{grid-column:1/-1;grid-row:2;gap:18px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}}
+
+/* ===== Unslop polish: 12px floor, 44px targets, one red, aligned columns ===== */
+.lab,dl.facts dt,.paper h3,.c-role a,.c-roles h3,.q>label,.q>.ql,.pick-g,.role-desc b,.wc,.nav .back,.nav .next,.c-fit li::before,.app-prog span{font-size:12px;letter-spacing:.08em}
+.book,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px}
+.book{background:var(--red)}.book:hover{background:#8E241F}
+.ghost:hover{border-color:var(--bone)}
+.hero{padding-bottom:32px}
+.hero h1,.hev-in h1{margin-top:0;text-wrap:balance}
+.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.06}
+.ctas{gap:12px;margin-top:24px}
+.paper h2,.prose h2,.ev h2{line-height:1.15;text-wrap:balance}
+.prose h2{margin:48px 0 12px}
+dl.facts dt{color:var(--dim)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.faq details{padding:8px 0}
+.ev .d .lab{display:block;margin-top:8px}
+header.top nav a{padding:8px 0}
+.item .pr{font-size:14px;font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){header.top .book{padding:0 14px}header.top{gap:4px 14px}footer.foot a{display:inline-block;padding:4px 0}}
+@media(max-width:600px){.ev{grid-template-columns:84px minmax(0,1fr)}.ev .d .lab{white-space:nowrap;letter-spacing:.02em}}
+@media(max-width:374px){header.top nav{gap:14px}header.top nav a{letter-spacing:.04em}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://www.brine.kitchen/whats-on/", "name": "What’s on at Brine", "about": {"@id": "https://www.brine.kitchen/#restaurant"}}, {"@type": "Event", "name": "New Year’s Eve at Brine", "description": "The last night of the year at Brine.", "startDate": "2026-12-31", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Brine", "address": {"@type": "PostalAddress", "streetAddress": "872/B, 80 Feet Road, HAL 2nd Stage", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560038", "addressCountry": "IN"}}, "organizer": {"@type": "Organization", "name": "Brine", "url": "https://www.brine.kitchen/"}, "url": "https://www.brine.kitchen/whats-on/", "image": ["https://www.brine.kitchen/night-guests.jpg"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Brine", "item": "https://www.brine.kitchen/"}, {"@type": "ListItem", "position": 2, "name": "What’s on", "item": "https://www.brine.kitchen/whats-on/"}]}]}</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1519536616177580');fbq('track','PageView');</script>
@@ -158,8 +180,8 @@ footer.foot a{color:var(--bone)}
 <body>
 <header class="top"><a class="wm" href="/" aria-label="Brine, home"><img src="/wordmark-bone.svg" alt="Brine"></a><nav class="lab" aria-label="Pages"><a href="/menu/">Menu</a><a href="/celebrations/">Celebrations</a><a href="/whats-on/" aria-current="page">What’s on</a><a href="/about/">About</a></nav><a class="book lab" href="/#reserve">Book a table</a></header>
 <main>
-<div class="hero"><span class="lab">What&rsquo;s on</span><h1>What&rsquo;s on at Brine</h1><p>Nights and afternoons in the house, in Indiranagar.</p></div><div class="wrap prose" style="max-width:none"><h2 class="lab" style="font-size:11px;margin:10px 0 0;color:var(--dim)">Coming up</h2><article class="ev"><div class="d"><b>31</b><span class="lab">Dec &middot; Thu</span></div>
-<div><h2>New Year’s Eve at Brine</h2><p>The last night of the year at Brine.</p><p class="lab" style="margin-top:8px">Thursday, 31 December 2026</p></div></article>
+<div class="hero"><h1>What&rsquo;s on at Brine</h1><p>Nights and afternoons in the house, in Indiranagar.</p></div><div class="wrap"><h2 class="lab" style="margin:8px 0 0;color:var(--dim)">Coming up</h2><article class="ev"><div class="d"><b>31</b><span class="lab">Dec &middot; Thu</span></div>
+<div><h2>New Year’s Eve at Brine</h2><p>The last night of the year at Brine.</p></div></article>
 <p style="margin-top:26px;color:var(--dim)">Hear about the next one first: <a href="https://wa.me/919901579587?text=Hi%20Brine%2C%20please%20send%20me%20news%20of%20events%20and%20new%20menus%20on%20WhatsApp." rel="noopener">Events on WhatsApp</a>.</p></div>
 </main>
 <footer class="foot"><div class="in">
