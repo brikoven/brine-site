@@ -141,6 +141,10 @@ body:not(.staff) .staffnav{display:none}
 .fld .lab{font-size:10px;padding-top:4px}
 .bubble{background:#E4EBDD;color:#16130F;padding:10px 12px;margin:6px 0;white-space:pre-wrap;font-size:15px;line-height:1.45;border-radius:0 10px 10px 10px}
 .bubble small{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pmute)}
+.mglink{font-size:15px;margin:14px 0 10px;line-height:1.45}.mglink a{color:inherit}
+.mgx{display:block;margin:12px auto 0}
+.stamp.x{opacity:.55}
+#gpaper.mgedit #gform .f2,#gpaper.mgedit #gmore,#gpaper.mgedit .optin,#gpaper.mgedit #gform .fine,#gpaper.mgedit #demand{display:none!important}
 .pfoot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:.5px dashed #231F20}
 .ll{background:none;border:0;padding:6px 0;color:#16130F;cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-position:0 100%;background-size:100% 1px;background-repeat:no-repeat}
 .ll:hover{background-size:0 1px}
@@ -695,17 +699,17 @@ body.team .conn{width:10px}
 const SECS=[['bar','Bar Seating'],['barside','Bar Side'],['community','Community'],['lounge','Lounge'],['outdoors','Outdoors']];
 const DEF_SET={caps:{bar:14,barside:16,community:30,lounge:36,outdoors:24},first:'17:00',last:'23:00',step:120,dur:120,remind:3,maxParty:12,perSlot:{},maxCovers:111,waitPct:40,relDay:5,relTime:'17:00',weeks:2};
 const DEF_TPL={
-confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. Reply here if anything changes.\n872/B, 80 Feet Road, Indiranagar'},
+confirm:{label:'Booking confirmed',cat:'Utility',when:'Sent the moment a booking is made',body:'Hi {{name}}, your table at Brine is booked for {{party}} on {{date}}, {{seating}}. The table is yours for two hours, longer if the evening allows, and we hold it for 15 minutes past {{time}}. To change or cancel, use {{manage}} or reply here.\n872/B, 80 Feet Road, Indiranagar'},
 paid:{label:'Paid booking confirmed',cat:'Utility',when:'Sent when a paid booking, like New Year\'s Eve, is confirmed',body:'Hi {{name}}, you\'re booked for {{event}} at Brine: {{party}} on {{date}}, {{seating}}. We\'ve received your payment of {{paid}}, which comes off your food and drink bill on the night. {{refund}} Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar.'},
 remind:{label:'Reminder',cat:'Utility',when:'Sent before the table',body:'Hi {{name}}, we will see you today at {{time}}, table for {{party}}. We hold tables for 15 minutes, so if you are running late, just reply here and we will do what we can.'},
-change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes the date, time or guests',body:'Hi {{name}}, your booking at Brine is now {{date}}, {{seating}}, for {{party}}. Reply here if this does not suit.'},
+change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes the date, time or guests',body:'Hi {{name}}, your booking at Brine is now {{date}}, {{seating}}, for {{party}}. To change it again or cancel, use {{manage}} or reply here.'},
 cancel:{label:'Booking cancelled',cat:'Utility',when:'Sent when a booking is cancelled',body:'Hi {{name}}, your booking for {{date}}, {{seating}}, has been cancelled. We hope to host you another evening.'},
 nye2026:{label:"New Year's with Brine and Bar Find",cat:'Utility',when:'Sent in place of the usual confirmation for every booking on Thu 31 Dec 2026',body:"Hi {{name}}, you're booked for New Year's with Brine and Bar Find: {{party}} on Thu 31 Dec, {{seating}}. {{cover}} Bar Find's cocktail menu is on for this one night, with a limited menu from the Brine kitchen. Your table is yours for your seating, longer if there's room, and the bar stays open if you'd like to stay on. Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar."},
 cancelpaid:{label:'Paid booking cancelled',cat:'Utility',when:'Sent in place of Booking cancelled when the booking was paid online',body:'Hi {{name}}, your booking for {{event}} on {{date}} has been cancelled. {{refund_note}} We hope to host you another evening.'},
 noshow:{label:'Missed you',cat:'Utility',when:'Sent when a booking is marked a no-show',body:'Hi {{name}}, we held your table for {{party}} on {{date}}, {{seating}}, but missed you. If plans changed, no trouble at all. Reply here whenever you would like to book another evening.'},
 thanks:{label:'Thank you',cat:'Utility',when:'Sent after the visit',body:'Thank you for gathering with us, {{name}}. If you have a minute, reply with a word on how the {{occasion}} went. It reaches the kitchen and the bar.'},
-waitlist:{label:'Waiting list',cat:'Utility',when:'Sent when a guest joins the waiting list',body:'Hi {{name}}, you are on the waiting list for {{date}}, {{seating}}, for {{party}}. Tables often open up, and we will message you here the moment one does.'},
-promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}. It is yours, held for 15 minutes past {{time}}. Reply here if you can no longer make it.'},
+waitlist:{label:'Waiting list',cat:'Utility',when:'Sent when a guest joins the waiting list',body:'Hi {{name}}, you are on the waiting list for {{date}}, {{seating}}, for {{party}}. Tables often open up, and we will message you here the moment one does. To change or cancel, use {{manage}} or reply here.'},
+promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}. It is yours, held for 15 minutes past {{time}}. Can\'t make it? Cancel at {{manage}} or reply here.'},
 comeback:{label:'Come back',cat:'Marketing',when:'A week after a first visit, only to guests who opted in',body:'Hi {{name}}, it was good to have you at Brine. The kitchen and bar change with what is in the larder, so the next table will not be the same as the last. Book your next evening at brine.kitchen'}};
 const TK=Object.keys(DEF_TPL);
 const OCC=['None','Birthday','Anniversary','Date night','Get-together','Office party','Other'];
@@ -767,7 +771,9 @@ const stc=s=>STL[s]?s:'confirmed';
 const occ=r=>r.occasion&&r.occasion!=='None'?r.occasion:'';
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getDate()} ${MN[d.getMonth()]}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
 
-const S={wa:[],wsel:null,wseen:{},gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
+const MG_BASE='https://reservations.brine.kitchen/';
+const MG_TOK=(()=>{try{return(new URLSearchParams(location.search).get('m')||'').replace(/[^0-9a-f]/g,'').slice(0,40)}catch(e){return ''}})();
+const S={mg:null,wa:[],wsel:null,wseen:{},gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
 
 const DUR=()=>Number(S.set.dur||S.set.step||120);
 const evsOn=d=>(S.events||[]).filter(e=>e.date===d);
@@ -803,7 +809,7 @@ const until=d=>{let m=Math.max(0,Math.round((d-new Date())/6e4));const dd=Math.f
 const dayFull=d=>{const live=slots(d).filter(t=>!past(d,t));return live.length>0&&live.every(t=>slotFull(d,t)||rgLeft(d,t)<1)};
 const dayFill=d=>{const ss=slots(d);if(!ss.length)return 0;return ss.reduce((a,t)=>a+Math.min(maxCov(),covers(d,t)),0)/(maxCov()*ss.length)};
 const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-Date.parse(x.createdAt||0)<864e5).length;
-const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=rgVal(d,t);return v==null?0:Number(v)};
+const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=rgVal(d,t);if(v==null)return 0;const M=S.mg&&S.mg.edit&&S.mg.b;return Number(v)+(M&&M.status==='confirmed'&&M.date===d&&String(M.time).slice(0,5)===String(t).slice(0,5)?Number(M.party)||0:0)};
 const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
 const bookableBase=(d,t,p)=>!past(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
@@ -813,7 +819,7 @@ async function waCall(a){const {data}=await sb.auth.getSession();const t=data&&d
 const tplOf=k=>{const t=S.tpl[k]||{};return{...DEF_TPL[k],...Object.fromEntries(Object.entries(t).filter(([,v])=>v!=null)),updatedAt:t.updatedAt||t.updated_at}};
 const refundBy=(d,t,h)=>{if(Number(h)<0)return 'This booking is non-refundable.';const c=new Date(pd(d).getTime()+mins(t)*6e4-Number(h||48)*36e5);if(c<=new Date())return `As it's within ${Number(h||48)} hours of the night, this booking can't be refunded.`;return `Cancel by ${c.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','')}, ${c.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','').toLowerCase()} for a full refund.`};
 const refundNote=r=>{const p=r.pay||{},a=Number(p.amount||r.prepaid||0);if(!a)return '';if(Number(p.refund_hours??(evOn(r.date,r.time)||{}).refund_hours)<0)return `The ${inr(a)} cover is non-refundable.`;return p.refund==='none'?`As it was within ${Number(p.refund_hours||48)} hours of the night, the ${inr(a)} paid can't be refunded.`:`Your ${inr(a)} is being refunded to the account you paid from. Razorpay refunds usually reach you within 5–7 working days.`};
-const vars=r=>{const e=evOn(r.date,r.time);return {event:e?e.title:(r.pay&&r.pay.event)||'your evening',paid:inr(r.prepaid||(r.pay&&r.pay.amount)),refund_note:refundNote(r),cover:Number(r.prepaid||(r.pay&&r.pay.amount)||0)>0?`We've received your cover of ${inr(r.prepaid||(r.pay&&r.pay.amount))}, which comes off your food and drink bill on the night. ${e?refundBy(r.date,r.time,e.refund_hours):''}`.trim():"There's no cover charge for this seating.",refund:e?refundBy(r.date,r.time,e.refund_hours):'',seating:rng(r.time,r.date),name:String(r.name||'').trim().split(/\s+/)[0],party:`${r.party} ${Number(r.party)===1?'guest':'guests'}`,date:fd(r.date),time:ft(r.time),section:secName(r.section),occasion:occ(r)?occ(r).toLowerCase():'evening'}};
+const vars=r=>{const e=evOn(r.date,r.time);return {manage:r.manage?`${MG_BASE}?m=${r.manage}`:'your booking link',event:e?e.title:(r.pay&&r.pay.event)||'your evening',paid:inr(r.prepaid||(r.pay&&r.pay.amount)),refund_note:refundNote(r),cover:Number(r.prepaid||(r.pay&&r.pay.amount)||0)>0?`We've received your cover of ${inr(r.prepaid||(r.pay&&r.pay.amount))}, which comes off your food and drink bill on the night. ${e?refundBy(r.date,r.time,e.refund_hours):''}`.trim():"There's no cover charge for this seating.",refund:e?refundBy(r.date,r.time,e.refund_hours):'',seating:rng(r.time,r.date),name:String(r.name||'').trim().split(/\s+/)[0],party:`${r.party} ${Number(r.party)===1?'guest':'guests'}`,date:fd(r.date),time:ft(r.time),section:secName(r.section),occasion:occ(r)?occ(r).toLowerCase():'evening'}};
 const fill=(body,r)=>String(body).replace(/\{\{(\w+)\}\}/g,(m,k)=>vars(r)[k]??m);
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;return d};
 const waLink=(r,text)=>`https://wa.me/${waNum(r.phone)}?text=${encodeURIComponent(text)}`;
@@ -983,16 +989,19 @@ function rBook(){
   rCard()}
 
 function rCard(){
+  {const ed=!!(S.mg&&!S.staff&&!S.g.done&&S.mg.edit),ct=$('#gsteps .ctitle');ct.querySelector('h2').textContent=ed?'Change your booking':'Reserve a table';ct.querySelector('.lab').innerHTML=ed?'<button class="ll lab" type="button" id="mgback">Keep my booking</button>':'Two-hour seatings'}
+  if(S.mg&&!S.staff&&!S.g.done){$('#gpaper').classList.toggle('mgedit',!!S.mg.edit);if(!S.mg.edit)return rManage()}else{$('#gpaper').classList.remove('mgedit')}
   const g=S.g,c=$('#gcard');$('#gsteps').hidden=!!g.done;c.hidden=!g.done;
   if(g.done){const r=g.done,dd=Math.round((pd(r.date)-pd(today()))/864e5),wl=dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`;
     const inv=`Table booked at Brine: ${fd(r.date)}, ${rng(r.time,r.date)}, ${r.party} of us. 872/B, 80 Feet Road, Indiranagar. See you there.`;
     const W=r.status==='waitlist',fn=esc(String(r.name).trim().split(/\s+/)[0]);
-    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true">${W?`<span>Waiting list</span><b>No. ${pad(g.no||1)}</b>`:`<b style="padding:3px 2px">Confirmed</b>`}</div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`Held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div><div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
+    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true">${W?`<span>Waiting list</span><b>No. ${pad(g.no||1)}</b>`:`<b style="padding:3px 2px">Confirmed</b>`}</div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`Held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div>${r.manage?`<p class="mglink">Plans change? <a href="${MG_BASE}?m=${esc(r.manage)}">Change or cancel this booking</a> until 2 hours before your table. The link is in your WhatsApp too.</p>`:''}<div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
   c.innerHTML='';
   rBtn()}
 // The button stays locked while a booking or payment is on its way, so the minute refresh or a double tap can't send it twice.
 function rBtn(){
   if(S.sending)return;const g=S.g;
+  if(S.mg&&S.mg.edit){const b=$('#gsubmit'),M=S.mg.b,same=g.time===M.time&&g.date===M.date&&g.party===M.party,wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);b.disabled=!g.time||same;b.textContent=!g.time?'Choose a seating':same?'Pick a new date, seating or guests':`${wt?'Move to the waiting list':'Change to'} · ${g.party} · ${fd(g.date)} · ${rng(g.time,g.date)}`;return}
   const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);const pe=g.time&&evPaid(g.date,g.time);b.textContent=g.time?(pe?`Pay ${inr(pe.per_guest*g.party)} and book · ${fd(g.date)}`:`${wt?`Join waiting list for ${g.party}`:`Book for ${g.party}`} · ${fd(g.date)} · ${rng(g.time,g.date)}`):'Choose a seating'}
 
 function rDash(){
@@ -1276,6 +1285,10 @@ document.addEventListener('click',async e=>{
   else if(t.id==='pminus'){g.party=Math.max(1,g.party-1);rBook();if(inG)pix('PartySizeSelected',{num_guests:g.party})}
   else if(t.id==='pplus'){g.party=Math.min(40,g.party+1);rBook();if(inG)pix('PartySizeSelected',{num_guests:g.party})}
   else if(t.id==='again'){g.done=null;rBook()}
+  else if(t.id==='mgedit'){S.mg.edit=true;g.date=S.mg.b.date;g.time=S.mg.b.time;g.party=Number(S.mg.b.party)||2;rBook();$('#gsteps').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(t.id==='mgback'){S.mg.edit=false;g.time=null;rBook()}
+  else if(t.id==='mgcancel'){mgCancel()}
+  else if(t.id==='mgnew'){S.mg=null;history.replaceState(null,'',location.pathname+location.hash);g.time=null;loadPublic()}
   else if(t.id==='dprev'||t.id==='dnext'){S.date=addDays(S.date,t.id==='dprev'?-1:1);S.sel=null;rDash()}
   else if(t.id==='dtoday'){S.date=today();S.sel=null;rDash()}
   else if(t.id==='bprev'||t.id==='bnext'){S.bdate=addDays(S.bdate||today(),t.id==='bprev'?-1:1);render()}
@@ -1345,6 +1358,7 @@ const KEY='brine-guest';
 const prefill=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){$('#gname').value=v.name||'';$('#gphone').value=v.phone||'';$('#gemail').value=v.email||'';if(Array.isArray(v.diet))S.g.diet=v.diet.filter(d=>DIET.includes(d))}}catch(e){}};
 
 async function sendBooking(f){
+    if(S.mg&&S.mg.edit)return mgChange();
     const g=S.g,name=f.gname.value.trim(),phone=f.gphone.value.trim();
     if(!g.time)return toast('Choose a seating first.');
     pix('MakeReservationClicked',{date:g.date,time:g.time,num_guests:g.party});
@@ -1361,7 +1375,7 @@ async function sendBooking(f){
     else{btn.textContent='Booking…';({data,error}=await sb.rpc('public_book',{p:bk}))}
     if(error){const m=String(error.message||'');pix('ReservationNotConfirmed',{reason:m||'error',date:g.date,time:g.time,num_guests:g.party});toast(BOOKERR[m]||'Could not book just now. Please try again, or call us on +91 733 853 7171.');await loadPublic();return}
     try{localStorage.setItem(KEY,JSON.stringify({name,phone,email,diet:g.diet}))}catch(e){}
-    const r={id:data.id,name,phone,date:g.date,time:g.time,party:g.party,section:data.section||'',status:data.status,occasion:g.occ||'None',diet:g.diet.slice(),messages:[],prepaid:Number(data.prepaid)||0,redeemable:paid?!!paid.redeemable:false};
+    const r={id:data.id,manage:data.manage||'',name,phone,date:g.date,time:g.time,party:g.party,section:data.section||'',status:data.status,occasion:g.occ||'None',diet:g.diet.slice(),messages:[],prepaid:Number(data.prepaid)||0,redeemable:paid?!!paid.redeemable:false};
     const evk=(evOn(g.date,g.time)||{}).tpl,mk=data.status==='waitlist'?'waitlist':evk&&tplOf(evk).body?evk:paid&&tplOf('paid').body?'paid':'confirm';r.messages=[{k:mk,by:'auto',at:new Date().toISOString(),t:fill(tplOf(mk).body,r)}];
     {const pp={date:g.date,time:g.time,num_guests:g.party};if(paid){pp.value=Number(data.prepaid)||0;pp.currency='INR';pp.content_name=paid.title;pix('PaymentSuccessful',pp)}if(data.status==='waitlist')pix('ReservationWaitlisted',pp);else{pix('ReservationConfirmation',pp);pix('ReservationSuccessful',Object.assign({value:g.party*3000,currency:'INR'},pp,{transaction_id:String(data.id||'')}))}}
     g.no=data.no||1;g.done=r;g.time=null;g.sec='any';g.occ='None';f.reset();prefill();rBook();loadPublic();
@@ -1634,16 +1648,51 @@ async function rgInv(from,days){const ac=new AbortController(),tm=setTimeout(()=
 const PIX_ID='1519536616177580';let pixOn=false;
 // Ad source for the booking: Google Ads click id, or a Meta ad with paid utm tags. Saved with the booking as 'ad' and shown to the team.
 const AD=(()=>{try{const q=new URLSearchParams(location.search);const s=(q.get('utm_source')||'').toLowerCase(),m=(q.get('utm_medium')||'').toLowerCase();if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(/^google/.test(s)&&/cpc|ppc|paid/.test(m)))return 'Google Ad';if(/facebook|instagram|^fb$|^ig$|meta/.test(s)&&/paid|cpc|ad/.test(m))return 'Meta Ad'}catch(e){}return ''})();
-const pixInit=()=>{if(pixOn||S.staff)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}
+const pixInit=()=>{if(pixOn||S.staff||MG_TOK)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}
   // Google tag G-943VCMRJ9V (GA4 + Google Ads), the same tag the ReserveGo widget reported to. The home page passes the ad click id into this page's address.
   try{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-943VCMRJ9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-943VCMRJ9V')}catch(e){}};
 const pix=(name,params)=>{if(!pixOn||S.staff)return;const p=Object.assign({source:'Brine booking page'},params||{});try{if(window.fbq)fbq('trackCustom',name,p)}catch(e){}try{if(window.gtag)gtag('event',name,p)}catch(e){}};
+
+// ---- A guest's own booking: change or cancel from the private link (?m=token) --------------------------
+const MGERR={not_found:'We could not find that booking. Message us on WhatsApp and we will sort it out.',locked_late:'Changes close 2 hours before your table. Reply to us on WhatsApp instead.',locked_paid:'Paid bookings can\'t be changed online. Reply to us on WhatsApp and we will help.',locked_platform:'This booking was made through another app. Please change it there, or message us.',locked_cancelled:'This booking is already cancelled.',locked_done:'This booking can no longer be changed.',too_soon:'That seating starts in less than 2 hours. Pick a later one.',paid_seating:'That seating needs payment, so it can\'t be booked as a change. Pick another.',full:'That seating and its waiting list have just filled. Pick another.',party:'Online bookings take up to 12 guests. For more, please call us.',seating:'That seating is not available. Pick another.',window:'That date is not open for booking yet.',closed:'Brine is closed on Mondays.'};
+const MGWHY={late:'Changes close 2 hours before your table. If something comes up, reply to us on WhatsApp.',paid:'This is a paid booking, so it can\'t be changed or cancelled online. Reply to us on WhatsApp and we will help.',platform:'This booking was made through another app. Please change it there, or message us.',cancelled:'This booking is cancelled.',done:'We hope you enjoyed the evening.'};
+async function mgLoad(){
+  const {data,error}=await sb.rpc('guest_view',{tok:MG_TOK});
+  S.mg={tok:MG_TOK,b:error?null:data,err:error?String(error.message||''):'',edit:false};
+  if(data&&data.party)S.g.party=Number(data.party)||2}
+function mgDropOwn(){const M=S.mg&&S.mg.b;if(!M||!['confirmed','waitlist'].includes(M.status))return;
+  const i=S.res.findIndex(x=>x.date===M.date&&x.time===M.time&&Number(x.party)===Number(M.party)&&x.status===M.status);if(i>=0)S.res.splice(i,1)}
+function rManage(){
+  const c=$('#gcard'),M=S.mg.b;$('#gsteps').hidden=true;c.hidden=false;
+  if(!M){c.innerHTML=`<div class="ptop lab"><span>Your booking</span><span>Brine</span></div><h2 style="margin-top:14px">Booking not found</h2><p>${esc(MGERR[S.mg.err]||MGERR.not_found)}</p><div class="pfoot"><button class="ll lab" type="button" id="mgnew">Make a new booking</button></div>`;return}
+  const W=M.status==='waitlist',X=M.status==='cancelled',cut=new Date(M.cutoff);
+  const stamp=X?'<b style="padding:3px 2px">Cancelled</b>':W?`<span>Waiting list</span><b>No. ${pad(M.wait_no||1)}</b>`:['confirmed','seated'].includes(M.status)?'<b style="padding:3px 2px">Confirmed</b>':'<b style="padding:3px 2px">Visited</b>';
+  c.innerHTML=`<div class="ptop lab"><span>Your booking</span><span>${esc(M.occasion&&M.occasion!=='None'?M.occasion:'Brine')}</span></div><div class="stamp${X?' x':''}" aria-hidden="true">${stamp}</div><p class="when" style="margin:16px 0 0">${X?'Cancelled':(()=>{const dd=Math.round((pd(M.date)-pd(today()))/864e5);return dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`})()}</p><h2 style="margin-top:6px">${X?`See you another evening, ${esc(M.name)}.`:`Hi ${esc(M.name)}.`}</h2>${M.event?`<p class="when" style="margin:0 0 8px">${esc(M.event)}</p>`:''}<div class="fld"><span class="lab">Date</span><span>${fd(M.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(M.time,M.date)} · ${kind(M.time,M.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(M.party)}</span></div>${Number(M.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(M.prepaid)}</span></div>`:''}${M.can?`<p class="mglink">You can change or cancel until ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.</p><button class="res wide" type="button" id="mgedit">Change date, seating or guests</button><button class="ll lab mgx" type="button" id="mgcancel">Cancel this booking</button>`:`<p class="mglink">${esc(MGWHY[M.why]||'')}</p>`}<div class="pfoot"><button class="ll lab" type="button" id="mgnew">${X?'Book another evening':'Make a new booking'}</button></div>`}
+async function mgChange(){
+  const g=S.g,M=S.mg.b;if(!g.time)return toast('Choose a seating first.');if(evPaid(g.date,g.time))return toast(MGERR.paid_seating);
+  const btn=$('#gsubmit');btn.disabled=true;btn.textContent='Checking…';
+  {const fresh=await rgInv(g.date,1);if(fresh){S.rgInv={...(S.rgInv||{}),...fresh}}}
+  const ok=bookable(g.date,g.time,g.party,g.sec),wl=!ok&&waitOpen(g.date,g.time,g.party);
+  if(!ok&&!wl){toast(MGERR.full);g.time=null;return rBook()}
+  let allow=false;
+  if(!ok){if(M.status==='confirmed'&&!confirm('That seating is full. Move to its waiting list? You would give up your current table, and we will message you if one opens up.'))return rBook();allow=true}
+  btn.textContent='Changing…';settle();
+  let {data,error}=await sb.rpc('guest_change',{tok:S.mg.tok,d:g.date,t:g.time,n:g.party,allow_wait:allow});
+  if(error&&String(error.message)==='full_wait'){if(!confirm('That seating has just filled. Move to its waiting list? You would give up your current table.'))return rBook();({data,error}=await sb.rpc('guest_change',{tok:S.mg.tok,d:g.date,t:g.time,n:g.party,allow_wait:true}))}
+  if(error){toast(MGERR[String(error.message)]||'Could not change it just now. Please try again, or message us on WhatsApp.');await loadPublic();return}
+  S.mg.b=data;S.mg.edit=false;g.time=null;toast(data.status==='waitlist'?'Done. You are on the waiting list, and we have messaged you on WhatsApp.':'Done. Your booking is changed, and the new details are on WhatsApp.');await loadPublic();window.scrollTo({top:$('#gpaper').offsetTop-20,behavior:'smooth'})}
+async function mgCancel(){
+  if(!confirm('Cancel this booking? This can\'t be undone, though you are welcome to book again.'))return;
+  const {data,error}=await sb.rpc('guest_cancel',{tok:S.mg.tok});
+  if(error){toast(MGERR[String(error.message)]||'Could not cancel just now. Please try again, or message us on WhatsApp.');await mgLoad();return render()}
+  S.mg.b=data;toast('Your booking is cancelled. We have sent a note on WhatsApp.');await loadPublic()}
+
 async function loadPublic(){pixInit();
   const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
   if(inv)S.rgInv={...(S.rgInv||{}),...inv};else if(!S.rgInv)S.rgInv=null;
   if(error){$('#mode').textContent='Bookings cannot be reached just now. Please call us on +91 733 853 7171.';return}
   if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;S.events=data.events||[];S.ready=true;
-  if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}))}
+  if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}));mgDropOwn()}
   $('#mode').textContent='';render()}
 // First open: today's and coming bookings appear straight away; guests, history and notes follow.
 async function loadSoon(){
@@ -1697,13 +1746,14 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#lforgot'))ret
 async function boot(){
   await takeLinkTokens();
   prefill();route();
+  if(MG_TOK)await mgLoad();
   const {data}=TEAM?await sb.auth.getSession():{data:{session:null}};
   if(location.search.includes('code='))history.replaceState(null,'',location.pathname+location.hash);
   await onSession(data.session);showPw();
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-25-b';
+const APPV='brine-2026-12-25-c';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
