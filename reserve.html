@@ -702,6 +702,7 @@ change:{label:'Booking changed',cat:'Utility',when:'Sent when the team changes t
 cancel:{label:'Booking cancelled',cat:'Utility',when:'Sent when a booking is cancelled',body:'Hi {{name}}, your booking for {{date}}, {{seating}}, has been cancelled. We hope to host you another evening.'},
 nye2026:{label:"New Year's with Brine and Bar Find",cat:'Utility',when:'Sent in place of the usual confirmation for every booking on Thu 31 Dec 2026',body:"Hi {{name}}, you're booked for New Year's with Brine and Bar Find: {{party}} on Thu 31 Dec, {{seating}}. {{cover}} Bar Find's cocktail menu is on for this one night, with a limited menu from the Brine kitchen. Your table is yours for your seating, longer if there's room, and the bar stays open if you'd like to stay on. Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar."},
 cancelpaid:{label:'Paid booking cancelled',cat:'Utility',when:'Sent in place of Booking cancelled when the booking was paid online',body:'Hi {{name}}, your booking for {{event}} on {{date}} has been cancelled. {{refund_note}} We hope to host you another evening.'},
+noshow:{label:'Missed you',cat:'Utility',when:'Sent when a booking is marked a no-show',body:'Hi {{name}}, we held your table for {{party}} on {{date}}, {{seating}}, but missed you. If plans changed, no trouble at all. Reply here whenever you would like to book another evening.'},
 thanks:{label:'Thank you',cat:'Utility',when:'Sent after the visit',body:'Thank you for gathering with us, {{name}}. If you have a minute, reply with a word on how the {{occasion}} went. It reaches the kitchen and the bar.'},
 waitlist:{label:'Waiting list',cat:'Utility',when:'Sent when a guest joins the waiting list',body:'Hi {{name}}, you are on the waiting list for {{date}}, {{seating}}, for {{party}}. Tables often open up, and we will message you here the moment one does.'},
 promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}. It is yours, held for 15 minutes past {{time}}. Reply here if you can no longer make it.'},
@@ -1296,6 +1297,7 @@ document.addEventListener('click',async e=>{
     if(fromWait&&n.status==='confirmed'){n=withMsg(n,'promoted','auto')}
     else if(n.status==='cancelled'&&!fromWait)n=withMsg(n,'cancel','auto');
     if(n.status==='completed')n=withMsg(n,'thanks','auto');
+    if(n.status==='noshow'&&r.status!=='noshow'&&!(r.messages||[]).some(m=>m.k==='noshow'))n=withMsg(n,'noshow','auto');
     settle();if(!(await putRes(n)))return;
     rDash();toast(fromWait&&n.status==='confirmed'?`${r.name} has a table${covLeft(n.date,n.time)<0?` (the seating is now ${-covLeft(n.date,n.time)} over ${maxCov()} guests)`:''}. They are told on WhatsApp.`:fromWait?'Removed from the waiting list.':n.status==='cancelled'?'Cancelled. The guest is told on WhatsApp, and anyone on the waiting list who fits moves up.':n.status==='completed'?'Completed. A thank-you is queued.':`Marked ${STL[n.status].toLowerCase()}.`)}
   else if(t.dataset.act==='save'){const r=S.res.find(x=>x.id===S.sel);if(!r)return;
@@ -1701,7 +1703,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-25-a';
+const APPV='brine-2026-12-25-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
