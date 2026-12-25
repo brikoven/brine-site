@@ -7,6 +7,13 @@
 <title>Reserve a table · Brine</title>
 <meta name="description" content="Book a table at Brine, Indiranagar. Two-hour seatings, Tuesday to Sunday, 5pm to 1am.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0f0e0d">
 <link rel="preload" href="ESDokument-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="AugerMono-Medium.otf" as="font" type="font/otf" crossorigin>
 <script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
@@ -54,6 +61,8 @@ html.embed .ctitle{display:none}
 .top nav a:hover,.top nav a:focus-visible,.top nav a[aria-current=page]{background-size:100% 1px}
 .conn{flex:none;width:18px;height:1px;background:rgba(246,239,237,.45)}
 .staffnav{display:contents}
+.top nav .navbtn{flex:none;background:none;border:0;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:8px 0;cursor:pointer}.top nav .navbtn i{font-style:normal;color:var(--red2,#d9645c)}
+.adlg{background:#16130F;color:#F6EFED;border:.5px solid rgba(246,239,237,.3);max-width:420px;width:calc(100% - 32px);padding:20px 20px 14px}.adlg::backdrop{background:rgba(0,0,0,.6)}.adlg h3{margin:0 0 10px;font-size:20px;font-weight:500}.adlg p{font-size:14px;line-height:1.5;margin:0 0 12px}.adlg .sm{font-size:12px;opacity:.75}.adlg .achk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 10px;cursor:pointer}.adlg .achk input{margin-top:3px;width:18px;height:18px;accent-color:#B3312B}.adlg .arow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.adlg .btn.ghost{color:#F6EFED;border-color:rgba(246,239,237,.6);background:transparent}
 body.team nav>a[href="#book"],body.team .staffnav>.conn:first-child{display:none}
 body:not(.team) .staffnav{display:none!important}
 body:not(.staff) .staffnav{display:none}
@@ -1543,13 +1552,52 @@ document.addEventListener('click',async e=>{
 const STAFF_V=['dashboard','inbox','guests','kitchen','bar','reports','messages','campaigns','data','settings'];
 const views=()=>S.foh?STAFF_V:[S.role,'reports'];
 const NAVN={dashboard:'Team',inbox:'Inbox',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',campaigns:'News',data:'Privacy',settings:'Settings'};
-function setNav(){const sn=document.querySelector('.staffnav');const u=unreadAll();if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}${v==='inbox'&&u?`<b class="ubadge navn" aria-label="${u} unread">${u}</b>`:''}</a>`).join('');document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'))}
+function setNav(){const sn=document.querySelector('.staffnav');const u=unreadAll();if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}${v==='inbox'&&u?`<b class="ubadge navn" aria-label="${u} unread">${u}</b>`:''}</a>`).join('')+(TEAM&&S.staff?`<span class="conn" aria-hidden="true"></span><button type="button" class="navbtn" data-act="alerts">Alerts${P.st.on?' <i>on</i>':''}</button>`:'');if(TEAM&&S.staff){setBadge();if(!P.inited){P.inited=true;pushInit()}}document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'))}
 const EMBED=/[?&]embed\b/.test(location.search);
 const TEAM=!EMBED&&(/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search));
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
 const route=()=>{const h=location.hash.slice(1);if(h==='privacy'){S.route='privacy'}else if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 setInterval(()=>{if(S.route==='book'&&!$('#v-book').contains(document.activeElement))rBook();if(S.route==='dashboard'&&S.date===today()&&!$('#v-dashboard').contains(document.activeElement))rLedger(dayRes(S.date))},60000);
+
+// ---------- Phone alerts (Web Push) and the number on the app icon ----------
+// Each phone turns alerts on here. The server pushes new bookings (not ones the team typed in) and incoming WhatsApp
+// messages. The icon shows unread WhatsApp messages plus bookings since this phone last had the app open.
+const P={reg:null,sub:null,st:{on:false},busy:false,inited:false};
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const b64u8=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+function setBadge(){if(!('setAppBadge' in navigator))return;const n=unreadAll();try{n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+async function pushInit(){if(!pushOK())return;try{P.reg=await navigator.serviceWorker.register('/sw.js');P.sub=await P.reg.pushManager.getSubscription();
+  if(P.sub){const r=await sb.rpc('push_status',{ep:P.sub.endpoint});P.st=r.data||{on:false};if(P.st.on)sb.rpc('push_seen',{ep:P.sub.endpoint})}}catch(e){console.warn('alerts',e)}setNav()}
+function alertsDlg(){let d=document.getElementById('alertsdlg');if(!d){d=document.createElement('dialog');d.id='alertsdlg';d.className='adlg';document.body.appendChild(d)}
+  const can=pushOK(),perm=can?Notification.permission:'';let b;
+  if(isIOS()&&!standalone())b=`<p>Alerts work in the Brine app on your Home Screen. In Safari tap Share, then Add to Home Screen. Open Brine from that icon, sign in and come back to Alerts.</p>`;
+  else if(!can)b=`<p>This browser can't show alerts. On iPhone, open Brine from its Home Screen icon (iOS 16.4 or later).</p>`;
+  else if(perm==='denied')b=`<p>Alerts are blocked for this app. On iPhone go to Settings, Notifications, Brine and turn on Allow Notifications, then come back here.</p>`;
+  else{const on=P.st.on;b=`<p>${on?'Alerts are on for this phone.':'Get an alert on this phone for:'}</p>
+    <label class="achk"><input type="checkbox" id="a-book" ${!on||P.st.bookings?'checked':''}><span>New bookings from the website, platforms and ReserveGo</span></label>
+    <label class="achk"><input type="checkbox" id="a-wa" ${!on||P.st.wa?'checked':''}><span>WhatsApp messages from guests</span></label>
+    <p class="sm">The app icon shows unread WhatsApp messages plus bookings since you last opened the app.</p>
+    <div class="arow"><button type="button" class="btn" data-act="alerts-on">${on?'Save':'Turn on alerts'}</button>${on?'<button type="button" class="btn ghost" data-act="alerts-test">Send a test</button><button type="button" class="btn ghost" data-act="alerts-off">Turn off</button>':''}</div>`}
+  d.innerHTML=`<h3>Alerts on this phone</h3>${b}<div class="arow"><button type="button" class="btn ghost" data-act="alerts-close">Close</button></div>`;if(!d.open)d.showModal()}
+async function alertsOn(){if(P.busy)return;P.busy=true;const prefs={bookings:!!(document.getElementById('a-book')||{}).checked,wa:!!(document.getElementById('a-wa')||{}).checked};
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Alerts are not allowed on this phone. You can allow them in Settings, Notifications, Brine.');alertsDlg();return}
+    if(!P.reg)P.reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+    let sub=await P.reg.pushManager.getSubscription();
+    if(!sub){const k=await(await fetch(SB_URL+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"key"}'})).json();
+      sub=await P.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(k.key)})}
+    const {error}=await sb.rpc('push_subscribe',{sub:sub.toJSON(),prefs});if(error)throw error;
+    P.sub=sub;P.st={on:true,...prefs};setNav();alertsDlg();toast('Alerts are on for this phone.')}
+  catch(e){console.error('alerts',e);toast('Could not turn on alerts just now. Try again.')}finally{P.busy=false}}
+async function alertsTest(){if(!P.sub)return;try{const r=await(await fetch(SB_URL+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'test',endpoint:P.sub.endpoint})})).json();
+  toast(r.sent?'Test sent. It should arrive in a few seconds.':'The test could not be sent. Turn alerts off and on again.')}catch(e){toast('The test could not be sent just now.')}}
+async function alertsOff(){try{if(P.sub){await sb.rpc('push_unsubscribe',{ep:P.sub.endpoint});await P.sub.unsubscribe()}}catch(e){}P.sub=null;P.st={on:false};try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}setNav();alertsDlg();toast('Alerts are off for this phone.')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="alerts"]');if(!b)return;const a=b.dataset.act;
+  if(a==='alerts')alertsDlg();else if(a==='alerts-on')alertsOn();else if(a==='alerts-test')alertsTest();else if(a==='alerts-off')alertsOff();else if(a==='alerts-close')document.getElementById('alertsdlg').close()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!TEAM||!S.staff)return;setBadge();if(P.sub&&P.st.on)sb.rpc('push_seen',{ep:P.sub.endpoint})});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='brine-open'){try{const u=new URL(e.data.url);if(u.hash&&u.hash!==location.hash)location.hash=u.hash}catch(_){}}});
 
 const SB_URL='https://zswkxtfrqyhbyjkeqjfr.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpzd2t4dGZycXloYnlqa2VxamZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NzEyMjEsImV4cCI6MjExMjA0NzIyMX0.L98ZWBgg5AZOw_D4XhgnjRBc6yh3BVkuvF2kYpTRbeA';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
@@ -1653,7 +1701,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-24-a';
+const APPV='brine-2026-12-25-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
