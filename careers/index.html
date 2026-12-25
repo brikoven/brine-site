@@ -81,6 +81,28 @@ footer.foot .in{max-width:1100px;margin:0 auto;display:grid;grid-template-column
 footer.foot p{margin:6px 0 0}
 footer.foot a{color:var(--bone)}
 @media(max-width:600px){dl.facts{grid-template-columns:1fr;gap:4px}dl.facts dd{margin-bottom:12px}.ev{grid-template-columns:72px minmax(0,1fr)}.ev .d b{font-size:40px}header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;padding:12px var(--g)}header.top .book{padding:9px 12px}header.top nav{grid-column:1/-1;grid-row:2;gap:18px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}}
+
+/* ===== Unslop polish: 12px floor, 44px targets, one red, aligned columns ===== */
+.lab,dl.facts dt,.paper h3,.c-role a,.c-roles h3,.q>label,.q>.ql,.pick-g,.role-desc b,.wc,.nav .back,.nav .next,.c-fit li::before,.app-prog span{font-size:12px;letter-spacing:.08em}
+.book,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px}
+.book{background:var(--red)}.book:hover{background:#8E241F}
+.ghost:hover{border-color:var(--bone)}
+.hero{padding-bottom:32px}
+.hero h1,.hev-in h1{margin-top:0;text-wrap:balance}
+.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.06}
+.ctas{gap:12px;margin-top:24px}
+.paper h2,.prose h2,.ev h2{line-height:1.15;text-wrap:balance}
+.prose h2{margin:48px 0 12px}
+dl.facts dt{color:var(--dim)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.faq details{padding:8px 0}
+.ev .d .lab{display:block;margin-top:8px}
+header.top nav a{padding:8px 0}
+.item .pr{font-size:14px;font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){header.top .book{padding:0 14px}header.top{gap:4px 14px}footer.foot a{display:inline-block;padding:4px 0}}
+@media(max-width:374px){header.top nav{gap:14px}header.top nav a{letter-spacing:.04em}}
+.c-fit>h2{font-size:clamp(26px,2.6vw,32px)}@media(max-width:520px){.app-prog span{font-size:0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Careers at Brine", "url": "https://www.brine.kitchen/careers/", "about": {"@type": "Organization", "name": "Brine", "parentOrganization": {"@type": "Organization", "name": "Brik Oven Pvt Ltd"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Brine", "item": "https://www.brine.kitchen/"}, {"@type": "ListItem", "position": 2, "name": "Careers at Brine · Restaurant and bar jobs in Indiranagar, Bengaluru", "item": "https://www.brine.kitchen/careers/"}]}]}</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1519536616177580');fbq('track','PageView');</script>
@@ -240,7 +262,7 @@ footer.foot a{color:var(--bone)}
 </style>
 <section class="hev c-hero"><img class="hev-img" src="/xmas-team.jpg" alt="The Brine team outside the house on 80 Feet Road" fetchpriority="high">
 <div class="hev-in">
-<span class="lab">Careers &middot; Indiranagar, Bengaluru</span>
+
 <h1>Work at Brine</h1>
 <p>Bring your ideas, your personality and your own take on hospitality. If you like what you do and want to get better at it, join us.</p>
 <p>We&rsquo;re hiring for the floor, the bar, the kitchen and our creative team.</p>
@@ -248,14 +270,13 @@ footer.foot a{color:var(--bone)}
 </div></section>
 
 <section class="c-band">
-<span class="lab">How we work</span>
 <div class="c-two">
 <div><h2 style="font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:8px 0 16px">We&rsquo;re no masters. We keep learning.</h2>
 <p>Brine is a big old house on 80 Feet Road, and most nights it&rsquo;s full: birthdays, anniversaries, long tables of friends, people who came for one drink and stayed for dinner. Our job is to make every one of those evenings feel looked after.</p>
 <p>The kitchen and the bar share one larder and keep adding to it. A ferment someone wanted to try, a syrup from a fruit that was only around for a week, a dish that began as staff food. A lot of what&rsquo;s on the menu started with someone on the team asking &ldquo;what if?&rdquo;</p>
 <p>The floor works the same way. How we greet a table, how we run a big night, what&rsquo;s playing. If you have a better idea, we want to hear it.</p></div>
 <div class="paper c-fit">
-<span class="lab">Who fits in here</span>
+<h2>Who fits in here</h2>
 <p class="c-intro">Curiosity matters more to us than a perfect CV. You&rsquo;ll probably like it here if you:</p>
 <ol><li><b>Ask why, then go and find out.</b><span>You taste everything, read up on a spirit on the way home, keep a jar of something going on the windowsill.</span></li><li><b>Try things.</b><span>You&rsquo;d rather test an idea on a quiet Tuesday than wait to be asked.</span></li><li><b>Notice people.</b><span>You can tell a table that wants to chat from one that wants to be left alone.</span></li><li><b>Enjoy a full room.</b><span>Big groups, music on, a packed Saturday, and you stay warm through all of it.</span></li><li><b>Bring something of your own.</b><span>A drink, a better way to run the pass, a song for the playlist. Say it out loud.</span></li><li><b>Want to get better.</b><span>And help the person next to you get better too.</span></li></ol>
 <p class="c-close">Experience helps, but it isn&rsquo;t everything. If you&rsquo;re new to restaurants and this sounds like you, apply anyway.</p>
@@ -267,7 +288,6 @@ footer.foot a{color:var(--bone)}
 <section class="c-band" id="apply" style="padding-bottom:70px">
 <div class="c-apply">
 <div class="c-side">
-<span class="lab">Apply</span>
 <h2 style="font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:8px 0 16px">Tell us about you</h2>
 <p>Four short steps. We&rsquo;d love a few lines in your own words too: they&rsquo;re optional, but they&rsquo;re how we get to know you before we meet, so we read those applications first.</p>
 <p>Write in whichever language you&rsquo;re most comfortable in.</p>
