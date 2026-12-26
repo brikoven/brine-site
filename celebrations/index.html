@@ -154,6 +154,18 @@ footer.foot a{color:var(--bone)}
   });
 })();
 </script>
+<style id="feel">
+/* Feel (Apple design pass, 26 Dec 2026): instant press feedback, no double-tap delay, visible keyboard focus, and gentler settings respected */
+a,button,label,select,summary,input,textarea,[role=button]{touch-action:manipulation}
+:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]){transition:scale .12s ease-out;-webkit-tap-highlight-color:transparent}
+:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]):active:not(:disabled){scale:.97}
+:where(a,button,summary,[role=button],[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+main a:not(.book):active{opacity:.6}
+.hero h1,.hev-in h1{letter-spacing:-.02em}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]){transition:none}}
+</style>
 </head>
 <body>
 <header class="top"><a class="wm" href="/" aria-label="Brine, home"><img src="/wordmark-bone.svg" alt="Brine"></a><nav class="lab" aria-label="Pages"><a href="/menu/">Menu</a><a href="/celebrations/" aria-current="page">Celebrations</a><a href="/whats-on/">What’s on</a><a href="/about/">About</a></nav><a class="book lab" href="/#reserve">Book a table</a></header>
