@@ -570,6 +570,17 @@ fbq('track', 'PageView');
   });
 })();
 </script>
+<style id="feel">
+/* Feel (Apple design pass, 26 Dec 2026): instant press feedback, no double-tap delay, visible keyboard focus, and gentler settings respected */
+a,button,label,select,summary,input,textarea,[role=button]{touch-action:manipulation}
+:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]){transition:scale .12s ease-out;-webkit-tap-highlight-color:transparent}
+:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]):active:not(:disabled){scale:.97}
+:where(a,button,summary,[role=button],[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nl:active,.ll:active,.cue:active,.clink:active,.menu-link:active,.wwu:active,#reserve .seo-links a:active{opacity:.6}
+.nye-tix:active,.ev-go:active{filter:brightness(.92)}
+@media (prefers-contrast:more){.stmt,.lab{color:#fff !important;text-shadow:0 0 6px #000}}
+@media (prefers-reduced-motion:reduce){:where(.book,.res,.enq-send,.ev-book,.open-btn,.x-btn,.kf-arr,.mb-r,.mb-m,button,[role=button],input[type=submit]){transition:none}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1519536616177580&ev=PageView&noscript=1"></noscript>
