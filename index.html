@@ -1338,5 +1338,33 @@ fbq('track', 'PageView');
     setTimeout(track, 60);
   })();
 </script>
+<script>
+// Paid seatings in the booking box: open Razorpay over the whole page instead of inside the box.
+// The box asks (pay-open), this page opens Razorpay's own checkout, and hands the result straight back to the box, which confirms the table.
+(function () {
+  var BOX = 'https://reservations.brine.kitchen', rzp = null;
+  function load() {
+    return rzp || (rzp = new Promise(function (ok, no) {
+      if (window.Razorpay) return ok();
+      var s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.async = true;
+      s.onload = ok; s.onerror = function () { rzp = null; no(); }; document.head.appendChild(s);
+    }));
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== BOX || !e.data || e.data.brine !== 'pay-open' || !e.data.opts || !e.data.opts.order_id) return;
+    var box = e.source, o = e.data.opts, id = o.order_id, frame = document.querySelector('iframe.rg');
+    var say = function (m) { m.order_id = id; try { box.postMessage(m, BOX); } catch (x) {} };
+    say({ brine: 'pay-ack' });
+    load().then(function () {
+      var done = false;
+      o.handler = function (resp) { done = true; say({ brine: 'pay-done', resp: resp }); if (frame) frame.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      o.modal = { confirm_close: true, ondismiss: function () { if (!done) say({ brine: 'pay-dismiss' }); } };
+      var r = new Razorpay(o);
+      r.on('payment.failed', function (f) { say({ brine: 'pay-failed', reason: (f && f.error && f.error.reason) || '' }); });
+      r.open();
+    }, function () { say({ brine: 'pay-dismiss' }); });
+  });
+})();
+</script>
 </body>
 </html>

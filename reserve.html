@@ -144,6 +144,7 @@ body:not(.staff) .staffnav{display:none}
 .fld .lab{font-size:10px;padding-top:4px}
 .bubble{background:#E4EBDD;color:#16130F;padding:10px 12px;margin:6px 0;white-space:pre-wrap;font-size:15px;line-height:1.45;border-radius:0 10px 10px 10px}
 .bubble small{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pmute)}
+.paidok{margin:0 0 12px;font-size:16px;font-weight:600}
 .mglink{font-size:15px;margin:14px 0 10px;line-height:1.45}.mglink a{color:inherit}
 .mgx{display:block;margin:12px auto 0}
 .stamp.x{opacity:.55}
@@ -1000,7 +1001,7 @@ function rCard(){
   if(g.done){const r=g.done,dd=Math.round((pd(r.date)-pd(today()))/864e5),wl=dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`;
     const inv=`Table booked at Brine: ${fd(r.date)}, ${rng(r.time,r.date)}, ${r.party} of us. 872/B, 80 Feet Road, Indiranagar. See you there.`;
     const W=r.status==='waitlist',fn=esc(String(r.name).trim().split(/\s+/)[0]);
-    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true">${W?`<span>Waiting list</span><b>No. ${pad(g.no||1)}</b>`:`<b style="padding:3px 2px">Confirmed</b>`}</div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`Held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div>${r.manage?`<p class="mglink">Plans change? <a href="${MG_BASE}?m=${esc(r.manage)}">Change or cancel this booking</a> until 2 hours before your table. The link is in your WhatsApp too.</p>`:''}<div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
+    c.innerHTML=`<div class="ptop lab"><span>${W?'Waiting list':'Table booking'}</span><span>${esc(r.occasion&&r.occasion!=='None'?r.occasion:'Brine')}</span></div><div class="stamp" aria-hidden="true">${W?`<span>Waiting list</span><b>No. ${pad(g.no||1)}</b>`:`<b style="padding:3px 2px">Confirmed</b>`}</div><p class="when" style="margin:16px 0 0">${wl}</p><h2 style="margin-top:6px">${W?`You are on the list, ${fn}.`:`See you soon, ${fn}.`}</h2>${!W&&Number(r.prepaid)>0?`<p class="paidok">Payment received. Your table is booked, and the details are on WhatsApp.</p>`:''}${W?'<p style="margin:0 0 12px;font-size:16px">That seating is full. Tables often open up, and if one does you will get it automatically, with a message on WhatsApp.</p>':''}<div class="fld"><span class="lab">Date</span><span>${fd(r.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(r.time,r.date)} · ${kind(r.time,r.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(r.party)}</span></div>${Number(r.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(r.prepaid)}${r.redeemable?', adjusted against your bill':''}</span></div>`:''}<div class="fld"><span class="lab">Table</span><span>${W?'Given when one opens up':`Held till ${ft(hm(mins(r.time)+15))}`}</span></div>${W?'':`<a class="res share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inv)}">Tell your table on WhatsApp</a>`}<p class="lab" style="margin:16px 0 4px;font-size:10px">Sent to ${esc(r.phone)} on WhatsApp</p><div class="bubble">${esc((r.messages||[])[0]?.t||'')}</div>${r.manage?`<p class="mglink">Plans change? <a href="${MG_BASE}?m=${esc(r.manage)}">Change or cancel this booking</a> until 2 hours before your table. The link is in your WhatsApp too.</p>`:''}<div class="pfoot"><button class="ll lab" type="button" id="again">Make another booking</button></div>`;$('#gsubmit').disabled=true;return}
   c.innerHTML='';
   rBtn()}
 // The button stays locked while a booking or payment is on its way, so the minute refresh or a double tap can't send it twice.
@@ -1634,6 +1635,10 @@ async function payBook(bk,ev){
   if(!o||!o.order_id){pix('ReservationNotConfirmed',{reason:(o&&o.error)||'order',date:bk.date,time:bk.time,num_guests:bk.party});toast((o&&o.message)||'Could not open the payment. Please try again, or call us on +91 733 853 7171.');if(o&&o.error==='full')loadPublic();return null}
   if(!window.Razorpay){toast('The payment window did not load. Check your connection and try again.');return null}
   const pp={date:bk.date,time:bk.time,num_guests:bk.party,value:o.amount/100,currency:'INR',content_name:o.title};pix('InitiateCheckout',pp);
+  const desc=`${o.title} · ${bk.party} guest${bk.party>1?'s':''} · ${fd(bk.date)}`;
+  // Inside the website's booking box, the website opens Razorpay over the whole page (not squeezed into the box), then hands the result back here
+  if(EMBED&&window.parent!==window){const r=await parentPay({key:o.key,order_id:o.order_id,amount:o.amount,currency:o.currency||'INR',name:'Brine',description:desc,image:'https://www.brine.kitchen/apple-touch-icon.png',prefill:o.prefill,notes:{date:bk.date,seating:bk.time},theme:{color:'#B3312B'},retry:{enabled:true,max_count:4}},pp);
+    if(r!=='nohost'){if(!r){pix('PaymentCancelled',pp);toast('Payment not completed, so the table is not booked yet.');return null}$('#gsubmit').textContent='Confirming your table…';return await payConfirm(r,o,pp)}}
   return new Promise(done=>{
     const rz=new Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:o.currency||'INR',name:'Brine',
       description:`${o.title} · ${bk.party} guest${bk.party>1?'s':''} · ${fd(bk.date)}`,image:'https://www.brine.kitchen/apple-touch-icon.png',
@@ -1642,6 +1647,16 @@ async function payBook(bk,ev){
       handler:async resp=>{$('#gsubmit').textContent='Confirming your table…';done(await payConfirm(resp,o,pp))}});
     rz.on('payment.failed',e=>pix('PaymentFailed',{...pp,reason:(e&&e.error&&e.error.reason)||''}));
     rz.open()})}
+const PARENT_OK=/^https:\/\/(www\.)?brine\.kitchen$/;
+function parentPay(opts,pp){return new Promise(done=>{let acked=false,fin=false;
+  const end=v=>{if(fin)return;fin=true;removeEventListener('message',on);done(v)};
+  const on=e=>{if(!PARENT_OK.test(e.origin)||e.source!==window.parent)return;const m=e.data||{};if(m.brine==='pay-ack'&&m.order_id===opts.order_id)acked=true;
+    else if(m.brine==='pay-failed'&&m.order_id===opts.order_id)pix('PaymentFailed',{...pp,reason:m.reason||''});
+    else if(m.brine==='pay-done'&&m.order_id===opts.order_id)end(m.resp||null);
+    else if(m.brine==='pay-dismiss'&&m.order_id===opts.order_id)end(null)};
+  addEventListener('message',on);
+  try{window.parent.postMessage({brine:'pay-open',opts},'*')}catch(e){}
+  setTimeout(()=>{if(!acked)end('nohost')},1500)})}
 async function payConfirm(resp,o,pp){
   let v=await payCall({action:'verify',order_id:resp.razorpay_order_id||o.order_id,payment_id:resp.razorpay_payment_id,signature:resp.razorpay_signature});
   for(let i=0;i<12&&!(v&&(v.id||v.refund));i++){await new Promise(r=>setTimeout(r,2500));v=await payCall({action:'status',order_id:o.order_id})}
@@ -1758,7 +1773,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-26-c';
+const APPV='brine-2026-12-26-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
