@@ -28,6 +28,9 @@
 @font-face{font-family:'ES Dokument';src:url('ESDokument-Regular.otf') format('opentype');font-weight:400 600;font-display:swap}
 :root{color-scheme:dark;--mono:'Auger Mono',ui-monospace,Menlo,monospace;--serif:'ES Dokument',ui-serif,Georgia,serif;--ink:#F6EFED;--dim:rgba(246,239,237,.68);--rule:rgba(246,239,237,.16);--red:#B7312C;--red2:#8E241F;--pmute:#5E5347;--i:clamp(16px,3.2vw,48px)}
 *{box-sizing:border-box;min-width:0}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9999;transform:translate(-50%,-70px);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#f3efe6;color:#1a1715;font:600 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:transform .2s,opacity .2s}
+#ptr.drag{transition:none}#ptr i{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block}
+#ptr.spin i{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
 html,body{margin:0}
 body{background:#0c0a09;color:var(--ink);font:16px/1.5 var(--serif);overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:url(grain.png);opacity:.05;z-index:100}
@@ -1753,8 +1756,26 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-26-a';
+const APPV='brine-2026-12-26-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
+
+// ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
+(()=>{
+  const app=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let y0=null,dy=0,busy=false,el=null;
+  const ui=()=>{if(!el){el=document.createElement('div');el.id='ptr';el.innerHTML='<i></i><span></span>';document.body.appendChild(el)}return el};
+  const show=(d,txt,spin)=>{const e=ui();e.classList.toggle('drag',!spin&&d>0);e.classList.toggle('spin',!!spin);e.querySelector('span').textContent=txt;e.style.opacity=d>8||spin?1:0;e.style.transform=`translate(-50%,${spin?0:Math.min(d,70)-70}px)`};
+  const blocked=t=>document.querySelector('dialog[open]')||(t.closest&&t.closest('input,textarea,select,[data-noptr]'));
+  addEventListener('touchstart',e=>{y0=null;if(busy||!S.staff||!app()||window.scrollY>0||e.touches.length!==1||blocked(e.target))return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  addEventListener('touchmove',e=>{if(y0==null)return;if(window.scrollY>0){y0=null;show(0,'');return}dy=Math.max(0,(e.touches[0].clientY-y0)*.5);if(dy>8)show(dy,dy>=60?'Release to refresh':'Pull to refresh')},{passive:true});
+  addEventListener('touchend',async()=>{if(y0==null)return;y0=null;if(dy<60){show(0,'');return}
+    busy=true;show(70,'Refreshing',true);
+    try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).catch(()=>'');
+      if(t.includes('const APPV=')&&!t.includes(APPV)){location.reload();return}
+      await Promise.all([loadStaff(),loadWA().catch(()=>{})]);show(70,'Up to date',false);ui().style.transform='translate(-50%,0)'}
+    catch(e){show(70,'Could not refresh',false);ui().style.transform='translate(-50%,0)'}
+    setTimeout(()=>{show(0,'');busy=false},900)},{passive:true});
+})();
 boot();
 }
 </script>
