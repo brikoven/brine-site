@@ -147,6 +147,7 @@ body:not(.staff) .staffnav{display:none}
 .paidok{margin:0 0 12px;font-size:16px;font-weight:600}
 .mglink{font-size:15px;margin:14px 0 10px;line-height:1.45}.mglink a{color:inherit}
 .mgx{display:block;margin:12px auto 0}
+.mgask{margin-top:10px;padding-top:12px;border-top:1px dashed rgba(35,31,32,.35)}.mgask p{margin:0 0 10px;font-size:15px}
 .stamp.x{opacity:.55}
 #gpaper.mgedit #gform .f2,#gpaper.mgedit #gmore,#gpaper.mgedit .optin,#gpaper.mgedit #gform .fine,#gpaper.mgedit #demand{display:none!important}
 .pfoot{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:.5px dashed #231F20}
@@ -1011,7 +1012,7 @@ function rCard(){
 // The button stays locked while a booking or payment is on its way, so the minute refresh or a double tap can't send it twice.
 function rBtn(){
   if(S.sending)return;const g=S.g;
-  if(S.mg&&S.mg.edit){const b=$('#gsubmit'),M=S.mg.b,same=g.time===M.time&&g.date===M.date&&g.party===M.party,wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);b.disabled=!g.time||same;b.textContent=!g.time?'Choose a seating':same?'Pick a new date, seating or guests':`${wt?'Move to the waiting list':'Change to'} · ${g.party} · ${fd(g.date)} · ${rng(g.time,g.date)}`;return}
+  if(S.mg&&S.mg.edit){const b=$('#gsubmit'),M=S.mg.b,same=g.time===M.time&&g.date===M.date&&g.party===M.party,wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);b.disabled=!g.time||same;b.dataset.wait=wt?'1':'';b.textContent=!g.time?'Choose a seating':same?'Pick a new date, seating or guests':`${wt?'Move to the waiting list (gives up your table)':'Change to'} · ${g.party} · ${fd(g.date)} · ${rng(g.time,g.date)}`;return}
   const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);const pe=g.time&&evPaid(g.date,g.time);b.textContent=g.time?(pe?`Pay ${inr(pe.per_guest*g.party)} and book · ${fd(g.date)}`:`${wt?`Join waiting list for ${g.party}`:`Book for ${g.party}`} · ${fd(g.date)} · ${rng(g.time,g.date)}`):'Choose a seating'}
 
 function rDash(){
@@ -1328,7 +1329,9 @@ document.addEventListener('click',async e=>{
   else if(t.id==='again'){g.done=null;rBook()}
   else if(t.id==='mgedit'){S.mg.edit=true;g.date=S.mg.b.date;g.time=S.mg.b.time;g.party=Number(S.mg.b.party)||2;rBook();$('#gsteps').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(t.id==='mgback'){S.mg.edit=false;g.time=null;rBook()}
-  else if(t.id==='mgcancel'){mgCancel()}
+  else if(t.id==='mgcancel'){S.mg.ask=true;rBook()}
+  else if(t.id==='mgcancelno'){S.mg.ask=false;rBook()}
+  else if(t.id==='mgcancelyes'){mgCancel()}
   else if(t.id==='mgnew'){S.mg=null;history.replaceState(null,'',location.pathname+location.hash);g.time=null;loadPublic()}
   else if(t.id==='dprev'||t.id==='dnext'){S.date=addDays(S.date,t.id==='dprev'?-1:1);S.sel=null;rDash()}
   else if(t.id==='dtoday'){S.date=today();S.sel=null;rDash()}
@@ -1722,25 +1725,25 @@ function rManage(){
   if(!M){c.innerHTML=`<div class="ptop lab"><span>Your booking</span><span>Brine</span></div><h2 style="margin-top:14px">Booking not found</h2><p>${esc(MGERR[S.mg.err]||MGERR.not_found)}</p><div class="pfoot"><button class="ll lab" type="button" id="mgnew">Make a new booking</button></div>`;return}
   const W=M.status==='waitlist',X=M.status==='cancelled',cut=new Date(M.cutoff);
   const stamp=X?'<b style="padding:3px 2px">Cancelled</b>':W?`<span>Waiting list</span><b>No. ${pad(M.wait_no||1)}</b>`:['confirmed','seated'].includes(M.status)?'<b style="padding:3px 2px">Confirmed</b>':'<b style="padding:3px 2px">Visited</b>';
-  c.innerHTML=`<div class="ptop lab"><span>Your booking</span><span>${esc(M.occasion&&M.occasion!=='None'?M.occasion:'Brine')}</span></div><div class="stamp${X?' x':''}" aria-hidden="true">${stamp}</div><p class="when" style="margin:16px 0 0">${X?'Cancelled':(()=>{const dd=Math.round((pd(M.date)-pd(today()))/864e5);return dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`})()}</p><h2 style="margin-top:6px">${X?`See you another evening, ${esc(M.name)}.`:`Hi ${esc(M.name)}.`}</h2>${M.event?`<p class="when" style="margin:0 0 8px">${esc(M.event)}</p>`:''}<div class="fld"><span class="lab">Date</span><span>${fd(M.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(M.time,M.date)} · ${kind(M.time,M.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(M.party)}</span></div>${Number(M.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(M.prepaid)}</span></div>`:''}${M.can?`<p class="mglink">You can change or cancel any time before your table, ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.</p><button class="res wide" type="button" id="mgedit">Change date, seating or guests</button><button class="ll lab mgx" type="button" id="mgcancel">Cancel this booking</button>`:`<p class="mglink">${esc(MGWHY[M.why]||'')}</p>`}<div class="pfoot"><button class="ll lab" type="button" id="mgnew">${X?'Book another evening':'Make a new booking'}</button></div>`}
+  c.innerHTML=`<div class="ptop lab"><span>Your booking</span><span>${esc(M.occasion&&M.occasion!=='None'?M.occasion:'Brine')}</span></div><div class="stamp${X?' x':''}" aria-hidden="true">${stamp}</div><p class="when" style="margin:16px 0 0">${X?'Cancelled':(()=>{const dd=Math.round((pd(M.date)-pd(today()))/864e5);return dd<=0?'Tonight':dd===1?'Tomorrow':`In ${dd} days`})()}</p><h2 style="margin-top:6px">${X?`See you another evening, ${esc(M.name)}.`:`Hi ${esc(M.name)}.`}</h2>${M.event?`<p class="when" style="margin:0 0 8px">${esc(M.event)}</p>`:''}<div class="fld"><span class="lab">Date</span><span>${fd(M.date)}</span></div><div class="fld"><span class="lab">Seating</span><span>${rng(M.time,M.date)} · ${kind(M.time,M.date).toLowerCase()}</span></div><div class="fld"><span class="lab">Guests</span><span>${esc(M.party)}</span></div>${Number(M.prepaid)>0?`<div class="fld"><span class="lab">Paid</span><span>${inr(M.prepaid)}</span></div>`:''}${M.can?`<p class="mglink">You can change or cancel any time before your table, ${cut.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${cut.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(':00','')}.</p><button class="res wide" type="button" id="mgedit">Change date, seating or guests</button>${S.mg.ask?`<div class="mgask"><p>Cancel this booking? This can't be undone, though you're welcome to book again.</p><button class="res wide" type="button" id="mgcancelyes"${S.mg.busy?' disabled':''}>${S.mg.busy?'Cancelling…':'Yes, cancel it'}</button><button class="ll lab mgx" type="button" id="mgcancelno">Keep my booking</button></div>`:`<button class="ll lab mgx" type="button" id="mgcancel">Cancel this booking</button>`}`:`<p class="mglink">${esc(MGWHY[M.why]||'')}</p>`}<div class="pfoot"><button class="ll lab" type="button" id="mgnew">${X?'Book another evening':'Make a new booking'}</button></div>`}
 async function mgChange(){
   const g=S.g,M=S.mg.b;if(!g.time)return toast('Choose a seating first.');if(evPaid(g.date,g.time))return toast(MGERR.paid_seating);
   const btn=$('#gsubmit');btn.disabled=true;btn.textContent='Checking…';
   {const fresh=await rgInv(g.date,1);if(fresh){S.rgInv={...(S.rgInv||{}),...fresh}}}
   const ok=bookable(g.date,g.time,g.party,g.sec),wl=!ok&&waitOpen(g.date,g.time,g.party);
   if(!ok&&!wl){toast(MGERR.full);g.time=null;return rBook()}
-  let allow=false;
-  if(!ok){if(M.status==='confirmed'&&!confirm('That seating is full. Move to its waiting list? You would give up your current table, and we will message you if one opens up.'))return rBook();allow=true}
+  const allow=!ok&&btn.dataset.wait==='1';
+  if(!ok&&!allow){toast('That seating has just filled. Tap again to join its waiting list instead (you would give up your current table).');return rBook()}
   btn.textContent='Changing…';settle();
-  let {data,error}=await sb.rpc('guest_change',{tok:S.mg.tok,d:g.date,t:g.time,n:g.party,allow_wait:allow});
-  if(error&&String(error.message)==='full_wait'){if(!confirm('That seating has just filled. Move to its waiting list? You would give up your current table.'))return rBook();({data,error}=await sb.rpc('guest_change',{tok:S.mg.tok,d:g.date,t:g.time,n:g.party,allow_wait:true}))}
-  if(error){toast(MGERR[String(error.message)]||'Could not change it just now. Please try again, or message us on WhatsApp.');await loadPublic();return}
-  S.mg.b=data;S.mg.edit=false;g.time=null;toast(data.status==='waitlist'?'Done. You are on the waiting list, and we have messaged you on WhatsApp.':'Done. Your booking is changed, and the new details are on WhatsApp.');await loadPublic();window.scrollTo({top:$('#gpaper').offsetTop-20,behavior:'smooth'})}
+  const {data,error}=await sb.rpc('guest_change',{tok:S.mg.tok,d:g.date,t:g.time,n:g.party,allow_wait:allow});
+  if(error){toast(String(error.message)==='full_wait'?'That seating has just filled. Tap again to join its waiting list instead (you would give up your current table).':(MGERR[String(error.message)]||'Could not change it just now. Please try again, or message us on WhatsApp.'));await loadPublic();return}
+  S.mg.b=data;S.mg.edit=false;g.time=null;rBook();toast(data.status==='waitlist'?'Done. You are on the waiting list, and we have messaged you on WhatsApp.':'Done. Your booking is changed, and the new details are on WhatsApp.');window.scrollTo({top:$('#gpaper').offsetTop-20,behavior:'smooth'});loadPublic()}
 async function mgCancel(){
-  if(!confirm('Cancel this booking? This can\'t be undone, though you are welcome to book again.'))return;
+  if(S.mg.busy)return;S.mg.busy=true;rBook();
   const {data,error}=await sb.rpc('guest_cancel',{tok:S.mg.tok});
-  if(error){toast(MGERR[String(error.message)]||'Could not cancel just now. Please try again, or message us on WhatsApp.');await mgLoad();return render()}
-  S.mg.b=data;toast('Your booking is cancelled. We have sent a note on WhatsApp.');await loadPublic()}
+  S.mg.busy=false;S.mg.ask=false;
+  if(error){toast(MGERR[String(error.message)]||'Could not cancel just now. Please try again, or message us on WhatsApp.');await mgLoad();return rBook()}
+  S.mg.b=data;rBook();toast('Your booking is cancelled. We have sent a note on WhatsApp.');loadPublic()}
 
 async function loadPublic(){pixInit();
   const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
@@ -1808,7 +1811,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-26-g';
+const APPV='brine-2026-12-26-h';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
