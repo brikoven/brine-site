@@ -1185,15 +1185,15 @@ async function loadWA(){if(!S.foh)return;const since=new Date(Date.now()-90*864e
 function waUpsert(row){if(!row||!row.id)return;const i=S.wa.findIndex(m=>m.id===row.id);if(i<0)S.wa.push(row);else S.wa[i]={...S.wa[i],...row};setNav();if(S.route==='inbox')rInbox();
   if(row.direction==='in'&&!row.read_at&&i<0&&document.hidden===false&&S.route!=='inbox')toast('New WhatsApp message from '+((S.guests[row.guest_key]||{}).name||row.profile_name||showPh(row.guest_key))+'.')}
 const wEnd=iso=>{const d=new Date(new Date(iso).getTime()+864e5);return `${fd(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
-// Unread = the guest wrote last and nobody has replied yet (or there are unread messages). Opening a chat doesn't drop it from the list; replying does.
-const waNeeds=c=>c.unread>0||c.last.direction==='in';
+// Unread = a guest message nobody on the team has opened yet. The chat you have open stays in the list until you move on.
+const waNeeds=c=>c.unread>0;
 function rInbox(){const all=convos(),L=$('#ilist'),P=$('#ithread'),box=document.querySelector('.ibox');if(!L||!P)return;
   const nNeed=all.filter(waNeeds).length,unf=S.wfilt==='unread';const cs=unf?all.filter(c=>waNeeds(c)||c.k===S.wsel):all;
   if(S.wsel&&!cs.some(c=>c.k===S.wsel))S.wsel=null;
   if(!S.wsel&&cs.length&&matchMedia('(min-width:861px)').matches)S.wsel=cs[0].k;
   box.classList.toggle('open',!!S.wsel);
   const tabs=`<div class="ifilt" role="tablist"><button type="button" role="tab" data-wfilt="unread" class="${unf?'on':''}" aria-selected="${unf}">Unread${nNeed?` <b>${nNeed}</b>`:''}</button><button type="button" role="tab" data-wfilt="all" class="${unf?'':'on'}" aria-selected="${!unf}">All</button></div>`;
-  L.innerHTML=tabs+(cs.length?cs.map(c=>`<button type="button" class="item${c.k===S.wsel?' on':''}" data-wa="${esc(c.k)}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(c.name)}</b><small>${c.last.direction==='out'?'You: ':''}${esc(waBody(c.last))}</small></span><span class="sm nw" style="text-align:right">${c.unread?`<b class="ubadge">${c.unread}</b><br>`:''}${esc(when(c.last.at))}</span></button>`).join(''):unf?'<p class="sm">All caught up. Nothing waiting for a reply.</p>':'<p class="sm">No conversations yet. When a guest writes to +91 99015 79587, it shows up here.</p>');
+  L.innerHTML=tabs+(cs.length?cs.map(c=>`<button type="button" class="item${c.k===S.wsel?' on':''}" data-wa="${esc(c.k)}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(c.name)}</b><small>${c.last.direction==='out'?'You: ':''}${esc(waBody(c.last))}</small></span><span class="sm nw" style="text-align:right">${c.unread?`<b class="ubadge">${c.unread}</b><br>`:''}${esc(when(c.last.at))}</span></button>`).join(''):unf?'<p class="sm">All caught up. No unread messages.</p>':'<p class="sm">No conversations yet. When a guest writes to +91 99015 79587, it shows up here.</p>');
   const c=cs.find(x=>x.k===S.wsel);if(!c){P.innerHTML='<p class="sm">Choose a conversation.</p>';return}
   const g=S.guests[c.k]||{},t=today();const nb=S.res.filter(r=>gkey(r.phone)===c.k&&r.date>=t&&['confirmed','waitlist','seated'].includes(r.status)).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)))[0];
   const open=c.lastIn&&Date.now()-new Date(c.lastIn).getTime()<864e5;const draft=($('#itext')&&$('#itext').dataset.k===c.k)?$('#itext').value:'';
@@ -1811,7 +1811,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-26-h';
+const APPV='brine-2026-12-26-i';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
