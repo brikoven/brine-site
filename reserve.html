@@ -962,9 +962,11 @@ function rReports(){
   const rn=id=>(S.res.find(r=>r.id===id)||{}).name||'Guest';
   $('#rlog').innerHTML=tps.length?tps.slice().sort((x,y)=>String(y.date+y.created_at).localeCompare(String(x.date+x.created_at))).map(t=>`<tr><td data-l="Date" class="nw">${fd(t.date)}</td><td data-l="Guest">${esc(rn(t.res_id))}</td><td data-l="Touch point">${esc(t.kind)}${t.detail?' · '+esc(t.detail):''}</td><td data-l="By">${esc(t.owner)} · ${DEPT[t.team]}</td><td data-l="Reaction"><span class="rx ${t.reaction}">${RX[t.reaction]}</span></td></tr>`).join(''):'<tr><td colspan="5" class="mute">No touch points logged in this period.</td></tr>'}
 
+var WANT_DAY=(()=>{try{const v=new URLSearchParams(location.search).get('date')||'';return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}catch(e){return null}})();
 function rBook(){
   const g=S.g,W=bookWindow(),days=[];let d=today();while(days.length<21&&d<=addDays(W.end,7)){if(isOpen(d)&&slots(d).some(t=>!past(d,t)))days.push(d);d=addDays(d,1)}
   const openDays=days.filter(x=>x<=W.end);
+  if(WANT_DAY&&openDays.includes(WANT_DAY)){g.date=WANT_DAY;WANT_DAY=null}   // ?date=YYYY-MM-DD (e.g. www.brine.kitchen/nye) opens on that day once it is bookable
   if(!openDays.includes(g.date))g.date=openDays[0];
   const big=g.party>Number(S.set.maxParty||12);
   if(g.time&&(big||(!bookable(g.date,g.time,g.party,g.sec)&&!waitOpen(g.date,g.time,g.party))))g.time=null;

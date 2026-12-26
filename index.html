@@ -2,7 +2,10 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<script>/* Links without "#" (Instagram encodes it as %23): brine.kitchen/reserve, /book, /kitchen, /gather or /?s=reserve open that section; other query params (utm, gclid) are kept */(function(){try{var q=new URLSearchParams(location.search),m=location.pathname.match(/^\/(reserve|book|kitchen|gather)\/?$/),s=m?(m[1]==='book'?'reserve':m[1]):q.get('s');if(s&&/^[a-z-]+$/.test(s)&&!location.hash){q.delete('s');var r=q.toString();history.replaceState(null,'','/'+(r?'?'+r:'')+'#'+s)}}catch(e){}})();</script>
+<script>/* Links without "#" (Instagram encodes it as %23): brine.kitchen/reserve, /book, /kitchen, /gather or /?s=reserve open that section; /nye opens the booking box on 31 Dec. Other query params (utm, gclid) are kept; ?date=YYYY-MM-DD is passed into the booking box */(function(){try{var q=new URLSearchParams(location.search),m=location.pathname.match(/^\/(reserve|book|kitchen|gather|nye)\/?$/),s=m?((m[1]==='book'||m[1]==='nye')?'reserve':m[1]):q.get('s');if(m&&m[1]==='nye'&&!q.get('date'))q.set('date','2026-12-31');if(s&&/^[a-z-]+$/.test(s)&&!location.hash){q.delete('s');var r=q.toString();history.replaceState(null,'','/'+(r?'?'+r:'')+'#'+s)}
+function day(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return;document.querySelectorAll('iframe.rg').forEach(function(f){try{var u=new URL(f.getAttribute('src'),location.href);if(u.searchParams.get('date')===d)return;u.searchParams.set('date',d);f.setAttribute('src',u.toString())}catch(e){}})}
+window.brineDay=day;var d0=new URLSearchParams(location.search).get('date');if(d0)document.addEventListener('DOMContentLoaded',function(){day(d0)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-day]');if(a&&a.closest('.ev'))day(a.getAttribute('data-day'))},true)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brine · Restaurant and bar in Indiranagar, Bengaluru</title>
 <meta name="description" content="Restaurant and bar in a big old house on 80 Feet Road, Indiranagar. Plates to share, cocktails, and room for 250 for celebrations. Tue to Sun, 5pm to 1am.">
@@ -689,20 +692,19 @@ fbq('track', 'PageView');
 <article class="ev" id="whats-on" aria-label="Events at Brine">
 <header class="ev-top"><span>What&rsquo;s on</span><span>December 2026</span></header>
 <div class="ev-grid">
-<a class="ev-box ev-img ev-go" href="/whats-on/" data-end="2026-12-20" aria-label="Christmas in the Big Old House: details"><img src="ev-xmas-team.jpg" alt="The Brine team outside the big old house" loading="lazy"></a>
-<a class="ev-box ev-feat ev-go" href="/whats-on/" data-end="2026-12-20">
-<div class="ev-date"><b>20</b><span>Dec<br>Sun</span></div>
-<div class="ev-pill">Brunch</div>
-<p class="ev-t">Christmas in the Big Old&nbsp;House</p>
-<p class="ev-s">&Agrave; la carte family brunch&nbsp;&middot; disco &amp; house by Sujoy aka Database&nbsp;&middot; cakes by Anna&nbsp;Joseph</p>
-<p class="ev-k ev-time"><span>12 to 4 PM</span><span class="ev-more">Details&nbsp;&rsaquo;</span></p>
+<a class="ev-box ev-img ev-go" href="#reserve" data-day="2026-12-31" data-end="2026-12-31" aria-label="NYE at Brine with Bar Find: book a table for 31 December"><img src="ev-nye.jpg" alt="NYE at Brine with Bar Find: special pours, regular menu, Hash and Nik on music, 31 December from 7 pm" loading="lazy"></a>
+<a class="ev-box ev-feat ev-go" href="#reserve" data-day="2026-12-31" data-end="2026-12-31">
+<div class="ev-date"><b>31</b><span>Dec<br>Thu</span></div>
+<div class="ev-pill">NYE</div>
+<p class="ev-t">NYE at Brine with Bar&nbsp;Find</p>
+<p class="ev-s">Special pours by Bar&nbsp;Find&nbsp;&middot; our regular menu&nbsp;&middot; Hash &amp; Nik on&nbsp;music</p>
+<p class="ev-k ev-time"><span>7 PM onwards</span><span class="ev-more">Book NYE&nbsp;&rsaquo;</span></p>
 </a>
 <div class="ev-brine" aria-hidden="true"><img src="wordmark-ink-v.svg" alt=""></div>
-<div class="ev-box ev-tbr ev-wide" data-end="2026-12-31">
-<div class="ev-dots" aria-hidden="true"></div>
-<div class="ev-date ev-date-s"><b>31</b><span>Dec<br>Thu</span></div>
-<p class="ev-t">New Year&rsquo;s Eve</p>
-</div>
+<a class="ev-box ev-tbr ev-wide ev-go" href="#reserve" data-day="2026-12-31" data-end="2026-12-31">
+<p class="ev-t">One more night at Brine.</p>
+<p class="ev-s">5&ndash;7 PM: no cover&nbsp;&middot; from 7 PM: &#8377;1,000 a guest, paid when you book and taken off your bill&nbsp;&middot; covers are non-refundable</p>
+</a>
 </div>
 <div class="ev-band" aria-hidden="true">DECEMBER</div>
 <a class="ev-wa" href="https://wa.me/919901579587?text=Hi%20Brine%2C%20please%20send%20me%20news%20of%20events%20and%20new%20menus%20on%20WhatsApp." target="_blank" rel="noopener"><span>Hear about the next one first</span><b>Events on WhatsApp &rsaquo;</b></a>

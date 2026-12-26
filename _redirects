@@ -11,3 +11,5 @@ https://reservations.brine.kitchen/api/* https://zswkxtfrqyhbyjkeqjfr.supabase.c
 /manage/   /reserve.html  200!
 /kitchen   /index.html  200!
 /gather    /index.html  200!
+/nye       /index.html  200!
+/nye/      /index.html  200!
