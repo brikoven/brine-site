@@ -5,7 +5,7 @@
 <script>/* Links without "#" (Instagram encodes it as %23): brine.kitchen/reserve, /book, /kitchen, /gather or /?s=reserve open that section; /nye opens the booking box on 31 Dec. Other query params (utm, gclid) are kept; ?date=YYYY-MM-DD is passed into the booking box */(function(){try{var q=new URLSearchParams(location.search),m=location.pathname.match(/^\/(reserve|book|kitchen|gather|nye)\/?$/),s=m?((m[1]==='book'||m[1]==='nye')?'reserve':m[1]):q.get('s');if(m&&m[1]==='nye'&&!q.get('date'))q.set('date','2026-12-31');if(s&&/^[a-z-]+$/.test(s)&&!location.hash){q.delete('s');var r=q.toString();history.replaceState(null,'','/'+(r?'?'+r:'')+'#'+s)}
 function day(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return;document.querySelectorAll('iframe.rg').forEach(function(f){try{var u=new URL(f.getAttribute('src'),location.href);if(u.searchParams.get('date')===d)return;u.searchParams.set('date',d);f.setAttribute('src',u.toString())}catch(e){}})}
 window.brineDay=day;var d0=new URLSearchParams(location.search).get('date');if(d0)document.addEventListener('DOMContentLoaded',function(){day(d0)});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-day]');if(a&&a.closest('.ev'))day(a.getAttribute('data-day'))},true)}catch(e){}})();</script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-day]');if(a&&(a.closest('.ev')||a.id==='nyeTix'))day(a.getAttribute('data-day'))},true)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brine · Restaurant and bar in Indiranagar, Bengaluru</title>
 <meta name="description" content="Restaurant and bar in a big old house on 80 Feet Road, Indiranagar. Plates to share, cocktails, and room for 250 for celebrations. Tue to Sun, 5pm to 1am.">
@@ -451,6 +451,25 @@ html.enq-open,html.enq-open body{overflow:hidden}
 @media (max-width:560px){.enq{padding-top:64px}.enq-card{transform:none;padding:20px 18px}.enq-grid{grid-template-columns:minmax(0,1fr)}}
 
 .enq-sum{margin-top:10px;padding-top:12px;border-top:.5px dotted #5E5347;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#16130F}
+
+/* NYE ticket over the landing film (hidden after 31 Dec by the script under it) */
+.nye-tix{position:absolute;z-index:4;right:calc(var(--i) + 4vw);top:50%;width:min(370px,30vw);transform:translateY(-50%) rotate(-4deg);display:block;text-decoration:none;color:#16130F;font-family:var(--font-mono);
+  background:#C4362C;padding:10px;box-shadow:0 2px 2px rgba(0,0,0,.35),0 24px 50px -16px rgba(0,0,0,.85);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.nye-tix::after{content:'';position:absolute;inset:0;background:url(grain.png);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.nye-tix i{position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#1A1A18}
+.nye-tix i.l{left:-9px}.nye-tix i.r{right:-9px}
+.nye-in{border:1.5px solid #16130F;display:grid;grid-template-columns:1fr 1fr}
+.nye-in>*{padding:9px 11px;border-color:#16130F;border-style:solid;border-width:0}
+.nye-h{grid-column:1/-1;border-bottom-width:1.5px !important;font-weight:700;font-size:clamp(20px,1.9vw,27px);letter-spacing:.02em;line-height:1.08;text-transform:uppercase}
+.nye-h small{display:block;font-size:.55em;font-weight:400;text-transform:none;letter-spacing:0;margin:3px 0 1px}
+.nye-c{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.35}
+.nye-c+.nye-c{border-left-width:1.5px !important}
+.nye-b{grid-column:1/-1;border-top-width:1.5px !important;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.nye-b b{background:#16130F;color:#F5F2EB;padding:7px 11px;font-weight:700}
+@media (hover:hover){.nye-tix:hover{transform:translateY(-50%) rotate(-2.5deg) scale(1.02)}}
+.nye-tix:focus-visible{outline:2px solid #F6EFED;outline-offset:4px}
+@media (max-width:760px){.nye-tix{top:calc(124px + env(safe-area-inset-top,0px));right:16px;width:min(300px,76vw);transform:rotate(-3deg)}.nye-h{font-size:21px}.nye-c{font-size:10px}.nye-b{font-size:11px}}
+@media (max-width:760px) and (hover:hover){.nye-tix:hover{transform:rotate(-2deg)}}
 </style>
 <!-- Meta Pixel -->
 <div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle" hidden>
@@ -587,6 +606,8 @@ fbq('track', 'PageView');
 <div class="reel fadein" style="background: #1A1A18 url(film-ruby-poster.jpg) center / cover no-repeat;"><video src="film-ruby.mp4" poster="film-ruby-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" aria-label="Film: a drink made at the bar, from beetroot, citrus peel and spices to the cup"></video></div>
 <div class="hscrim"></div>
 <div class="grain"></div>
+<a class="nye-tix" id="nyeTix" href="#reserve" data-day="2026-12-31" aria-label="NYE at Brine with Bar Find, 31 December from 7 pm. Book NYE"><i class="l"></i><i class="r"></i><div class="nye-in"><p class="nye-h">NYE at Brine<small>with</small>Bar Find</p><p class="nye-c">Dec 31st<br>7 PM onwards</p><p class="nye-c">Hash &amp; Nik<br>on music</p><p class="nye-b"><span>Special pours</span><b>Book NYE &rsaquo;</b></p></div></a>
+<script>(function(){var t=document.getElementById('nyeTix');if(t&&new Date(Date.now()+5.5*3600*1000).toISOString().slice(0,10)>'2026-12-31')t.remove()})();</script>
 <p class="stmt in1" style="position: absolute; left: 95px; top: 292px; z-index: 2;">A big old house with a kitchen and a bar, connected through a larder.</p>
 
 
