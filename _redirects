@@ -6,5 +6,8 @@ https://reservations.brine.kitchen/api/* https://zswkxtfrqyhbyjkeqjfr.supabase.c
 /reserve   /index.html  200!
 /reserve/  /index.html  200!
 /book      /index.html  200!
+# Guests' own booking link (change / cancel): https://www.brine.kitchen/manage?m=<token>
+/manage    /reserve.html  200!
+/manage/   /reserve.html  200!
 /kitchen   /index.html  200!
 /gather    /index.html  200!

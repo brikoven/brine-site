@@ -771,7 +771,7 @@ const stc=s=>STL[s]?s:'confirmed';
 const occ=r=>r.occasion&&r.occasion!=='None'?r.occasion:'';
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getDate()} ${MN[d.getMonth()]}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
 
-const MG_BASE='https://reservations.brine.kitchen/';
+const MG_BASE='https://www.brine.kitchen/manage';
 const MG_TOK=(()=>{try{return(new URLSearchParams(location.search).get('m')||'').replace(/[^0-9a-f]/g,'').slice(0,40)}catch(e){return ''}})();
 const S={mg:null,wa:[],wsel:null,wseen:{},gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
 
@@ -1570,7 +1570,7 @@ const views=()=>S.foh?STAFF_V:[S.role,'reports'];
 const NAVN={dashboard:'Team',inbox:'Inbox',guests:'Guests',kitchen:'Kitchen',bar:'Bar',reports:'Reports',messages:'WhatsApp',campaigns:'News',data:'Privacy',settings:'Settings'};
 function setNav(){const sn=document.querySelector('.staffnav');const u=unreadAll();if(sn)sn.innerHTML=views().map(v=>`<span class="conn" aria-hidden="true"></span><a href="#${v}">${NAVN[v]}${v==='inbox'&&u?`<b class="ubadge navn" aria-label="${u} unread">${u}</b>`:''}</a>`).join('')+(TEAM&&S.staff?`<span class="conn" aria-hidden="true"></span><button type="button" class="navbtn" data-act="alerts">Alerts${P.st.on?' <i>on</i>':''}</button>`:'');if(TEAM&&S.staff){setBadge();if(!P.inited){P.inited=true;pushInit()}}document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+S.route?'page':'false'))}
 const EMBED=/[?&]embed\b/.test(location.search);
-const TEAM=!EMBED&&(/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search));
+const TEAM=!EMBED&&!MG_TOK&&(/^reservations\./.test(location.hostname)||/[?&]team\b/.test(location.search));
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
 const route=()=>{const h=location.hash.slice(1);if(h==='privacy'){S.route='privacy'}else if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -1753,7 +1753,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-25-c';
+const APPV='brine-2026-12-26-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 boot();
 }
