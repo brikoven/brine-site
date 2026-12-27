@@ -1079,7 +1079,7 @@ function rLedger(all){
 
 function rList(all){
   const q=S.q.trim().toLowerCase(),rs=all.filter(r=>!q||String(r.name||'').toLowerCase().includes(q)||String(r.phone||'').replace(/\s/g,'').includes(q.replace(/\s/g,'')));
-  $('#list').innerHTML=rs.length?rs.map(r=>`<button type="button" class="item${r.id===S.sel?' on':''}${r.status==='cancelled'?' x':''}" data-id="${esc(r.id)}"><span class="tm">${ft(r.time)}</span><span class="who"><b>${esc(r.name)}${hasAllergy(r)?'<em class="alg">Allergy</em>':''}${prevVisits(r)?`<em class="rtn">Visit ${prevVisits(r)+1}</em>`:''}${r.ad?`<em class="rtn">${esc(r.ad)}</em>`:''}${tpsOf(r).length?`<em class="tpd">${tpsOf(r).length} touch point${tpsOf(r).length>1?'s':''}</em>`:''}</b><small>${esc(r.party)} guests · ${esc(secName(r.section))}${occ(r)?' · '+esc(occ(r)):''} · ${esc(r.source||'Website')}</small></span><span class="pill st-${stc(r.status)}">${STL[stc(r.status)]}</span></button>`).join('')
+  $('#list').innerHTML=rs.length?rs.map(r=>`<button type="button" class="item${r.id===S.sel?' on':''}${r.status==='cancelled'?' x':''}" data-id="${esc(r.id)}"><span class="tm">${ft(r.time)}</span><span class="who"><b>${esc(r.name)}${hasAllergy(r)?'<em class="alg">Allergy</em>':''}${prevVisits(r)?`<em class="rtn">Visit ${prevVisits(r)+1}</em>`:''}${r.ad&&r.ad!=='Direct'?`<em class="rtn">${esc(r.ad)}</em>`:''}${tpsOf(r).length?`<em class="tpd">${tpsOf(r).length} touch point${tpsOf(r).length>1?'s':''}</em>`:''}</b><small>${esc(r.party)} guests · ${esc(secName(r.section))}${occ(r)?' · '+esc(occ(r)):''} · ${esc(r.source||'Website')}</small></span><span class="pill st-${stc(r.status)}">${STL[stc(r.status)]}</span></button>`).join('')
   :`<p class="empty">${!isOpen(S.date)?'Brine is closed on Mondays.':all.length?'No booking matches that search.':'No bookings for this day yet.'}</p>`}
 
 const opts=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
@@ -1098,7 +1098,7 @@ function rDetail(){
   if(!r){el.innerHTML=`<h2>Select a booking</h2><p class="mute">Tap a booking on the ledger or in the list to seat guests, change details or message them on WhatsApp.</p><button class="btn" type="button" data-act="add">Add a phone or walk-in booking</button>`;return}
   const st=stc(r.status),A={waitlist:[['confirmed','Give them a table','pat'],['cancelled','Remove from list','bad']],confirmed:[['seated','Seat now','pat'],['noshow','No-show','bad'],['cancelled','Cancel','bad']],seated:[['completed','Mark completed','pat']],completed:[['confirmed','Reopen','ghost']],noshow:[['confirmed','Restore','ghost']],cancelled:[['confirmed','Restore','ghost']]}[st];
   el.innerHTML=`<div class="dt-h"><h2>${esc(r.name)}</h2><span class="pill st-${st}">${STL[st]}</span></div>
-${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${r.ad?' · '+esc(r.ad):''}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
+${chInfo(r)}<p class="sm">${esc(r.phone||'No number')}${r.email||gOf(r).email?' · '+esc(r.email||gOf(r).email):''} · ${fd(r.date)} · via ${esc(r.source||'Website')}${r.ad?' · came from '+esc(r.ad):''}${st==='waitlist'?` · waiting list No. ${inSlot(r.date,r.time,['waitlist']).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))).findIndex(x=>x.id===r.id)+1} for ${rng(r.time)}`:''}</p>
 <div class="acts">${A.map(([s,l,c])=>`<button type="button" class="btn small ${c}" data-st="${s}">${l}</button>`).join('')}</div>
 <h3>Guest memory</h3>
 <p class="memline">${esc(memLine(hist(r)))}</p>
@@ -1748,7 +1748,32 @@ async function rgInv(from,days){const ac=new AbortController(),tm=setTimeout(()=
 // Meta pixel (same pixel and event names as the ReserveGo widget, so Brine's ads keep their signals). Guests only, never the team app; no names or numbers sent.
 const PIX_ID='1519536616177580';let pixOn=false;
 // Ad source for the booking: Google Ads click id, or a Meta ad with paid utm tags. Saved with the booking as 'ad' and shown to the team.
-const AD=(()=>{try{const q=new URLSearchParams(location.search);const s=(q.get('utm_source')||'').toLowerCase(),m=(q.get('utm_medium')||'').toLowerCase();if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(/^google/.test(s)&&/cpc|ppc|paid/.test(m)))return 'Google Ad';if(/facebook|instagram|^fb$|^ig$|meta/.test(s)&&/paid|cpc|ad/.test(m))return 'Meta Ad'}catch(e){}return ''})();
+const FROM_OK=['Google Ad','Instagram Ad','Facebook Ad','Meta Ad','Instagram','Facebook','Google Search','Google Maps','WhatsApp','Email','AI search','Listing site','Other search','Other website','Direct'];
+function brineFrom(q, ref, ua) {
+  // Where a guest most likely came from, by the landing address (ad click ids, utm tags), the page they came from and the app they're in.
+  var s = (q.get('utm_source') || '').toLowerCase(), m = (q.get('utm_medium') || '').toLowerCase(), host = '';
+  try { host = ref ? new URL(ref).hostname.replace(/^www\./, '').toLowerCase() : ''; } catch (e) {}
+  if (/brine\.kitchen$/.test(host)) host = '';
+  var paid = /paid|cpc|ppc|cpm|^ads?$|_ads?$|display|paidsocial/.test(m), both = s + ' ' + host;
+  if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (/google/.test(s) && paid)) return 'Google Ad';
+  if (paid && /insta|^ig$/.test(s)) return 'Instagram Ad';
+  if (paid && /face|^fb$/.test(s)) return 'Facebook Ad';
+  if (paid && /meta|^an$|msg|messenger/.test(s)) return 'Meta Ad';
+  if (/whatsapp|^wa$/.test(s) || /WhatsApp/i.test(ua) || /whatsapp|wa\.me/.test(host)) return 'WhatsApp';
+  if (/mail|newsletter/.test(s + ' ' + m)) return 'Email';
+  if (/insta|^ig$/.test(s) || /Instagram/i.test(ua) || /instagram\.com$/.test(host)) return 'Instagram';
+  if (/face|^fb$/.test(s) || /FBAN|FBAV/i.test(ua) || /facebook\.com$|fb\.com$|fb\.me$/.test(host) || q.get('fbclid')) return 'Facebook';
+  if (/gmb|gbp|business|maps/.test(s) || /maps\.app\.goo\.gl|maps\.google\./.test(host) || /google\.[a-z.]+\/maps/.test(ref || '')) return 'Google Maps';
+  if (/google/.test(s) || /(^|\.)google\./.test(host)) return 'Google Search';
+  if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(both)) return 'AI search';
+  if (/zomato|district|swiggy|eazydiner|tripadvisor|justdial|magicpin|dineout/.test(both)) return 'Listing site';
+  if (/bing|duckduckgo|yahoo|ecosia/.test(both)) return 'Other search';
+  if (s || host) return 'Other website';
+  return 'Direct';
+}
+// Saved with every booking (column 'ad'): the website's booking box gets it from the page (?from=), otherwise it's worked out here.
+const AD=(()=>{try{const q=new URLSearchParams(location.search),f=q.get('from');const own=brineFrom(q,EMBED?'':document.referrer,navigator.userAgent||'');
+  if(/ Ad$/.test(own))return own;if(f&&FROM_OK.includes(f))return f;return own}catch(e){return ''}})();
 const pixInit=()=>{if(pixOn||S.staff||MG_TOK)return;pixOn=true;try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIX_ID);fbq('track','PageView')}catch(e){}
   // Google tag G-943VCMRJ9V (GA4 + Google Ads), the same tag the ReserveGo widget reported to. The home page passes the ad click id into this page's address.
   try{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-943VCMRJ9V';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-943VCMRJ9V')}catch(e){}};
@@ -1854,7 +1879,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-c';
+const APPV='brine-2026-12-27-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----

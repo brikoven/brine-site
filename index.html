@@ -537,7 +537,44 @@ fbq('track', 'PageView');
     });
     document.querySelectorAll('a[href*="widget.reservego.co"], a[href*="reservations.brine.kitchen"]').forEach(function (a) { a.href = withAd(a.getAttribute('href')); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
+  function brineFrom(q, ref, ua) {
+    // Where a guest most likely came from, by the landing address (ad click ids, utm tags), the page they came from and the app they're in.
+    var s = (q.get('utm_source') || '').toLowerCase(), m = (q.get('utm_medium') || '').toLowerCase(), host = '';
+    try { host = ref ? new URL(ref).hostname.replace(/^www\./, '').toLowerCase() : ''; } catch (e) {}
+    if (/brine\.kitchen$/.test(host)) host = '';
+    var paid = /paid|cpc|ppc|cpm|^ads?$|_ads?$|display|paidsocial/.test(m), both = s + ' ' + host;
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (/google/.test(s) && paid)) return 'Google Ad';
+    if (paid && /insta|^ig$/.test(s)) return 'Instagram Ad';
+    if (paid && /face|^fb$/.test(s)) return 'Facebook Ad';
+    if (paid && /meta|^an$|msg|messenger/.test(s)) return 'Meta Ad';
+    if (/whatsapp|^wa$/.test(s) || /WhatsApp/i.test(ua) || /whatsapp|wa\.me/.test(host)) return 'WhatsApp';
+    if (/mail|newsletter/.test(s + ' ' + m)) return 'Email';
+    if (/insta|^ig$/.test(s) || /Instagram/i.test(ua) || /instagram\.com$/.test(host)) return 'Instagram';
+    if (/face|^fb$/.test(s) || /FBAN|FBAV/i.test(ua) || /facebook\.com$|fb\.com$|fb\.me$/.test(host) || q.get('fbclid')) return 'Facebook';
+    if (/gmb|gbp|business|maps/.test(s) || /maps\.app\.goo\.gl|maps\.google\./.test(host) || /google\.[a-z.]+\/maps/.test(ref || '')) return 'Google Maps';
+    if (/google/.test(s) || /(^|\.)google\./.test(host)) return 'Google Search';
+    if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(both)) return 'AI search';
+    if (/zomato|district|swiggy|eazydiner|tripadvisor|justdial|magicpin|dineout/.test(both)) return 'Listing site';
+    if (/bing|duckduckgo|yahoo|ecosia/.test(both)) return 'Other search';
+    if (s || host) return 'Other website';
+    return 'Direct';
+  }
+  // Kept for the visit: the first landing decides, unless a fresh ad click comes in later.
+  var from = '';
+  try {
+    var now = brineFrom(new URLSearchParams(location.search), document.referrer, navigator.userAgent || '');
+    from = sessionStorage.getItem('brine_from') || '';
+    if (!from || (/ Ad$/.test(now) && now !== from)) { from = now; sessionStorage.setItem('brine_from', from); }
+  } catch (e) { from = ''; }
+  function tagBox() {
+    if (!from) return;
+    document.querySelectorAll('iframe.rg').forEach(function (f) {
+      try { var u = new URL(f.getAttribute('src'), location.href); if (/reservations\.brine\.kitchen/.test(u.hostname) && u.searchParams.get('from') !== from) { u.searchParams.set('from', from); f.setAttribute('src', u.toString()); } } catch (e) {}
+    });
+    document.querySelectorAll('a[href*="reservations.brine.kitchen"]').forEach(function (a) { try { var u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('from', from); a.href = u.toString(); } catch (e) {} });
+  }
+  function tagAll() { decorate(); tagBox(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tagAll); else tagAll();
 
   var sent = {};
   function ev(name, params, once) {
