@@ -1009,6 +1009,7 @@ function rReports(){
   $('#rlog').innerHTML=tps.length?tps.slice().sort((x,y)=>String(y.date+y.created_at).localeCompare(String(x.date+x.created_at))).map(t=>`<tr><td data-l="Date" class="nw">${fd(t.date)}</td><td data-l="Guest">${esc(rn(t.res_id))}</td><td data-l="Touch point">${esc(t.kind)}${t.detail?' · '+esc(t.detail):''}</td><td data-l="By">${esc(t.owner)} · ${DEPT[t.team]}</td><td data-l="Reaction"><span class="rx ${t.reaction}">${RX[t.reaction]}</span></td></tr>`).join(''):'<tr><td colspan="5" class="mute">No touch points logged in this period.</td></tr>'}
 
 var WANT_DAY=(()=>{try{const v=new URLSearchParams(location.search).get('date')||'';return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}catch(e){return null}})();
+const DEMAND_MIN=8;   // the 'N tables booked in the last day' line shows only from this many; a small number reads as a quiet night
 function rBook(){
   const g=S.g,W=bookWindow(),days=[];let d=today();while(days.length<21&&d<=addDays(W.end,7)){if(isOpen(d)&&slots(d).some(t=>!past(d,t)))days.push(d);d=addDays(d,1)}
   const openDays=days.filter(x=>x<=W.end);
@@ -1019,7 +1020,7 @@ function rBook(){
   $('#days').innerHTML=days.map(x=>{const dd=pd(x),lock=x>W.end,full=!lock&&dayFull(x),fill=!lock&&!full&&dayFill(x)>=.7,evt=!lock&&(evsOn(x).find(e=>e.tag)||{}).tag;return `<button type="button" class="chip day${lock?' lock':''}" ${lock?'disabled':''} data-day="${x}" aria-pressed="${x===g.date}" aria-label="${fd(x)}${lock?', opens soon':full?', sold out':fill?', filling up':''}"><small>${DN[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${MN[dd.getMonth()]}</small><i class="dm${full?' so':fill?' fl':evt?' evt':''}">${lock?'Soon':full?'Sold out':fill?'Filling':evt?esc(evt):''}</i></button>`}).join('');
   let op=W.opens;while(!isOpen(op))op=addDays(op,1);
   $('#relnote').textContent=`Next week opens ${DN[W.next.getDay()]} ${ft(pad(W.next.getHours())+':'+pad(W.next.getMinutes())).replace(':00','')}`;$('#relnote').title=`${fd(addDays(W.end,1))} onwards opens ${DN[W.next.getDay()]} ${W.next.getDate()} ${MN[W.next.getMonth()]}, in ${until(W.next)}`;
-  const rc=recent(g.date);$('#demand').hidden=rc<3||dayFull(g.date);$('#demand').textContent=`${rc} tables booked for ${fd(g.date)} in the last day`;
+  const rc=recent(g.date);$('#demand').hidden=rc<DEMAND_MIN||dayFull(g.date);$('#demand').textContent=`${rc} tables booked for ${fd(g.date)} in the last day`;
   $('#soldnote').hidden=!dayFull(g.date);
   $('#party').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button type="button" class="chip" data-party="${n}" aria-pressed="${n===g.party}">${n}</button>`).join('')+`<button type="button" class="chip" data-party="more" aria-pressed="${g.party>7}" aria-label="8 or more guests">${g.party>7?g.party:'8+'}</button>`;
   $('#pstep').hidden=g.party<=7;$('#pn').textContent=g.party;$('#bigparty').hidden=!big;
@@ -1032,7 +1033,8 @@ function rBook(){
   const busy=t=>Math.min(1,covers(g.date,t)/maxCov());
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t,g.party),b=busy(t),left=null,frac=b;
     const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
-    const urg=ok&&lb!=='Available'&&lb!=='No cover';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b><small>${lb.replace(' · waiting list','')}</small>${wl?'<small>Waiting list</small>':''}</button>`}).join('');
+    const urg=ok&&lb!=='Available'&&lb!=='No cover';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b>${lb==='Available'?'<small data-av>&nbsp;</small>':`<small>${lb.replace(' · waiting list','')}</small>`}${wl?'<small>Waiting list</small>':''}</button>`}).join('');
+  {const T=$('#times'),av=T.querySelectorAll('small[data-av]');if(av.length&&av.length===T.querySelectorAll('.slot').length)av.forEach(x=>x.remove())}   // open seatings carry no label; only Filling up, tables left, Sold out and covers are called out
   {const es=evsOn(g.date),bx=$('#evday');bx.hidden=!es.length;if(es.length){const e0=es[0],terms=String(e0.terms||'').split('\n').map(x=>x.trim()).filter(Boolean);
     bx.innerHTML=`<h4>${esc(e0.title)}</h4>${e0.blurb?`<p>${esc(e0.blurb)}</p>`:''}${terms.length?`<details><summary>Terms</summary><ul>${terms.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`}}
   {const e=g.time&&evPaid(g.date,g.time),n=$('#evnote');n.hidden=!e;if(e){const cut=new Date(pd(g.date).getTime()+mins(g.time)*6e4-Number(e.refund_hours||48)*36e5);
@@ -1852,7 +1854,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-b';
+const APPV='brine-2026-12-27-c';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
