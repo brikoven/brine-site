@@ -769,7 +769,7 @@ const DIET=['Vegetarian','Vegan','Jain','Eggless','No pork','No beef','Gluten-fr
 const ALLERGY=t=>/allerg/i.test(t);
 const pageAll=async mk=>{let out=[],i=0;for(;;){const {data,error}=await mk().range(i,i+999);if(error)return {error,data:out};out=out.concat(data||[]);if(!data||data.length<1000)return {data:out};i+=1000}};
 const RES_COLS='id,name,phone,email,date,time,party,section,pref,occasion,notes,diet,status,source,messages,created_at,promoted_at,ext_id,ext_restaurant,booking_type,prepaid,offer,veg_count,nonveg_count,bill_amount,bill_number,rg_id,pay,ad';
-const gkey=p=>{const d=String(p||'').replace(/\D/g,'');if(d.length<10||/^(\d)\1{9}$/.test(d.slice(-10)))return '';return d.length===10?'91'+d:d};
+const gkey=p=>{const d=String(p||'').replace(/\D/g,'').replace(/^00/,'').replace(/^0(\d{10})$/,'$1');if(d.length<10||/^(\d)\1{9}$/.test(d.slice(-10)))return '';return d.length===10?'91'+d:d};
 const gOf=r=>S.guests[gkey(r.phone)]||{};
 const NOTICE_V='2026-12-07';
 const DEF_PRIV={retentionMonths:36,contact:'hello@brine.kitchen',phone:'+91 733 853 7171',officer:'Anirudh Nopany',noticeV:NOTICE_V};
@@ -806,6 +806,8 @@ const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>ds(new Date());
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+// The team's "tonight": Brine closes at 1 am, so until 4 am it is still last night's service.
+const tonight=()=>{const n=new Date();return n.getHours()<4?addDays(ds(n),-1):ds(n)};
 const fd=s=>{const d=pd(s);return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`};
 const mins=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+m};
 const hm=m=>{m=((m%1440)+1440)%1440;return `${pad(Math.floor(m/60))}:${pad(m%60)}`};
@@ -822,7 +824,7 @@ const when=iso=>{const d=new Date(iso);return isNaN(d)?'':`${d.getDate()} ${MN[d
 
 const MG_BASE='https://www.brine.kitchen/manage';
 const MG_TOK=(()=>{try{return(new URLSearchParams(location.search).get('m')||'').replace(/[^0-9a-f]/g,'').slice(0,40)}catch(e){return ''}})();
-const S={wfilt:(()=>{try{return localStorage.getItem('brine-wfilt')||'unread'}catch(e){return 'unread'}})(),mg:null,wa:[],wsel:null,wseen:{},gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:today(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
+const S={wfilt:(()=>{try{return localStorage.getItem('brine-wfilt')||'unread'}catch(e){return 'unread'}})(),mg:null,wa:[],wsel:null,wseen:{},gstats:{},older:[],loadedFrom:addDays(today(),-120),channels:[],chkey:null,tps:[],rp:'week',rdate:null,notes:{},role:'',foh:false,email:'',bdate:null,res:[],tpl:{},set:DEF_SET,db:null,canEdit:true,route:'book',date:tonight(),dauto:tonight(),sel:null,adding:false,q:'',tk:'confirm',g:{date:null,party:2,sec:'any',time:null,done:null,occ:'None',drawn:0,diet:[]},guests:{},ai:null,aiDraft:null,gq:''};
 
 const DUR=()=>Number(S.set.dur||S.set.step||120);
 const evsOn=d=>(S.events||[]).filter(e=>e.date===d);
@@ -948,7 +950,7 @@ ${notesHTML(x.k,show,S.foh?mode:S.role)}${tpHTML(r,S.foh?mode:S.role)}</article>
 
 function rBrief(mode){
   const v=$('#v-brief'),ae=document.activeElement;if(v.contains(ae)&&ae.matches('textarea,select,input:not(#bdate)'))return;
-  const d=S.bdate||today();S.bdate=d;$('#bdate').value=d;
+  const d=S.bdate||tonight();S.bdate=d;$('#bdate').value=d;
   $('#bkind').textContent=mode==='kitchen'?'Kitchen brief':'Bar brief';$('#btitle').textContent=(d===today()?'Tonight':fd(d));
   document.title=`Brine · ${mode==='kitchen'?'Kitchen':'Bar'} · ${fd(d)}`;
   const I=bInfo(d),n=I.info;
@@ -1058,7 +1060,7 @@ function rBtn(){
   const b=$('#gsubmit');b.disabled=!g.time;const wt=g.time&&!bookable(g.date,g.time,g.party,g.sec);const pe=g.time&&evPaid(g.date,g.time);b.textContent=g.time?(pe?`Pay ${inr(pe.per_guest*g.party)} and book · ${fd(g.date)}`:`${wt?`Join waiting list for ${g.party}`:`Book for ${g.party}`} · ${fd(g.date)} · ${rng(g.time,g.date)}`):'Choose a seating'}
 
 function rDash(){
-  const d=S.date;$('#ddate').value=d;$('#dtitle').textContent=d===today()?'Tonight':fd(d);
+  const d=S.date;$('#ddate').value=d;$('#dtitle').textContent=d===tonight()?'Tonight':fd(d);
   const all=dayRes(d).sort((a,b)=>mins(a.time)-mins(b.time)),act=all.filter(r=>!['cancelled','waitlist'].includes(r.status)),wq=all.filter(r=>r.status==='waitlist');
   const cov=a=>a.reduce((s,r)=>s+Number(r.party||0),0);
   $('#figs').innerHTML=[[act.length,'Bookings'],[cov(act),'Covers'],[cov(all.filter(r=>r.status==='seated')),'Seated now'],[cov(all.filter(r=>r.status==='confirmed')),'Still to arrive'],[all.filter(r=>r.status==='noshow').length,'No-shows'],[act.filter(occ).length,'Celebrations'],[wq.length,'Waiting list']].map(([v,l])=>`<div class="fig1"><b>${S.ready||S.soon?v:'–'}</b><span>${l}</span></div>`).join('');
@@ -1074,7 +1076,7 @@ function rLedger(all){
     const peak=Math.max(0,...slots(S.date).map(t=>used(S.date,k,t)));
     if(!k&&!placed.length)continue;
     h+=`<div class="lrow" style="--n:${Math.max(1,lanes.length)}"><div class="sl"><b>${n}</b><small>${k?`${cap(k)} seats · peak ${peak}`:`no section yet · peak ${peak} guests`}</small></div><div class="trk">${grid}${placed.map(([r,i])=>`<button type="button" class="bar st-${stc(r.status)}${r.id===S.sel?' on':''}" data-id="${esc(r.id)}" style="left:min(${p(r.time)}%,${100-DUR()/4.8}%);width:${DUR()/4.8}%;top:${6+i*34}px" title="${esc(r.name)}, ${esc(r.party)} at ${ft(r.time)}${hasAllergy(r)?', allergy noted':''}">${hasAllergy(r)?'<i class="adot"></i>':''}<b>${esc(r.name)}</b> · ${esc(r.party)} · ${ft(r.time)}${occ(r)?' · '+esc(occ(r)):''}</button>`).join('')}</div></div>`}
-  if(S.date===today()){const n=new Date();let m=n.getHours()*60+n.getMinutes();if(m<T0-120)m+=1440;if(m>=T0&&m<=T0+SPAN)h+=`<div class="now" style="left:calc(150px + (100% - 162px) * ${(m-T0)/SPAN})"></div>`}
+  if(S.date===tonight()){const n=new Date();let m=n.getHours()*60+n.getMinutes();if(m<T0-120)m+=1440;if(m>=T0&&m<=T0+SPAN)h+=`<div class="now" style="left:calc(150px + (100% - 162px) * ${(m-T0)/SPAN})"></div>`}
   $('#ledger').innerHTML=h}
 
 function rList(all){
@@ -1376,8 +1378,8 @@ document.addEventListener('click',async e=>{
   else if(t.id==='mgcancelyes'){mgCancel()}
   else if(t.id==='mgnew'){S.mg=null;history.replaceState(null,'',location.pathname+location.hash);g.time=null;loadPublic()}
   else if(t.id==='dprev'||t.id==='dnext'){S.date=addDays(S.date,t.id==='dprev'?-1:1);S.sel=null;rDash()}
-  else if(t.id==='dtoday'){S.date=today();S.sel=null;rDash()}
-  else if(t.id==='bprev'||t.id==='bnext'){S.bdate=addDays(S.bdate||today(),t.id==='bprev'?-1:1);render()}
+  else if(t.id==='dtoday'){S.date=tonight();S.dauto=S.date;S.sel=null;rDash()}
+  else if(t.id==='bprev'||t.id==='bnext'){S.bdate=addDays(S.bdate||tonight(),t.id==='bprev'?-1:1);render()}
   else if(t.id==='btoday'){S.bdate=today();render()}
   else if(t.dataset.rp){S.rp=t.dataset.rp;rReports()}
   else if(t.id==='rprev'||t.id==='rnext'){const s=t.id==='rprev'?-1:1,a=S.rdate||today();if(S.rp==='month'){const d=pd(a),n=new Date(d.getFullYear(),d.getMonth()+s,1);S.rdate=`${n.getFullYear()}-${pad(n.getMonth()+1)}-01`}else S.rdate=addDays(a,s*(S.rp==='week'?7:1));rReports()}
@@ -1661,7 +1663,7 @@ const TEAM=!EMBED&&!MG_TOK&&(/^reservations\./.test(location.hostname)||/[?&]tea
 if(TEAM){document.body.classList.add('team');document.title='Brine · Team'}
 const route=()=>{const h=location.hash.slice(1);if(h==='privacy'){S.route='privacy'}else if(!TEAM){S.route='book'}else{S.route=views().includes(h)?h:views()[0];if(!S.staff)S.route='login'}render()};
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-setInterval(()=>{if(S.route==='book'&&!$('#v-book').contains(document.activeElement))rBook();if(S.route==='dashboard'&&S.date===today()&&!$('#v-dashboard').contains(document.activeElement))rLedger(dayRes(S.date))},60000);
+setInterval(()=>{if(S.route==='book'&&!$('#v-book').contains(document.activeElement))rBook();if(S.staff&&S.dauto&&S.date===S.dauto&&tonight()!==S.dauto){S.date=S.dauto=tonight();if(S.route==='dashboard'&&!$('#v-dashboard').contains(document.activeElement))rDash()}if(S.route==='dashboard'&&S.date===tonight()&&!$('#v-dashboard').contains(document.activeElement))rLedger(dayRes(S.date))},60000);
 
 // ---------- Phone alerts (Web Push) and the number on the app icon ----------
 // Each phone turns alerts on here. The server pushes new bookings (not ones the team typed in) and incoming WhatsApp
@@ -1924,7 +1926,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-f';
+const APPV='brine-2026-12-27-g';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
