@@ -1837,6 +1837,48 @@ async function loadStaff(){
   const no={};(e.data||[]).forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no;S.tps=(f&&f.data)||[];S.channels=(g&&g.data)||[];const st={};((gs&&gs.data)||[]).forEach(x=>{st[x.key]=x});S.gstats=st;await loadPriv();if(S.older&&S.older.length){const ids=new Set(S.res.map(x=>x.id));S.res=S.res.concat(S.older.filter(x=>!ids.has(x.id)))}
   render()}
 let reloadT=null;const reload=()=>{clearTimeout(reloadT);reloadT=setTimeout(loadStaff,400)};
+// ---- Live updates ----------------------------------------------------------------------------------------
+// A change in the database fetches just the rows that changed (not everything, as before), so the screen follows within a second.
+// When the app comes back from the background, or the connection drops and returns, it catches up on what it missed.
+const LIVE={ids:new Set(),gk:new Set(),t:null,rt:null,small:null,hidAt:0,last:0,busy:false};
+function liveRender(){clearTimeout(LIVE.rt);LIVE.rt=setTimeout(()=>{const a=document.activeElement;
+  if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!a.closest('dialog')&&a.type!=='checkbox'&&a.type!=='radio'){LIVE.rt=setTimeout(liveRender,1500);return}   // someone is typing: wait
+  setNav();render()},120)}
+document.addEventListener('focusout',()=>{if(LIVE.rt)liveRender()});
+function liveRes(p){if(!S.ready)return;
+  if(p.eventType==='DELETE'){const id=p.old&&p.old.id;if(id){S.res=S.res.filter(r=>r.id!==id);liveRender()}return}
+  const id=p.new&&p.new.id;if(!id)return;LIVE.ids.add(id);clearTimeout(LIVE.t);LIVE.t=setTimeout(liveFlush,150)}
+function liveGuest(p){if(!S.ready)return;if(p.eventType==='DELETE'){const k=p.old&&p.old.key;if(k){delete S.guests[k];liveRender()}return}
+  const k=p.new&&p.new.key;if(!k)return;LIVE.gk.add(k);clearTimeout(LIVE.t);LIVE.t=setTimeout(liveFlush,150)}
+async function liveFlush(){
+  const ids=[...LIVE.ids].slice(0,200),gk=[...LIVE.gk].slice(0,200);ids.forEach(x=>LIVE.ids.delete(x));gk.forEach(x=>LIVE.gk.delete(x));
+  try{const [a,b]=await Promise.all([ids.length?sb.from('reservations').select(RES_COLS).in('id',ids):{data:[]},gk.length?sb.from('guests').select('*').in('key',gk):{data:[]}]);
+    const stat=new Set(gk);
+    (a.data||[]).forEach(x=>{const r=fromRow(x),i=S.res.findIndex(y=>y.id===r.id);if(i<0){if(r.date>=S.loadedFrom)S.res.push(r)}else S.res[i]=r;const k=gkey(r.phone);if(k)stat.add(k)});
+    (b.data||[]).forEach(x=>{S.guests[x.key]=x});
+    liveRender();
+    if(stat.size){const ks=[...stat].slice(0,200);sb.from('guest_stats').select('*').in('key',ks).then(({data})=>{if(data&&data.length){data.forEach(x=>{S.gstats[x.key]=x});liveRender()}},()=>{})}
+  }catch(e){}
+  if(LIVE.ids.size||LIVE.gk.size){clearTimeout(LIVE.t);LIVE.t=setTimeout(liveFlush,150)}}
+// The small tables (notes, touch points, message wording, settings) are re-read whole: they are tiny.
+function liveSmall(){if(!S.ready)return;clearTimeout(LIVE.small);LIVE.small=setTimeout(async()=>{try{
+  const [c,d,e,f]=await Promise.all([sb.from('templates').select('*'),sb.from('settings').select('data').eq('id',1).maybeSingle(),pageAll(()=>sb.from('guest_notes').select('*').order('created_at',{ascending:false})),pageAll(()=>sb.from('touchpoints').select('*').gte('date',addDays(today(),-400)).order('created_at',{ascending:true}))]);
+  if(c.data){const to={};c.data.forEach(x=>{to[x.key]={...x,updatedAt:x.updated_at}});S.tpl=to}
+  if(d.data&&d.data.data)setSet(d.data.data);
+  if(e.data&&!e.error){const no={};e.data.forEach(x=>{(no[x.guest_key]=no[x.guest_key]||[]).push(x)});S.notes=no}
+  if(f.data&&!f.error)S.tps=f.data;
+  liveRender()}catch(x){}},250)}
+// Catching up: yesterday onwards is re-read (quick); after a long time away, everything is.
+async function catchUp(full){if(!S.staff||!S.ready||LIVE.busy)return;LIVE.busy=true;
+  try{if(full){await loadStaff();loadWA()}
+    else{const from=addDays(today(),-1),{data,error}=await pageAll(()=>sb.from('reservations').select(RES_COLS).gte('date',from).order('date'));
+      if(!error&&data){const fresh=data.map(fromRow),ids=new Set(fresh.map(r=>r.id)),young=Date.now()-15000;
+        S.res=S.res.filter(r=>r.date<from||(!ids.has(r.id)&&new Date(r.createdAt||0).getTime()>young)).concat(fresh);liveRender()}
+      loadWA()}
+    LIVE.last=Date.now()}catch(e){}finally{LIVE.busy=false}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){LIVE.hidAt=Date.now();return}if(!S.staff)return;const away=LIVE.hidAt?Date.now()-LIVE.hidAt:0;if(away>3000)catchUp(away>15*60000)});
+addEventListener('online',()=>catchUp(false));
+setInterval(()=>{if(S.staff&&!document.hidden&&Date.now()-LIVE.last>55000)catchUp(false)},60000);   // safety net if a live update is ever missed
 async function onSession(session){
   const email=session&&session.user&&session.user.email,al=$('#authlink');
   if(!email){S.staff=false;S.ai=null;document.body.classList.remove('staff');al.hidden=true;await loadPublic();route();return}
@@ -1846,8 +1888,8 @@ async function onSession(session){
   al.hidden=!TEAM;al.textContent=`Signed in as ${email} · Sign out`;
   if(TEAM&&!views().includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#'+views()[0]);route();
   S.ai=async(prompt,opts)=>{const {data:out,error}=await sb.functions.invoke('ai',{body:{prompt}});if(error||!out||out.error)throw new Error((out&&out.error)||'The AI is not switched on yet.');opts&&opts.onText&&opts.onText({text:out.text});return{text:out.text}};
-  await loadStaff();loadWA();if(S.foh&&!S.wachan)S.wachan=sb.channel('brine-wa').on('postgres_changes',{event:'*',schema:'public',table:'wa_messages'},p=>waUpsert(p.new)).subscribe();sb.rpc('audit',{a:'sign_in'}).then(()=>{},()=>{});
-  if(!S.chan)S.chan=sb.channel('brine').on('postgres_changes',{event:'*',schema:'public',table:'reservations'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guests'},reload).on('postgres_changes',{event:'*',schema:'public',table:'templates'},reload).on('postgres_changes',{event:'*',schema:'public',table:'settings'},reload).on('postgres_changes',{event:'*',schema:'public',table:'guest_notes'},reload).on('postgres_changes',{event:'*',schema:'public',table:'touchpoints'},reload).subscribe();
+  await loadStaff();loadWA();if(S.foh&&!S.wachan)S.wachan=sb.channel('brine-wa').on('postgres_changes',{event:'*',schema:'public',table:'wa_messages'},p=>waUpsert(p.new)).subscribe();LIVE.last=Date.now();sb.rpc('audit',{a:'sign_in'}).then(()=>{},()=>{});
+  if(!S.chan){let joined=false;S.chan=sb.channel('brine').on('postgres_changes',{event:'*',schema:'public',table:'reservations'},liveRes).on('postgres_changes',{event:'*',schema:'public',table:'guests'},liveGuest).on('postgres_changes',{event:'*',schema:'public',table:'templates'},liveSmall).on('postgres_changes',{event:'*',schema:'public',table:'settings'},liveSmall).on('postgres_changes',{event:'*',schema:'public',table:'guest_notes'},liveSmall).on('postgres_changes',{event:'*',schema:'public',table:'touchpoints'},liveSmall).subscribe(st=>{if(st==='SUBSCRIBED'){if(joined)catchUp(false);joined=true}})}
   if(TEAM&&!views().includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#'+views()[0]);route()}
 document.addEventListener('click',async e=>{const a=e.target.closest('#authlink');if(a&&a.getAttribute('href')==='#signout'){e.preventDefault();await sb.auth.signOut();location.hash=''}});
 // Invite and password-reset links arrive with the session in the address. Take it, then ask for a password.
@@ -1879,7 +1921,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-d';
+const APPV='brine-2026-12-27-e';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
