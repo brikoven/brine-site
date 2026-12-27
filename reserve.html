@@ -60,6 +60,8 @@ function walk(owner){var rs;try{rs=owner.cssRules}catch(e){return}if(!rs)return;
 :root{--u:1px}
 .slot{--u:1px}   /* four seatings share one row: they keep their designed size */
 .sl small{text-wrap:balance}
+/* booking box on the website when the box is short (small laptop windows): tighter rows so the seatings stay in view */
+@media (max-height:520px){html.embed .step{padding-top:6px!important;padding-bottom:6px!important}html.embed .step h3{margin-bottom:4px!important}html.embed .day{padding:2px 2px 3px!important}html.embed .evday{padding-top:7px!important;margin-bottom:6px!important}}
 /* Feel (Apple design pass, 26 Dec 2026). Additive only. */
 a,button,label,select,summary,input,textarea,[role=button]{touch-action:manipulation}
 button,.btn,.res,.chip,.slot,.item,.bar{-webkit-tap-highlight-color:transparent}
@@ -1850,7 +1852,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-a';
+const APPV='brine-2026-12-27-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
