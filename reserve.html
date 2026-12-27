@@ -1673,7 +1673,10 @@ const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=
 const b64u8=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 function setBadge(){if(!('setAppBadge' in navigator))return;const n=unreadAll();try{n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 async function pushInit(){if(!pushOK())return;try{P.reg=await navigator.serviceWorker.register('/sw.js');P.sub=await P.reg.pushManager.getSubscription();
-  if(P.sub){const r=await sb.rpc('push_status',{ep:P.sub.endpoint});P.st=r.data||{on:false};if(P.st.on)sb.rpc('push_seen',{ep:P.sub.endpoint})}}catch(e){console.warn('alerts',e)}setNav()}
+  if(P.sub){const r=await sb.rpc('push_status',{ep:P.sub.endpoint});P.st=r.data||{on:false}}}catch(e){console.warn('alerts',e)}pushSeen();setNav()}
+// The app is open on this phone: the icon's count of new bookings starts again. Sent on opening, on coming back, and every minute while open.
+function pushSeen(){if(!TEAM||!S.staff||document.hidden)return;setBadge();try{sb.rpc('push_seen',{ep:(P.sub&&P.sub.endpoint)||''}).then(()=>{},()=>{})}catch(e){}}
+setInterval(pushSeen,60000);
 function alertsDlg(){let d=document.getElementById('alertsdlg');if(!d){d=document.createElement('dialog');d.id='alertsdlg';d.className='adlg';document.body.appendChild(d)}
   const can=pushOK(),perm=can?Notification.permission:'';let b;
   if(isIOS()&&!standalone())b=`<p>Alerts work in the Brine app on your Home Screen. In Safari tap Share, then Add to Home Screen. Open Brine from that icon, sign in and come back to Alerts.</p>`;
@@ -1699,7 +1702,7 @@ async function alertsTest(){if(!P.sub)return;try{const r=await(await fetch(SB_UR
 async function alertsOff(){try{if(P.sub){await sb.rpc('push_unsubscribe',{ep:P.sub.endpoint});await P.sub.unsubscribe()}}catch(e){}P.sub=null;P.st={on:false};try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}setNav();alertsDlg();toast('Alerts are off for this phone.')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="alerts"]');if(!b)return;const a=b.dataset.act;
   if(a==='alerts')alertsDlg();else if(a==='alerts-on')alertsOn();else if(a==='alerts-test')alertsTest();else if(a==='alerts-off')alertsOff();else if(a==='alerts-close')document.getElementById('alertsdlg').close()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!TEAM||!S.staff)return;setBadge();if(P.sub&&P.st.on)sb.rpc('push_seen',{ep:P.sub.endpoint})});
+document.addEventListener('visibilitychange',pushSeen);
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='brine-open'){try{const u=new URL(e.data.url);if(u.hash&&u.hash!==location.hash)location.hash=u.hash}catch(_){}}});
 
 const SB_URL='https://zswkxtfrqyhbyjkeqjfr.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpzd2t4dGZycXloYnlqa2VxamZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NzEyMjEsImV4cCI6MjExMjA0NzIyMX0.L98ZWBgg5AZOw_D4XhgnjRBc6yh3BVkuvF2kYpTRbeA';
@@ -1921,7 +1924,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-27-e';
+const APPV='brine-2026-12-27-f';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
