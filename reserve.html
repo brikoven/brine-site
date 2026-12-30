@@ -758,6 +758,7 @@ cancel:{label:'Booking cancelled',cat:'Utility',when:'Sent when a booking is can
 nye2026:{label:"New Year's with Brine and Bar Find",cat:'Utility',when:'Sent in place of the usual confirmation for every booking on Thu 31 Dec 2026',body:"Hi {{name}}, you're booked for New Year's with Brine and Bar Find: {{party}} on Thu 31 Dec, {{seating}}. {{cover}} Bar Find's cocktail menu is on for this one night, with a limited menu from the Brine kitchen. Your table is yours for your seating, longer if there's room, and the bar stays open if you'd like to stay on. Entry is for guests aged 21 and above. Reply here if anything changes. 872/B, 80 Feet Road, Indiranagar."},
 cancelpaid:{label:'Paid booking cancelled',cat:'Utility',when:'Sent in place of Booking cancelled when the booking was paid online',body:'Hi {{name}}, your booking for {{event}} on {{date}} has been cancelled. {{refund_note}} We hope to host you another evening.'},
 noshow:{label:'Missed you',cat:'Utility',when:'Sent when a booking is marked a no-show',body:'Hi {{name}}, we held your table for {{party}} on {{date}}, {{seating}}, but missed you. If plans changed, no trouble at all. Reply here whenever you would like to book another evening.'},
+review:{label:'Google review (returning guests)',cat:'Utility',when:'Sent once, in place of the thank-you, after a returning guest\'s visit. Button: Review Brine on Google',body:'Hi {{name}}, good to have you back at Brine. The kitchen and bar team read every review. If you have a minute, we\'d love to hear yours on Google.'},
 thanks:{label:'Thank you',cat:'Utility',when:'Sent after the visit',body:'Thank you for gathering with us, {{name}}. If you have a minute, reply with a word on how the {{occasion}} went. It reaches the kitchen and the bar.'},
 waitlist:{label:'Waiting list',cat:'Utility',when:'Sent when a guest joins the waiting list',body:'Hi {{name}}, you are on the waiting list for {{date}}, {{seating}}, for {{party}}. Tables often open up, and we will message you here the moment one does. To change or cancel, use {{manage}} or reply here.'},
 promoted:{label:'Table opened up',cat:'Utility',when:'Sent when a waiting-list guest gets a table',body:'Good news, {{name}}. A table has opened up for {{party}} on {{date}}, {{seating}}. It is yours, held for 15 minutes past {{time}}. Entry is for guests aged 21 and above. Can\'t make it? Cancel at {{manage}} or reply here.'},
@@ -1302,7 +1303,7 @@ function rMsgs(){
   $('#mlog').innerHTML=log.length?log.map(m=>`<tr><td data-l="When" class="nw">${when(m.at)}</td><td data-l="Guest">${esc(m.who)}</td><td data-l="Message">${esc(DEF_TPL[m.k]?tplOf(m.k).label:'Own message')}</td><td data-l="Sent">${esc(mStat(m).replace(/^./,c=>c.toUpperCase()))}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">No messages yet.</td></tr>'}
 function prev(){
   const body=$('#tbody').value,ev0=(S.tk==='paid'||S.tk==='cancelpaid'||S.tk==='nye2026')&&(S.events||[]).find(e=>Number(e.per_guest)>0),r=ev0?{name:'Ananya Rao',party:2,date:ev0.date,time:ev0.time,section:'lounge',prepaid:Number(ev0.per_guest)*2}:[...S.res].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0]||{name:'Ananya Rao',party:4,date:today(),time:'20:00',section:'lounge',occasion:'Birthday'};
-  $('#tprev').textContent=fill(body,r);
+  $('#tprev').textContent=fill(body,r)+(tplOf(S.tk).btn_text?'\n\n[ '+tplOf(S.tk).btn_text+' ]':'');
   const bad=[...body.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]).filter(v=>!(v in vars(r)));
   $('#twarn').hidden=!bad.length;$('#twarn').textContent=bad.length?`Unknown blank: ${bad.map(b=>'{{'+b+'}}').join(', ')}. It would be sent as typed.`:''}
 
@@ -1928,7 +1929,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-29-a';
+const APPV='brine-2026-12-30-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
