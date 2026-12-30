@@ -1137,6 +1137,17 @@ function rList(all){
   :`<p class="empty">${!isOpen(S.date)?'Brine is closed on Mondays.':all.length?'No booking matches that search.':'No bookings for this day yet.'}</p>`}
 
 const opts=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
+// Moving a booking to another date: confirmed and waiting-list bookings only, never a paid one, never onto a closed day or into a paid seating
+const canMove=r=>['confirmed','waitlist'].includes(r.status)&&!(r.pay&&r.pay.amount);
+const moveSlots=d=>slots(d).filter(t=>!evPaid(d,t));
+document.addEventListener('change',e=>{const el=e.target;if(!el||el.id!=='e-date')return;const r=S.res.find(x=>x.id===S.sel),ts=$('#e-time');if(!r||!ts)return;const d=el.value,was=el.dataset.was;
+  const back=m=>{el.value=was;toast(m);ts.innerHTML=opts([...new Set(slots(was).concat(was===r.date?[r.time]:[]))].map(t=>[t,rng(t,was)]),ts.value)};
+  if(!d)return back('Choose a date.');
+  if(d<today())return back('That date has passed.');
+  if(!isOpen(d))return back('Brine is closed on Mondays.');
+  const sl=d===r.date?[...new Set(slots(d).concat([r.time]))]:moveSlots(d);if(!sl.length)return back('No open seatings on that date.');
+  const keep=sl.includes(ts.value)?ts.value:sl.includes(r.time)?r.time:sl[0];ts.innerHTML=opts(sl.map(t=>[t,rng(t,d)]),keep);el.dataset.was=d;
+  if(d!==r.date){const left=covLeft(d,keep,r.id)-Number($('#e-party').value||r.party);toast(left<0?`${fd(d)}, ${rng(keep,d)} would be ${-left} over ${maxCov()} guests. You can still save.`:`${fd(d)}: choose the seating, then Save changes.`)}});
 function rDetail(){
   const el=$('#detail');
   if(S.adding){el.innerHTML=`<h2>New booking</h2><p class="sm">For phone calls, DMs and walk-ins on ${fd(S.date)}.</p><form id="aform" style="margin-top:14px">
@@ -1166,7 +1177,9 @@ ${gkey(r.phone)?`<div class="chips dchips" id="e-diet">${DIET.map(d=>`<button ty
 ${notesHTML(gkey(r.phone),Object.keys(TEAMS),null)}
 ${S.ai?`<div class="aibox"><div class="row"><button type="button" class="btn pat small" data-act="brief">Write a guest brief with AI</button></div><div class="brief" id="brief"></div></div>`:''}`:''}
 <h3>This booking</h3>
-<div class="f3"><label for="e-time">Seating<select id="e-time">${opts([...new Set(slots(r.date).concat([r.time]))].map(t=>[t,rng(t,r.date)]),r.time)}</select></label><label for="e-party">Guests<input id="e-party" type="number" min="1" max="250" value="${esc(r.party)}"></label><label for="e-sec">Section<select id="e-sec">${opts([['','Not seated yet'],...SECS],r.section||'')}</select></label></div>
+<div class="f2"><label for="e-date">Date<input id="e-date" type="date" min="${r.date<today()?esc(r.date):today()}" value="${esc(r.date)}" data-was="${esc(r.date)}"${canMove(r)?'':' disabled'}></label><label for="e-time">Seating<select id="e-time">${opts([...new Set(slots(r.date).concat([r.time]))].map(t=>[t,rng(t,r.date)]),r.time)}</select></label></div>
+${canMove(r)?'':`<p class="sm" style="margin:-4px 0 10px">${r.pay&&r.pay.amount?'This is a paid booking, so it stays on its date.':'Only confirmed and waiting-list bookings can move to another date.'}</p>`}
+<div class="f2"><label for="e-party">Guests<input id="e-party" type="number" min="1" max="250" value="${esc(r.party)}"></label><label for="e-sec">Section<select id="e-sec">${opts([['','Not seated yet'],...SECS],r.section||'')}</select></label></div>
 <div class="f2"><label for="e-occ">Occasion<select id="e-occ">${opts(OCC.map(o=>[o,o]),r.occasion||'None')}</select></label><label for="e-notes">Notes<input id="e-notes" value="${esc(r.notes||'')}"></label></div>
 <button type="button" class="btn ghost small" data-act="save">Save changes</button>
 <h3>Touch points</h3>
@@ -1517,10 +1530,12 @@ document.addEventListener('click',async e=>{
     settle();if(!(await putRes(n)))return;
     rDash();toast(fromWait&&n.status==='confirmed'?`${r.name} has a table${covLeft(n.date,n.time)<0?` (the seating is now ${-covLeft(n.date,n.time)} over ${maxCov()} guests)`:''}. They are told on WhatsApp.`:fromWait?'Removed from the waiting list.':n.status==='cancelled'?'Cancelled. The guest is told on WhatsApp, and anyone on the waiting list who fits moves up.':n.status==='completed'?'Completed. A thank-you is queued.':`Marked ${STL[n.status].toLowerCase()}.`)}
   else if(t.dataset.act==='save'){const r=S.res.find(x=>x.id===S.sel);if(!r)return;
-    let n={...r,time:$('#e-time').value,party:Math.max(1,Number($('#e-party').value)||r.party),section:$('#e-sec').value,occasion:$('#e-occ').value,notes:$('#e-notes').value.trim()};
+    const de=$('#e-date'),nd=de&&de.value&&canMove(r)?de.value:r.date,moved=nd!==r.date;
+    if(moved&&(nd<today()||!isOpen(nd)||evPaid(nd,$('#e-time').value)||!moveSlots(nd).includes($('#e-time').value)))return toast('Choose an open date and seating first.');
+    let n={...r,date:nd,time:$('#e-time').value,party:Math.max(1,Number($('#e-party').value)||r.party),section:moved&&$('#e-sec').value===(r.section||'')?'':$('#e-sec').value,occasion:$('#e-occ').value,notes:$('#e-notes').value.trim()};
     const changed=['time','party','date'].some(k=>String(n[k])!==String(r[k]));if(changed)n=withMsg(n,'change','auto');
-    const over=!!n.section&&used(n.date,n.section,n.time,n.id)+n.party>cap(n.section);
-    settle();if(await putRes(n)){rDash();toast((changed?'Saved. The guest is told the new details.':'Saved.')+(over?` ${secName(n.section)} is now over its seats at that time.`:''))}}
+    const over=!!n.section&&used(n.date,n.section,n.time,n.id)+n.party>cap(n.section),left=moved?covLeft(n.date,n.time,n.id)-n.party:0;
+    settle();if(await putRes(n)){if(moved)S.sel=null;rDash();toast(moved?`Moved to ${fd(n.date)}, ${rng(n.time,n.date)}. ${r.name.split(' ')[0]} is told on WhatsApp.${left<0?` That seating is now ${-left} over ${maxCov()} guests.`:''}`:(changed?'Saved. The guest is told the new details.':'Saved.')+(over?` ${secName(n.section)} is now over its seats at that time.`:''))}}
   else if(t.dataset.send){const r=S.res.find(x=>x.id===S.sel);if(r)putRes(withMsg(r,t.dataset.send,'team'))}
   else if(t.id==='e-send'){const r=S.res.find(x=>x.id===S.sel),txt=$('#e-msg').value.trim();if(!r||!txt){e.preventDefault();toast('Write a message first.');return}
     t.href=waLink(r,txt);putRes(withMsg(r,'own',S.aiDraft===r.id?'ai':'team',txt));S.aiDraft=null}
@@ -2041,7 +2056,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-30-b';
+const APPV='brine-2026-12-30-c';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
