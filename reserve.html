@@ -428,6 +428,55 @@ body:not(.staff) .top nav{display:none}
 .ithr .bubble{max-height:none}.wmed{display:block;max-width:min(240px,100%);max-height:320px;border-radius:8px;margin:0 0 6px;background:#0001}.wmed.ph{width:180px;height:120px}.ireply textarea{width:100%;font:inherit;font-size:calc(16*var(--u));padding:10px;border:.5px solid #231F20;background:rgba(255,255,255,.5);color:#16130F;resize:vertical}
 .navn{margin-left:5px}.ihead [data-act=iback]{display:none}
 @media(max-width:860px){.ihead [data-act=iback]{display:inline-block}.ibox{grid-template-columns:1fr}.ibox.open .ilist{display:none}.ibox:not(.open) .ithread{display:none}}
+/* WhatsApp inbox, laid out like a chat app (30 Dec) */
+.wlist{background:#fff;color:#1c1814;border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 14px;min-height:70px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wrow.on,.wrow.held{background:#f3efe8}
+.wav{flex:none;width:46px;height:46px;border-radius:50%;background:#d8d0c3;color:#4a433b;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.wmid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.w1,.w2{display:flex;justify-content:space-between;gap:8px;align-items:center}.w2{margin-top:2px}
+.w1 b{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.w1 time{font-size:12px;color:#6f6a63;flex:none}
+.wrow.unread .w1 time{color:#1f8f5f;font-weight:600}
+.w2>span:first-child{color:#6f6a63;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.wbadge{flex:none;min-width:21px;height:21px;border-radius:11px;background:#1f8f5f;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}.wpin{flex:none;font-size:12px}
+.ibox .ithread{padding:0;background:#efe9df;color:#1c1814;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;height:min(74vh,760px);min-height:420px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wnone{margin:auto;padding:30px;color:#6f6a63;text-align:center}
+.whead{background:#1f1b17;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:58px;flex:none}
+.whead .wav{width:40px;height:40px;font-size:14px}.wwho{flex:1;min-width:0}.wwho b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wwho span{display:block;font-size:12.5px;color:#c9c0b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whead button{background:none;border:0;color:#fff;font:inherit;cursor:pointer}.wback{width:34px;height:40px;font-size:26px;display:none}.wmore{width:34px;height:40px;font-size:22px;flex:none}
+.wprof{font-size:13px;border:1px solid #6a5f53!important;border-radius:16px;padding:6px 11px;flex:none}
+.wthr{flex:1;overflow:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}
+.wday{align-self:center;background:#fff;color:#6f6a63;font-size:12px;padding:4px 10px;border-radius:8px;margin:8px 0;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wb{max-width:82%;padding:6px 9px 7px;border-radius:9px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);font-size:15.5px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wb.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}.wb.out{align-self:flex-end;background:#d9f7cf;border-top-right-radius:2px}
+.wb.first{margin-top:7px}.wb.reacted{margin-bottom:17px}.wb.held{filter:brightness(.93)}
+.wb.gone{font-style:italic;color:#6f6a63;background:#f4f1ec;box-shadow:none;border:1px dashed #cfc7ba;font-size:14px}.wb.gone button{color:#2a7fc9;font:inherit;font-style:normal;margin-left:6px;background:none;border:0;cursor:pointer}
+.wmeta{float:right;margin:6px 0 -3px 10px;font-size:11px;color:#6f6a63;white-space:nowrap}.wtk{font-style:normal;margin-left:3px;letter-spacing:-3px;padding-right:3px}.wtk.read{color:#3b9be6}.wfail{font-style:normal;color:#b4322b;margin-left:4px}
+.wtpl{display:block;font-size:11px;color:#6f6a63;margin-bottom:2px}
+.wq{display:block;border-left:3px solid #1f8f5f;background:rgba(0,0,0,.05);border-radius:5px;padding:4px 7px;margin:0 0 4px;font-size:13.5px;color:#4a453f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wloc{display:block;background:#e9e4da;border-radius:6px;padding:14px 8px;margin:0 0 5px;text-align:center;font-size:22px}
+.wqb{display:block;border-top:1px solid rgba(0,0,0,.1);margin:0 -9px;padding:8px;text-align:center;color:#2a7fc9;font-size:14.5px;clear:both}.wqb.first{margin-top:7px}.wqb:last-of-type{margin-bottom:-7px}
+.wrc{position:absolute;bottom:-16px;left:8px;background:#fff;border:1px solid #e6e0d6;border-radius:12px;font-size:14px;padding:1px 6px;line-height:1.3;box-shadow:0 1px 1px rgba(0,0,0,.1)}.wb.out .wrc{left:auto;right:8px}
+.wsmile{position:absolute;right:-34px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.14);color:#fff;font-size:15px;border:0;cursor:pointer;display:none}
+@media(hover:hover){.wb.in:hover .wsmile{display:block}}
+.wwin{margin:10px auto 0;background:#fff7d6;color:#5c4a00;font-size:13px;padding:7px 11px;border-radius:8px;max-width:92%;text-align:center}
+.wquick{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 0;flex:none}.wquick button{flex:none;background:#fff;border:1px solid #e6e0d6;border-radius:16px;padding:7px 11px;font:inherit;font-size:14px;color:#1c1814;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ithread .iatt{margin:6px 10px 0;flex:none}
+.wcomp{display:flex;align-items:flex-end;gap:8px;padding:7px 8px calc(8px + env(safe-area-inset-bottom,0px));flex:none;margin:0}
+.wbox{flex:1;background:#fff;border-radius:22px;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wrq{display:flex;gap:8px;align-items:center;margin:7px 8px 0;border-left:3px solid #1f8f5f;background:#f3efe8;border-radius:6px;padding:5px 8px;font-size:13.5px;color:#4a453f}.wrq span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrq button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.wline{display:flex;align-items:flex-end}
+.wcomp textarea{flex:1;border:0;resize:none;font:inherit;font-size:16px;padding:11px 4px 11px 14px;background:none;max-height:120px;min-width:0;color:#1c1814;outline:0;width:auto}
+.wplus{width:42px;height:44px;font-size:20px;color:#6f6a63;background:none;border:0;cursor:pointer}
+.wsend{flex:none;width:46px;height:46px;border-radius:50%;background:#1f8f5f;color:#fff;font-size:19px;border:0;cursor:pointer}.wsend:disabled{opacity:.6}
+.wclosed{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;font-size:14px;color:#6f6a63;text-align:center;flex:none}
+#wveil{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.18)}#wveil[hidden],#wpop[hidden],#wmenu[hidden]{display:none}
+#wpop{position:fixed;z-index:301;background:#fff;border-radius:28px;padding:6px 8px;display:flex;gap:2px;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+#wpop button{width:42px;height:42px;font-size:26px;border-radius:50%;line-height:1;background:none;border:0;cursor:pointer}#wpop button.sel{background:#e7e1d6}
+#wmenu{position:fixed;z-index:301;background:#fff;color:#1c1814;border-radius:12px;min-width:180px;max-width:300px;box-shadow:0 6px 22px rgba(0,0,0,.28);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#wmenu button{display:block;width:100%;text-align:left;padding:12px 16px;font:inherit;font-size:15.5px;background:none;border:0;color:inherit;cursor:pointer}#wmenu button+button{border-top:1px solid #e6e0d6}
+@media(max-width:860px){.ibox.open .ithread{position:fixed;inset:0;z-index:200;height:100dvh;border-radius:0}.wback{display:block}.wprof{display:none}}
 .memline{font-size:calc(15*var(--u));margin:0 0 12px}
 .dchips{gap:4px 6px;margin-bottom:14px}
 .dchips .chip{border:0;border-radius:18px;padding:4px 12px;min-height:36px;font-size:calc(14*var(--u));background:transparent;box-shadow:inset 0 0 0 .5px rgba(35,31,32,.45)}
@@ -1227,30 +1276,93 @@ function convos(){const by={};for(const m of S.wa){const k=m.guest_key||m.wa_id;
     return{k,msgs:ms,last:ms[ms.length-1],lastIn:ins.length?ins[ins.length-1].at:null,unread:ins.filter(m=>!m.read_at).length,name:g.name||pn||showPh(k)}}).sort((a,b)=>String(b.last.at).localeCompare(String(a.last.at)))}
 const unreadAll=()=>S.wa.filter(m=>m.direction==='in'&&!m.read_at).length;
 async function loadWA(){if(!S.foh)return;const since=new Date(Date.now()-90*864e5).toISOString();
-  const {data,error}=await sb.from('wa_messages').select('id,wamid,direction,wa_id,guest_key,profile_name,res_id,kind,template,body,status,error,by,at,read_at,media,mime').gte('at',since).order('at',{ascending:true}).limit(5000);
-  if(!error)S.wa=data||[];setNav();if(S.route==='inbox')rInbox()}
+  const {data,error}=await sb.from('wa_messages').select('id,wamid,direction,wa_id,guest_key,profile_name,res_id,kind,template,body,status,error,by,at,read_at,media,mime,react,greact,reply_to,hidden,extra').gte('at',since).order('at',{ascending:true}).limit(5000);
+  if(!error)S.wa=data||[];sb.from('wa_chats').select('guest_key,pinned').then(({data:p})=>{if(p){S.wpin={};p.forEach(x=>{if(x.pinned)S.wpin[x.guest_key]=true});if(S.route==='inbox')rInbox()}},()=>{});setNav();if(S.route==='inbox')rInbox()}
 function waUpsert(row){if(!row||!row.id)return;const i=S.wa.findIndex(m=>m.id===row.id);if(i<0)S.wa.push(row);else S.wa[i]={...S.wa[i],...row};setNav();if(S.route==='inbox')rInbox();
   if(row.direction==='in'&&!row.read_at&&i<0&&document.hidden===false&&S.route!=='inbox')toast('New WhatsApp message from '+((S.guests[row.guest_key]||{}).name||row.profile_name||showPh(row.guest_key))+'.')}
 const wEnd=iso=>{const d=new Date(new Date(iso).getTime()+864e5);return `${fd(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}, ${ft(pad(d.getHours())+':'+pad(d.getMinutes()))}`};
 // Unread = a guest message nobody on the team has opened yet. The chat you have open stays in the list until you move on.
 const waNeeds=c=>c.unread>0;
+const wInit=n=>String(n||'').replace(/[^A-Za-z0-9\u00C0-\uFFFF ]/g,'').trim().split(/\s+/).map(x=>x[0]||'').slice(0,2).join('').toUpperCase()||'#';
+const wDay=iso=>{const d=new Date(iso),t=new Date(),n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return n===0?'Today':n===1?'Yesterday':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+const wTime=iso=>new Date(iso).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const wTick=m=>m.status==='failed'?`<i class="wfail">not delivered${m.error?': '+esc(String(m.error).toLowerCase()):''}</i>`:m.status==='read'?'<i class="wtk read">✓✓</i>':m.status==='delivered'?'<i class="wtk">✓✓</i>':m.status==='sent'?'<i class="wtk">✓</i>':'';
+const WEMO=['👍','❤️','😂','😮','😢','🙏'];
+const WQUICK=['Yes, we will hold your table for 15 minutes.','We take walk-ins, and the bar is usually the quickest seat.','Thank you, see you this evening.','We are at 872/B, 80 Feet Road, Indiranagar. Valet is at the gate.'];
+const WASK={text:'Are you still joining us this evening?',buttons:['Yes, on our way','Running late','Need to cancel']};
 function rInbox(){const all=convos(),L=$('#ilist'),P=$('#ithread'),box=document.querySelector('.ibox');if(!L||!P)return;
-  const nNeed=all.filter(waNeeds).length,unf=S.wfilt==='unread';const cs=unf?all.filter(c=>waNeeds(c)||c.k===S.wsel):all;
+  const pins=S.wpin||{},nNeed=all.filter(waNeeds).length,unf=S.wfilt==='unread';let cs=unf?all.filter(c=>waNeeds(c)||c.k===S.wsel):all;
+  cs=cs.filter(c=>pins[c.k]).concat(cs.filter(c=>!pins[c.k]));
   if(S.wsel&&!cs.some(c=>c.k===S.wsel))S.wsel=null;
-  if(!S.wsel&&cs.length&&matchMedia('(min-width:861px)').matches)S.wsel=cs[0].k;
+  if(!S.wsel&&cs.length&&!S.wnoauto&&matchMedia('(min-width:861px)').matches)S.wsel=cs[0].k;
   box.classList.toggle('open',!!S.wsel);
   const tabs=`<div class="ifilt" role="tablist"><button type="button" role="tab" data-wfilt="unread" class="${unf?'on':''}" aria-selected="${unf}">Unread${nNeed?` <b>${nNeed}</b>`:''}</button><button type="button" role="tab" data-wfilt="all" class="${unf?'':'on'}" aria-selected="${!unf}">All</button></div>`;
-  L.innerHTML=tabs+(cs.length?cs.map(c=>`<button type="button" class="item${c.k===S.wsel?' on':''}" data-wa="${esc(c.k)}" style="grid-template-columns:minmax(0,1fr) auto"><span class="who"><b>${esc(c.name)}</b><small>${c.last.direction==='out'?'You: ':''}${esc(waBody(c.last))}</small></span><span class="sm nw" style="text-align:right">${c.unread?`<b class="ubadge">${c.unread}</b><br>`:''}${esc(when(c.last.at))}</span></button>`).join(''):unf?'<p class="sm">All caught up. No unread messages.</p>':'<p class="sm">No conversations yet. When a guest writes to +91 99015 79587, it shows up here.</p>');
-  const c=cs.find(x=>x.k===S.wsel);if(!c){P.innerHTML='<p class="sm">Choose a conversation.</p>';return}
+  L.innerHTML=tabs+(cs.length?`<div class="wlist">${cs.map(c=>{const l=c.last;return `<button type="button" class="wrow${c.k===S.wsel?' on':''}${c.unread?' unread':''}" data-wa="${esc(c.k)}"><span class="wav">${esc(wInit(c.name))}</span><span class="wmid"><span class="w1"><b>${esc(c.name)}</b><time>${esc(wDay(l.at)==='Today'?wTime(l.at):wDay(l.at))}</time></span><span class="w2"><span>${l.direction==='out'?'✓ ':''}${esc(l.hidden?'Hidden message':waBody(l))}</span>${pins[c.k]?'<span class="wpin">📌</span>':''}${c.unread?`<b class="wbadge">${c.unread}</b>`:''}</span></span></button>`}).join('')}</div>`:unf?'<p class="sm">All caught up. No unread messages.</p>':'<p class="sm">No conversations yet. When a guest writes to +91 99015 79587, it shows up here.</p>');
+  const c=cs.find(x=>x.k===S.wsel);if(!c){P.innerHTML='<p class="wnone">Choose a conversation.</p>';return}
   const g=S.guests[c.k]||{},t=today();const nb=S.res.filter(r=>gkey(r.phone)===c.k&&r.date>=t&&['confirmed','waitlist','seated'].includes(r.status)).sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)))[0];
-  const open=c.lastIn&&Date.now()-new Date(c.lastIn).getTime()<864e5;const draft=($('#itext')&&$('#itext').dataset.k===c.k)?$('#itext').value:'';
-  P.innerHTML=`<div class="ihead"><div><button type="button" class="ll sm" data-act="iback" style="margin-bottom:6px">← All conversations</button><h2>${esc(c.name)}</h2><p class="sm" style="margin:4px 0 0">${esc(showPh(c.k))}${nb?` · ${nb.status==='waitlist'?'waiting list':'booked'} ${esc(fd(nb.date))}, ${esc(ft(nb.time))}, ${nb.party} ${Number(nb.party)===1?'guest':'guests'}`:''}${g.messages_off?' · asked for no booking messages':''}${g.allergies?' · allergy: '+esc(g.allergies):''}</p></div>${S.guests[c.k]?`<button type="button" class="btn ghost small" data-gopen="${esc(c.k)}">Guest profile</button>`:''}</div>
-  <div class="thread ithr" id="ithr">${c.msgs.map(m=>`<div class="bubble ${m.direction==='in'?'in':'out'}">${wmHtml(m)}${esc(waText(m))}<small>${m.direction==='in'?esc(when(m.at)):esc(waBy(m))+' · '+esc(when(m.at))+(waTick(m)?' · '+esc(waTick(m)):'')}</small></div>`).join('')}</div>
-  ${open?`<form id="iform" class="ireply"><label class="btn ghost iattach" title="Attach a photo or video" aria-label="Attach a photo or video">📎<input type="file" id="ifile" accept="image/*,video/mp4" hidden></label><textarea id="itext" data-k="${esc(c.k)}" rows="3" maxlength="1000" placeholder="${S.watt&&S.watt.k===c.k?'Add a caption (optional)…':`Reply to ${esc(String(c.name).split(' ')[0])}…`}">${esc(draft)}</textarea><button class="btn" type="submit">Send</button></form>${S.watt&&S.watt.k===c.k?`<div class="iatt">${S.watt.video?`<video src="${esc(S.watt.url)}" muted playsinline></video>`:`<img src="${esc(S.watt.url)}" alt="">`}<span>${esc(S.watt.name)} · ${esc(S.watt.size)}</span><button type="button" class="ll sm" data-act="iunatt">Remove</button></div>`:''}<p class="sm">Goes from Brine's reservations number. Free replies are open until ${esc(wEnd(c.lastIn))}. Ctrl + Enter sends.</p>`:`<p class="sm" style="margin-top:12px">The 24-hour reply window has closed, so WhatsApp won't let us write freely until ${esc(String(c.name).split(' ')[0])} messages again. Booking messages still go out automatically. To reach them now, call ${esc(showPh(c.k))}.</p>`}`;
+  const open=c.lastIn&&Date.now()-new Date(c.lastIn).getTime()<864e5;const ta0=$('#itext'),mine=ta0&&ta0.dataset.k===c.k,draft=mine?ta0.value:'',foc=mine&&document.activeElement===ta0,sel=foc?[ta0.selectionStart,ta0.selectionEnd]:null;
+  const oldT=$('#ithr'),keep=oldT&&oldT.dataset.k===c.k&&oldT.scrollHeight-oldT.scrollTop-oldT.clientHeight>60?oldT.scrollTop:null;
+  const byW={};c.msgs.forEach(m=>{if(m.wamid)byW[m.wamid]=m});
+  let day='',prev='';const bub=c.msgs.map(m=>{const d=wDay(m.at),dir=m.direction==='in'?'in':'out';let h='';if(d!==day){h+=`<div class="wday">${esc(d)}</div>`;day=d;prev=''}
+    const first=dir!==prev?' first':'';prev=dir;
+    if(m.hidden)return h+`<div class="wb ${dir} gone${first}">Hidden from our inbox. The guest still sees it.<button type="button" data-wunhide="${m.id}">Undo</button></div>`;
+    const q=m.reply_to&&byW[m.reply_to],rc=dir==='in'?m.react:m.greact,bt=m.extra&&m.extra.buttons;
+    return h+`<div class="wb ${dir}${first}${rc?' reacted':''}" data-wm="${m.id}">${dir==='out'&&(m.by==='auto'||m.by==='test')?`<span class="wtpl">${m.by==='test'?'Test':'Sent automatically'}</span>`:''}${q?`<span class="wq">${esc(waBody(q))}</span>`:''}${wmHtml(m)}${m.kind==='location'&&dir==='out'?'<span class="wloc">📍</span>':''}${esc(waText(m))}<span class="wmeta">${dir==='out'&&m.by&&m.by!=='auto'&&m.by!=='test'?esc(waBy(m))+' · ':''}${esc(wTime(m.at))}${dir==='out'?wTick(m):''}</span>${(bt||[]).map((b,i)=>`<span class="wqb${i?'':' first'}">${esc(b)}</span>`).join('')}${rc?`<span class="wrc">${esc(rc)}</span>`:''}${dir==='in'&&m.wamid?`<button type="button" class="wsmile" data-wsmile="${m.id}" aria-label="React">☺</button>`:''}</div>`}).join('');
+  const sub=`${esc(showPh(c.k))}${nb?` · ${nb.status==='waitlist'?'waiting list':'booked'} ${esc(fd(nb.date))}, ${esc(ft(nb.time))}, ${nb.party} ${Number(nb.party)===1?'guest':'guests'}`:''}${g.messages_off?' · asked for no booking messages':''}${g.allergies?' · allergy: '+esc(g.allergies):''}`;
+  const rp=S.wreply&&S.wreply.k===c.k&&byW[S.wreply.w],first=esc(String(c.name).split(' ')[0]);
+  P.innerHTML=`<div class="whead"><button type="button" class="wback" data-act="iback" aria-label="All conversations">‹</button><span class="wav">${esc(wInit(c.name))}</span><span class="wwho"><b>${esc(c.name)}</b><span>${sub}</span></span>${S.guests[c.k]?`<button type="button" class="wprof" data-gopen="${esc(c.k)}">Guest profile</button>`:''}<button type="button" class="wmore" data-act="wmore" aria-label="Chat options">⋮</button></div>
+  <div class="wthr" id="ithr" data-k="${esc(c.k)}">${bub}${open?'':`<div class="wwin">It has been over 24 hours since ${first} last wrote, so WhatsApp won't let us write freely until they message again. Booking messages still go out automatically.</div>`}</div>
+  ${open?`${S.wquick===c.k?`<div class="wquick">${WQUICK.map((q,i)=>`<button type="button" data-wq="${i}">${esc(q)}</button>`).join('')}</div>`:''}${S.watt&&S.watt.k===c.k?`<div class="iatt">${S.watt.video?`<video src="${esc(S.watt.url)}" muted playsinline></video>`:`<img src="${esc(S.watt.url)}" alt="">`}<span>${esc(S.watt.name)} · ${esc(S.watt.size)}</span><button type="button" class="ll sm" data-act="iunatt">Remove</button></div>`:''}<form id="iform" class="wcomp"><div class="wbox">${rp?`<div class="wrq"><span>${esc(waBody(rp))}</span><button type="button" data-act="wrqx" aria-label="Cancel reply">✕</button></div>`:''}<div class="wline"><textarea id="itext" data-k="${esc(c.k)}" rows="1" maxlength="1000" placeholder="${S.watt&&S.watt.k===c.k?'Add a caption (optional)':'Message'}" aria-label="Message to ${first}">${esc(draft)}</textarea><button type="button" class="wplus" data-act="wplus" aria-label="Attach or add">＋</button></div></div><button class="wsend" type="submit" aria-label="Send">➤</button><input type="file" id="ifile" accept="image/*,video/mp4" hidden></form>`:`<div class="wclosed">Reply window closed. To reach ${first} now, call ${esc(showPh(c.k))}.</div>`}`;
   wmUrls(c.msgs.map(m=>m.media));
-  const th=$('#ithr');if(th){th.scrollTop=th.scrollHeight;th.querySelectorAll('img.wmed,video.wmed').forEach(x=>x.addEventListener(x.tagName==='IMG'?'load':'loadedmetadata',()=>{th.scrollTop=th.scrollHeight},{once:true}))}
+  const th=$('#ithr');if(th){th.scrollTop=keep!=null?keep:th.scrollHeight;if(keep==null)th.querySelectorAll('img.wmed,video.wmed').forEach(x=>x.addEventListener(x.tagName==='IMG'?'load':'loadedmetadata',()=>{th.scrollTop=th.scrollHeight},{once:true}))}
+  const ta=$('#itext');if(ta){wGrow(ta);if(foc){ta.focus();try{ta.setSelectionRange(sel[0],sel[1])}catch(x){}}}
   if(c.unread&&!S.wseen[c.k]){S.wseen[c.k]=1;const now=new Date().toISOString();S.wa.forEach(m=>{if(m.guest_key===c.k&&m.direction==='in'&&!m.read_at)m.read_at=now});setNav();waCall({action:'seen',k:c.k}).then(()=>{S.wseen[c.k]=0});rInbox()}}
-document.addEventListener('click',e=>{const f=e.target.closest('[data-wfilt]');if(f){S.wfilt=f.dataset.wfilt;try{localStorage.setItem('brine-wfilt',S.wfilt)}catch(x){}rInbox();return}const b=e.target.closest('[data-wa]');if(b){S.wsel=b.dataset.wa;rInbox();return}const x=e.target.closest('[data-act="iback"]');if(x){S.wsel=null;rInbox();return}if(e.target.closest('[data-act="iunatt"]')){waUnatt();rInbox()}});
+const wGrow=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='itext')wGrow(e.target)});
+// Press and hold (or right-click): a guest's message gets reactions; any message gets Reply, Copy, Hide; a chat gets Mark as unread and Pin
+let WT=null,WH=null,WHELD=false;
+function wUI(){if($('#wveil'))return;document.body.insertAdjacentHTML('beforeend','<div id="wveil" hidden></div><div id="wpop" role="menu" aria-label="React" hidden></div><div id="wmenu" role="menu" hidden></div>');
+  $('#wveil').addEventListener('click',wClose);
+  $('#wpop').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||!WT)return;const m=WT.m;wClose();wReact(m,b.dataset.e)});
+  $('#wmenu').addEventListener('click',e=>{const b=e.target.closest('[data-wact]');if(!b||!WT)return;const t=WT,a=b.dataset.wact;wClose();wDo(a,t)})}
+function wClose(){['#wveil','#wpop','#wmenu'].forEach(x=>{const el=$(x);if(el)el.hidden=true});document.querySelectorAll('.wb.held,.wrow.held').forEach(x=>x.classList.remove('held'));WT=null}
+function wMenu(items,r,emo,sel){wUI();const p=$('#wpop'),mn=$('#wmenu'),W=innerWidth,H=innerHeight;$('#wveil').hidden=false;
+  mn.innerHTML=items.map(([a,l])=>`<button type="button" role="menuitem" data-wact="${a}">${esc(l)}</button>`).join('');mn.hidden=false;
+  const put=(el,top)=>{if(top+el.offsetHeight>H-8)top=Math.max(8,r.top-el.offsetHeight-8);el.style.left=Math.max(8,Math.min(W-el.offsetWidth-8,r.left))+'px';el.style.top=top+'px'};
+  if(emo){p.innerHTML=WEMO.map(e=>`<button type="button" role="menuitem" data-e="${e}" class="${sel===e?'sel':''}" aria-label="React ${e}">${e}</button>`).join('');p.hidden=false;
+    let top=r.top-p.offsetHeight-8;if(top<8)top=Math.min(r.bottom+8,H-p.offsetHeight-mn.offsetHeight-24);
+    p.style.left=Math.max(8,Math.min(W-p.offsetWidth-8,r.left))+'px';p.style.top=top+'px';put(mn,Math.max(r.bottom,top+p.offsetHeight)+8)}
+  else{p.hidden=true;put(mn,r.bottom+6)}
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}}
+function wMsgMenu(id){const m=S.wa.find(x=>String(x.id)===String(id)),el=document.querySelector(`.wb[data-wm="${id}"]`);if(!m||!el||m.hidden)return;WT={m,k:m.guest_key};el.classList.add('held');
+  const inn=m.direction==='in',items=[];if(m.wamid)items.push(['reply','Reply']);items.push(['copy','Copy']);if(inn&&m.react)items.push(['unreact','Remove reaction']);items.push(['hide','Hide from our inbox']);
+  wMenu(items,el.getBoundingClientRect(),inn&&!!m.wamid,m.react)}
+function wChatMenu(k,r){const c=convos().find(x=>x.k===k);if(!c)return;WT={k};const pin=(S.wpin||{})[k];
+  const items=[];if(c.unread)items.push(['read','Mark as read']);else if(c.lastIn)items.push(['unread','Mark as unread']);items.push([pin?'unpin':'pin',pin?'Unpin':'Pin to top']);wMenu(items,r,false)}
+async function wReact(m,e){const was=m.react||null,now=was===e?'':e;m.react=now||null;rInbox();
+  const r=await waCall({action:'react',k:m.guest_key,wamid:m.wamid,emoji:now});if(!r||r.error||!r.sent){m.react=was;rInbox();toast(r&&r.error?r.error:'The reaction was not sent.')}}
+async function wDo(a,t){const k=t.k,m=t.m;
+  if(a==='reply'){S.wreply={k,w:m.wamid};rInbox();const ta=$('#itext');if(ta)ta.focus()}
+  else if(a==='copy'){try{await navigator.clipboard.writeText(waText(m)||waBody(m));toast('Copied.')}catch(x){toast('Could not copy on this device.')}}
+  else if(a==='unreact')wReact(m,m.react);
+  else if(a==='hide'){m.hidden=true;rInbox();const r=await waCall({action:'hide',k,id:m.id,hidden:true});if(!r||r.error){m.hidden=false;rInbox();toast('Could not hide it.')}}
+  else if(a==='unread'){const ins=S.wa.filter(x=>x.guest_key===k&&x.direction==='in');const l=ins[ins.length-1];if(!l)return;l.read_at=null;S.wseen[k]=0;if(S.wsel===k){S.wsel=null;S.wnoauto=true}setNav();rInbox();waCall({action:'unread',k})}
+  else if(a==='read'){const now=new Date().toISOString();S.wa.forEach(x=>{if(x.guest_key===k&&x.direction==='in'&&!x.read_at)x.read_at=now});setNav();rInbox();waCall({action:'seen',k})}
+  else if(a==='pin'||a==='unpin'){S.wpin=S.wpin||{};S.wpin[k]=a==='pin';rInbox();waCall({action:'pin',k,pinned:a==='pin'})}
+  else if(a==='photo'){const f=$('#ifile');if(f)f.click()}
+  else if(a==='quick'){S.wquick=S.wquick===k?null:k;rInbox()}
+  else if(a==='loc'){WT={k};wMenu([['locsend','Send Brine\u2019s location now'],['x','Cancel']],t.r,false)}
+  else if(a==='ask'){const ta=$('#itext'),q=(ta&&ta.value.trim())||WASK.text;WT={k,q};wMenu([['asksend',`Send \u201c${q.slice(0,60)}\u201d with buttons: ${WASK.buttons.join(' / ')}`],['x','Cancel']],t.r,false)}
+  else if(a==='locsend'||a==='asksend'){const body=a==='locsend'?{action:'reply',k,loc:true}:{action:'reply',k,text:t.q,ask:{buttons:WASK.buttons}};
+    const r=await waCall(body);if(!r||r.error||!r.sent)return toast(r&&r.error?r.error:'Not sent.');if(a==='asksend'){const ta=$('#itext');if(ta)ta.value=''}setTimeout(loadWA,1200)}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#ithr .wb[data-wm]'),row=!b&&e.target.closest&&e.target.closest('#ilist .wrow');if((!b&&!row)||e.target.closest('.wsmile,[data-wunhide],video'))return;
+  WHELD=false;const id=b?b.dataset.wm:null,k=row?row.dataset.wa:null;
+  WH={x:e.clientX,y:e.clientY,t:setTimeout(()=>{WH=null;WHELD=true;if(id)wMsgMenu(id);else{row.classList.add('held');wChatMenu(k,row.getBoundingClientRect())}},430)}});
+document.addEventListener('pointermove',e=>{if(WH&&Math.hypot(e.clientX-WH.x,e.clientY-WH.y)>9){clearTimeout(WH.t);WH=null}});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{if(WH){clearTimeout(WH.t);WH=null}}));
+document.addEventListener('contextmenu',e=>{const b=e.target.closest&&e.target.closest('#ithr .wb[data-wm]'),row=e.target.closest&&e.target.closest('#ilist .wrow');if(b){e.preventDefault();wMsgMenu(b.dataset.wm)}else if(row){e.preventDefault();WHELD=true;wChatMenu(row.dataset.wa,row.getBoundingClientRect())}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&WT)wClose()});
+document.addEventListener('click',e=>{if(WHELD&&e.target.closest&&e.target.closest('#ithr .wb a')){e.preventDefault();WHELD=false;return}const f=e.target.closest('[data-wfilt]');if(f){S.wfilt=f.dataset.wfilt;try{localStorage.setItem('brine-wfilt',S.wfilt)}catch(x){}rInbox();return}const b=e.target.closest('[data-wa]');if(b){if(WHELD){WHELD=false;return}S.wsel=b.dataset.wa;S.wnoauto=false;rInbox();return}const wm=e.target.closest('[data-act="wmore"]');if(wm&&S.wsel){wChatMenu(S.wsel,wm.getBoundingClientRect());return}const wp=e.target.closest('[data-act="wplus"]');if(wp&&S.wsel){const r=wp.getBoundingClientRect();WT={k:S.wsel,r};wMenu([['photo','Photo or video'],['loc','Brine\u2019s location'],['quick','Quick replies'],['ask','Question with buttons']],r,false);return}if(e.target.closest('[data-act="wrqx"]')){S.wreply=null;rInbox();return}const ws=e.target.closest('[data-wsmile]');if(ws){wMsgMenu(ws.dataset.wsmile);return}const wu=e.target.closest('[data-wunhide]');if(wu){const m=S.wa.find(x=>String(x.id)===wu.dataset.wunhide);if(m){m.hidden=false;rInbox();waCall({action:'hide',k:m.guest_key,id:m.id,hidden:false})}return}const wq=e.target.closest('[data-wq]');if(wq){const ta=$('#itext');if(ta){ta.value=WQUICK[wq.dataset.wq];S.wquick=null;rInbox();const t2=$('#itext');if(t2)t2.focus()}return}const x=e.target.closest('[data-act="iback"]');if(x){S.wsel=null;S.wnoauto=true;rInbox();return}if(e.target.closest('[data-act="iunatt"]')){waUnatt();rInbox()}});
 // Attaching a photo or video to a reply. Photos are re-saved as JPEG (handles iPhone HEIC, keeps them under WhatsApp's 5 MB); videos must be MP4 up to 16 MB.
 function waUnatt(){if(S.watt&&S.watt.url)URL.revokeObjectURL(S.watt.url);S.watt=null}
 const fsz=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
@@ -1263,16 +1375,16 @@ document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='ifile'
   else if(/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name)){try{blob=await toJpeg(f);mime='image/jpeg'}catch(x){return toast('Could not read that photo. Try a JPEG or PNG.')}if(!blob||blob.size>5242880)return toast('That photo is too large to send.')}
   else return toast('Attach a photo or an MP4 video.');
   waUnatt();S.watt={k,blob,mime,video,name:f.name||(video?'Video':'Photo'),size:fsz(blob.size),url:URL.createObjectURL(blob)};S.wdraft=ta.value;rInbox()});
-document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='itext'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();const f=$('#iform');if(f)f.requestSubmit()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='itext'&&e.key==='Enter'&&!e.shiftKey&&(e.ctrlKey||e.metaKey||matchMedia('(hover:hover) and (pointer:fine)').matches)){e.preventDefault();const f=$('#iform');if(f)f.requestSubmit()}});
 async function sendReply(f){const ta=$('#itext'),k=ta&&ta.dataset.k,text=ta?ta.value.trim():'';const att=S.watt&&S.watt.k===k?S.watt:null;
   if(!k||(!text&&!att))return toast('Write a message first.');const b=f.querySelector('button[type=submit]');b.disabled=true;
   let media=null;
-  if(att){b.textContent='Uploading…';const ext={'image/jpeg':'jpg','video/mp4':'mp4','video/3gpp':'3gp'}[att.mime]||'bin';const path=`out/${k}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  if(att){b.textContent='…';const ext={'image/jpeg':'jpg','video/mp4':'mp4','video/3gpp':'3gp'}[att.mime]||'bin';const path=`out/${k}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
     const {error}=await sb.storage.from('wa-media').upload(path,att.blob,{contentType:att.mime,upsert:false});
-    if(error){b.disabled=false;b.textContent='Send';return toast('Could not upload the file. Check the connection and try again.')}
-    media={path,kind:att.video?'video':'image',mime:att.mime};b.textContent='Sending…'}
-  const r=await waCall({action:'reply',k,text,media});b.disabled=false;b.textContent='Send';if(!r||r.error||!r.sent)return toast(r&&r.error?r.error:'Not sent.');
-  ta.value='';if(att){WMED[media.path]=att.url;S.watt=null;rInbox()}setTimeout(loadWA,1500)}
+    if(error){b.disabled=false;b.textContent='➤';return toast('Could not upload the file. Check the connection and try again.')}
+    media={path,kind:att.video?'video':'image',mime:att.mime}}
+  const rt=S.wreply&&S.wreply.k===k?S.wreply.w:undefined;const r=await waCall({action:'reply',k,text,media,reply_to:rt});b.disabled=false;b.textContent='➤';if(!r||r.error||!r.sent)return toast(r&&r.error?r.error:'Not sent.');
+  const t3=$('#itext');if(t3){t3.value='';wGrow(t3)}S.wreply=null;S.wquick=null;if(!att)rInbox();if(att){WMED[media.path]=att.url;S.watt=null;rInbox()}setTimeout(loadWA,1500)}
 async function loadPriv(){if(!S.foh)return;
   const [pr,pc,pd]=await Promise.all([sb.from('privacy_requests').select('*').order('received_at',{ascending:false}).limit(500),sb.from('privacy_checks').select('*'),sb.rpc('privacy_due',{within_days:30})]);
   S.preqs=(pr&&pr.data)||[];const c={};((pc&&pc.data)||[]).forEach(x=>c[x.key]=x);S.pchecks=c;S.pdue=pd&&!pd.error?pd.data:null}
@@ -1929,7 +2041,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-30-a';
+const APPV='brine-2026-12-30-b';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
