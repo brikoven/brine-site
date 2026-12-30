@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review Brine on Google</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:'Auger Mono';src:url('/AugerMono-Medium.otf') format('opentype');font-display:swap}
+@font-face{font-family:'ES Dokument';src:url('/ESDokument-Regular.otf') format('opentype');font-display:swap}
+html,body{margin:0;height:100%}
+body{background:#14110f;color:#f1eadd;font-family:'ES Dokument',Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-text-size-adjust:100%}
+main{padding:28px 24px;max-width:420px}
+.k{font-family:'Auger Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b9ad9c;margin:0 0 14px}
+h1{font-weight:400;font-size:30px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+p{font-size:17px;line-height:1.45;margin:0 0 22px;color:#d8cfc0}
+a.b{display:block;font-family:'Auger Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:17px 14px;margin:0 0 10px;background:#b4322b;color:#fff;border:1.5px solid #b4322b}
+a.b.line{background:none;color:#f1eadd;border-color:#6a5f53}
+.tip{font-size:15px;color:#b9ad9c;margin:16px 0 0}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Brine · Indiranagar</p>
+  <h1 id="h">Taking you to Google</h1>
+  <p id="s">One moment.</p>
+  <div id="inapp" hidden>
+    <a class="b" id="open" href="#">Open in my browser</a>
+    <a class="b line" id="here" href="#">Continue here</a>
+    <p class="tip" id="tip"></p>
+  </div>
+  <noscript><a class="b" href="https://local.google.com/place?placeid=ChIJU0HKMAAXrjsR5OLZnvzjRlI&utm_medium=noren&utm_source=gbp&utm_campaign=2026">Review Brine on Google</a></noscript>
+</main>
+<script>
+// WhatsApp opens links in its own browser, where guests are rarely signed in to Google.
+// This page hands the guest to their own browser (Safari or Chrome) and falls back to a button.
+(function(){
+  var G='https://local.google.com/place?placeid=ChIJU0HKMAAXrjsR5OLZnvzjRlI&utm_medium=noren&utm_source=gbp&utm_campaign=2026';
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua);
+  var android=/Android/.test(ua);
+  // An in-app browser: on iPhone it has no "Safari/" in its name; on Android it is a web view ("; wv") or names the app
+  var inApp=/WhatsApp|FBAN|FBAV|Instagram/.test(ua)||(ios&&!/Safari\//.test(ua))||(android&&/; wv\)/.test(ua));
+  var out=ios?'x-safari-'+G
+            :android?'intent://'+G.replace(/^https:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(G)+';end'
+            :G;
+  if(!inApp){location.replace(G);return}
+  var $=function(i){return document.getElementById(i)};
+  $('open').href=out;$('here').href=G;
+  function show(){
+    $('h').textContent='Review Brine on Google';
+    $('s').textContent='Open this in your own browser, where you are already signed in to Google.';
+    $('tip').textContent=ios?'If the button does nothing, tap the \u22ef at the top right and choose Open in Safari.':'If the button does nothing, tap the \u22ee at the top right and choose Open in browser.';
+    $('inapp').hidden=false;
+  }
+  // try the hand-off straight away; if the guest is still here a moment later, show the buttons
+  var left=false;
+  document.addEventListener('visibilitychange',function(){if(document.hidden)left=true});
+  setTimeout(function(){try{location.href=out}catch(e){}},60);
+  setTimeout(show,left?0:1200);
+})();
+</script>
+</body>
+</html>
