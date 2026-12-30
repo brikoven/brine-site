@@ -913,7 +913,7 @@ const dayFull=d=>{const live=slots(d).filter(t=>!past(d,t));return live.length>0
 const dayFill=d=>{const ss=slots(d);if(!ss.length)return 0;return ss.reduce((a,t)=>a+Math.min(maxCov(),covers(d,t)),0)/(maxCov()*ss.length)};
 const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-Date.parse(x.createdAt||0)<864e5).length;
 const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=rgVal(d,t);if(v==null)return 0;const M=S.mg&&S.mg.edit&&S.mg.b;return Number(v)+(M&&M.status==='confirmed'&&M.date===d&&String(M.time).slice(0,5)===String(t).slice(0,5)?Number(M.party)||0:0)};
-const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
+const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(e.sold_out||!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
 const bookableBase=(d,t,p)=>!past(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
 const metaSt=y=>y.next_meta_id?['st-pending','New wording with Meta']:y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
@@ -1086,7 +1086,7 @@ function rBook(){
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
   const busy=t=>Math.min(1,covers(g.date,t)/maxCov());
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t,g.party),b=busy(t),left=null,frac=b;
-    const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
+    const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&ev.sold_out&&!past(g.date,t)?'Sold out':evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available'&&lb!=='No cover';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b>${lb==='Available'?'<small data-av>&nbsp;</small>':`<small>${lb.replace(' · waiting list','')}</small>`}${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const T=$('#times'),av=T.querySelectorAll('small[data-av]');if(av.length&&av.length===T.querySelectorAll('.slot').length)av.forEach(x=>x.remove())}   // open seatings carry no label; only Filling up, tables left, Sold out and covers are called out
   {const es=evsOn(g.date),bx=$('#evday');bx.hidden=!es.length;if(es.length){const e0=es[0],terms=String(e0.terms||'').split('\n').map(x=>x.trim()).filter(Boolean);
@@ -2056,7 +2056,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-30-c';
+const APPV='brine-2026-12-30-d';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
