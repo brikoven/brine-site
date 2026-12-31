@@ -446,7 +446,7 @@ body:not(.staff) .top nav{display:none}
 .wwho span{display:block;font-size:12.5px;color:#c9c0b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .whead button{background:none;border:0;color:#fff;font:inherit;cursor:pointer}.wback{width:34px;height:40px;font-size:26px;display:none}.wmore{width:34px;height:40px;font-size:22px;flex:none}
 .wprof{font-size:13px;border:1px solid #6a5f53!important;border-radius:16px;padding:6px 11px;flex:none}
-.wthr{flex:1;overflow:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}
+.wthr{flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}
 .wday{align-self:center;background:#fff;color:#6f6a63;font-size:12px;padding:4px 10px;border-radius:8px;margin:8px 0;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .wb{max-width:82%;padding:6px 9px 7px;border-radius:9px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);font-size:15.5px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .wb.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}.wb.out{align-self:flex-end;background:#d9f7cf;border-top-right-radius:2px}
@@ -2056,7 +2056,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-30-d';
+const APPV='brine-2026-12-31-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
@@ -2064,7 +2064,8 @@ setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location
 (()=>{
   const app=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   const HOLD=64,MAX=110;let y0=null,dist=0,busy=false,ring=null,els=[],hdr=0;
-  const blocked=t=>document.querySelector('dialog[open]')||(t.closest&&t.closest('input,textarea,select,[data-noptr]'));
+  const scrolls=t=>{for(let n=t;n&&n!==document.body&&n.nodeType===1;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+1)return true}return false};   /* inside something that scrolls by itself (the open chat): never pull the page */
+  const blocked=t=>document.querySelector('dialog[open]')||(t.closest&&t.closest('input,textarea,select,[data-noptr],.ithread,#wveil,#wmenu,#wpop'))||scrolls(t);
   const parts=()=>{const h=document.querySelector('header.top');hdr=h?h.getBoundingClientRect().bottom:0;
     return [...document.body.children].filter(el=>el!==h&&el.id!=='ptr'&&!/^(SCRIPT|STYLE|DIALOG)$/.test(el.tagName)&&getComputedStyle(el).position!=='fixed')};
   const set=(d,anim)=>{if(!ring){ring=document.createElement('div');ring.id='ptr';document.body.appendChild(ring)}
