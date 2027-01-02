@@ -896,12 +896,12 @@ const maxCov=()=>Number(S.set.maxCovers)||111;
 const covers=(d,t,skip)=>{const tm=mins(t);return dayRes(d).filter(r=>r.id!==skip&&ACTIVE.includes(r.status)&&Math.abs(mins(r.time)-tm)<DUR()).reduce((a,r)=>a+Number(r.party||0),0)};
 const covLeft=(d,t,skip)=>maxCov()-covers(d,t,skip);
 const waitCov=(d,t)=>inSlot(d,t,['waitlist']).reduce((a,r)=>a+Number(r.party||0),0);
-const slotFull=(d,t)=>covLeft(d,t)<=0;
+const slotFull=(d,t)=>shut(d,t)||covLeft(d,t)<=0;
 const waitMax=()=>Math.ceil(maxCov()*Number(S.set.waitPct??40)/100);
 // a seating that ReserveGo leaves out of a day's inventory is blocked there (a book-out): closed for guests, no waiting list
 const rgVal=(d,t)=>{const inv=S.rgInv[d],e=evOn(d,t);if(!e)return inv[String(t).slice(0,5)];const st=Number(S.set.step)||120;const v=slots().filter(x=>mins(x)+st>mins(e.time)).map(x=>inv[x]).filter(x=>x!=null).map(Number);return v.length?Math.min(...v):null};
 const rgBlocked=(d,t)=>!S.staff&&!!S.rgInv&&!!S.rgInv[d]&&rgVal(d,t)==null;
-const waitOpen=(d,t,p=1)=>!past(d,t)&&!rgBlocked(d,t)&&!evPaid(d,t)&&waitCov(d,t)+Number(p)<=waitMax();
+const waitOpen=(d,t,p=1)=>!past(d,t)&&!shut(d,t)&&!rgBlocked(d,t)&&!evPaid(d,t)&&waitCov(d,t)+Number(p)<=waitMax();
 function bookWindow(){const n=new Date(),day=n.getDay(),mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-((day+6)%7));
   const rd=Number(S.set.relDay??5),[rh,rm]=String(S.set.relTime||'17:00').split(':').map(Number),wk=Math.max(1,Number(S.set.weeks)||1);
   const rel=new Date(mon);rel.setDate(mon.getDate()+((rd+6)%7));rel.setHours(rh,rm||0,0,0);
@@ -914,7 +914,8 @@ const dayFill=d=>{const ss=slots(d);if(!ss.length)return 0;return ss.reduce((a,t
 const recent=d=>S.res.filter(x=>x.date===d&&x.status!=='cancelled'&&Date.now()-Date.parse(x.createdAt||0)<864e5).length;
 const rgLeft=(d,t)=>{if(S.staff||!S.rgInv||!S.rgInv[d])return Infinity;const v=rgVal(d,t);if(v==null)return 0;const M=S.mg&&S.mg.edit&&S.mg.b;return Number(v)+(M&&M.status==='confirmed'&&M.date===d&&String(M.time).slice(0,5)===String(t).slice(0,5)?Number(M.party)||0:0)};
 const bookable=(d,t,p,pref)=>{const e=evPaid(d,t);if(e&&(e.sold_out||!e.on_sale||(e.max_party&&p>e.max_party)))return false;return bookableBase(d,t,p,pref)};
-const bookableBase=(d,t,p)=>!past(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
+const shut=(d,t)=>!S.staff&&(S.closed||[]).includes(d+' '+t);   /* shut for online booking; the team can still add by hand */
+const bookableBase=(d,t,p)=>!past(d,t)&&!shut(d,t)&&rgLeft(d,t)>=p&&covLeft(d,t)>=Number(p);
 const past=(d,t)=>{if(d!==today())return false;const n=new Date();return mins(t)+15<n.getHours()*60+n.getMinutes()};
 const metaSt=y=>y.next_meta_id?['st-pending','New wording with Meta']:y.meta_status==='APPROVED'?['st-ok','Approved by Meta']:y.meta_status==='REJECTED'?['st-pending','Rejected by Meta']:y.meta_status?['st-pending','Awaiting Meta']:['st-pending','Not sent to Meta'];
 const mStat=m=>m.blocked?'not sent: '+String(m.blocked).toLowerCase():m.skipped?'not sent: '+String(m.skipped).toLowerCase():m.st==='failed'?'not sent: '+String(m.error||'failed').toLowerCase():m.st==='read'?'read on WhatsApp':m.st==='delivered'?'delivered on WhatsApp':m.st==='sent'?'sent on WhatsApp':m.st==='sending'?'sending on WhatsApp':(m.st==='waiting'||m.pending)?(m.note?String(m.note).toLowerCase():'waiting to send on WhatsApp'):m.by==='auto'?'automatic':m.by==='ai'?'AI draft, sent by the team':'by the team';
@@ -1086,7 +1087,7 @@ function rBook(){
   if(!$('#gsec').options.length)$('#gsec').innerHTML=[['any','Any section'],...SECS].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
   const busy=t=>Math.min(1,covers(g.date,t)/maxCov());
   $('#times').innerHTML=big?'<p class="sm">Online booking takes up to 12 guests.</p>':slots(g.date).map(t=>{const ev=evPaid(g.date,t);const ok=bookable(g.date,t,g.party,g.sec),wl=!ok&&waitOpen(g.date,t,g.party),b=busy(t),left=null,frac=b;
-    const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&ev.sold_out&&!past(g.date,t)?'Sold out':evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
+    const evp=ev&&Number(ev.per_guest)>0;const lb=evp&&ev.sold_out&&!past(g.date,t)?'Sold out':evp&&!ev.on_sale&&!past(g.date,t)?'Opens soon':ok&&evp?`${inr(ev.per_guest)} cover`:ok&&evOn(g.date,t)&&frac<.6?'No cover':ok?(left!==null&&left<=2?`Last ${left===1?'table':'2 tables'}`:frac>=.6?(left!==null?`${left} tables left`:'Filling up'):'Available'):past(g.date,t)?'Passed':shut(g.date,t)?'Private event':rgBlocked(g.date,t)?'Unavailable':wl?'Sold out · waiting list':'Sold out';
     const urg=ok&&lb!=='Available'&&lb!=='No cover';return `<button type="button" class="slot${ev?' ev':''}${urg&&!ev||wl?' few':''}${wl?' wl':''}${!ok&&!wl&&lb!=='Opens soon'?' so':''}${lb==='Opens soon'?' soon':''}" data-time="${t}" ${ok||wl?'':'disabled'} aria-pressed="${t===g.time}" style="--f:${ok?Math.round(b*100):0}%" aria-label="${rng(t,g.date)}, ${kind(t,g.date)}, ${lb}"><b class="rg">${rng(t,g.date)}</b>${lb==='Available'?'<small data-av>&nbsp;</small>':`<small>${lb.replace(' · waiting list','')}</small>`}${wl?'<small>Waiting list</small>':''}</button>`}).join('');
   {const T=$('#times'),av=T.querySelectorAll('small[data-av]');if(av.length&&av.length===T.querySelectorAll('.slot').length)av.forEach(x=>x.remove())}   // open seatings carry no label; only Filling up, tables left, Sold out and covers are called out
   {const es=evsOn(g.date),bx=$('#evday');bx.hidden=!es.length;if(es.length){const e0=es[0],terms=String(e0.terms||'').split('\n').map(x=>x.trim()).filter(Boolean);
@@ -1952,7 +1953,7 @@ async function loadPublic(){pixInit();
   const [{data,error},inv]=await Promise.all([sb.rpc('public_availability',{d_from:today(),d_to:addDays(today(),35)}),S.staff?null:rgInv(today(),21)]);
   if(inv)S.rgInv={...(S.rgInv||{}),...inv};else if(!S.rgInv)S.rgInv=null;
   if(error){$('#mode').textContent='Bookings cannot be reached just now. Please call us on +91 733 853 7171.';return}
-  if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;S.events=data.events||[];S.ready=true;
+  if(data.settings)setSet(data.settings);S.winEnd=data.windowEnd||null;S.events=data.events||[];S.closed=data.closed||[];S.ready=true;
   if(!S.staff){const o={};for(const k in(data.templates||{}))o[k]={body:data.templates[k].body};S.tpl=o;S.res=(data.rows||[]).map(r=>({...r,name:'',phone:''}));mgDropOwn()}
   $('#mode').textContent='';render()}
 // First open: today's and coming bookings appear straight away; guests, history and notes follow.
@@ -2056,7 +2057,7 @@ async function boot(){
   if(TEAM)sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){PW.need=true;setTimeout(showPw,300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>onSession(session),0)});
   setInterval(()=>{if(!S.staff&&!document.hidden)loadPublic()},60000);
 }
-const APPV='brine-2026-12-31-a';
+const APPV='brine-2027-01-02-a';
 setInterval(async()=>{if(document.hidden)return;try{const t=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());if(t.includes('const APPV=')&&!t.includes(APPV)){const busy=S.sending||document.activeElement&&document.activeElement.matches('input,textarea,select');if(!busy)location.reload();else toast('A new version of the page is ready. It will load when you finish typing.')}}catch(e){}},180000);
 
 // ---- Pull down to refresh (team app on the Home Screen, which has no browser refresh) ----
